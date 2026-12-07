@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politische Artikel: national oder international?</title>
+<style>
+
+:root { --bg:#f5f6f8; --card:#fff; --ink:#1d2330; --muted:#667085; --line:#d0d5dd; --accent:#2f5bd3;
+
+        --accent-soft:#e8eefc; --hl:#fff0a0; --ctx:#8a94a6; --cut:#d92d20; --how:#f2f4f7; }
+
+* { box-sizing:border-box; }
+
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+
+header { background:#1f2a44; color:#fff; padding:10px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+
+header .t { font-weight:600; }
+
+header .p { margin-left:auto; font-size:13px; opacity:.85; }
+
+.bar { height:4px; background:#e4e7ec; } .bar > div { height:4px; background:var(--accent); width:0; transition:width .2s; }
+
+main { max-width:900px; margin:0 auto; padding:16px; }
+
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:14px; }
+
+h2 { font-size:17px; margin:0 0 8px; } h3 { font-size:16px; margin:0 0 6px; }
+
+.part { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:8px; }
+
+.text { font-size:16px; line-height:1.65; }
+
+.text.long { max-height:60vh; overflow:auto; padding-right:6px; }
+
+.text p { margin:0 0 .8em; } .text p:last-child { margin-bottom:0; }
+
+.ttl { font-weight:700; }
+
+.ctx { color:var(--ctx); }
+
+.qs { background:var(--hl); font-weight:600; padding:1px 3px; border-radius:3px; }
+
+.how { font-size:13px; color:#475467; background:var(--how); border-radius:8px; padding:8px 10px; margin:0 0 10px; white-space:pre-line; }
+
+.opts { display:flex; flex-wrap:wrap; gap:8px; }
+
+.opt { border:1px solid var(--line); border-radius:8px; padding:8px 14px; background:#fff; font:inherit; cursor:pointer; text-align:left; }
+
+.opt:hover { border-color:var(--accent); }
+
+.opt.on { border-color:var(--accent); background:var(--accent-soft); font-weight:600; }
+
+.opt small { display:block; font-weight:400; color:var(--muted); font-size:12px; max-width:250px; }
+
+.stop { font-size:13px; color:var(--muted); font-style:italic; }
+
+.nav { display:flex; gap:8px; justify-content:space-between; align-items:center; margin-bottom:14px; }
+
+button { font:inherit; border-radius:8px; border:1px solid var(--line); background:#fff; padding:8px 16px; cursor:pointer; }
+
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+button:disabled { opacity:.4; cursor:not-allowed; }
+
+.id { font-size:12px; color:var(--muted); }
+
+.sent { padding:8px 0; border-top:1px solid #eaecf0; line-height:2; }
+
+.sent:first-of-type { border-top:0; }
+
+.sent { user-select:none; -webkit-user-select:none; }
+
+.w { padding:2px 0; }
+
+.seg1 { background:#e8f0fe; } .seg2 { background:#fdf0e6; }
+
+.gap { display:inline-block; width:10px; height:1.6em; vertical-align:middle; cursor:pointer; position:relative; }
+
+.gap::after { content:''; position:absolute; left:4px; top:2px; bottom:2px; width:0; border-left:2px dotted transparent; }
+
+.sent:hover .gap::after { border-left-color:#c8ced8; }
+
+.sent .gap:hover::after { border-left:2px solid var(--cut); }
+
+.sent .gap.cut { background:none; width:14px; }
+
+.sent .gap.cut::after { border-left:3px solid var(--cut); left:5px; }
+
+.cnt { font-size:12px; color:var(--cut); margin-left:6px; }
+
+.note { width:100%; min-height:40px; font:inherit; font-size:13px; border:1px dashed var(--line); border-radius:8px; padding:6px 8px; background:transparent; }
+
+.task { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #eaecf0; flex-wrap:wrap; }
+
+.tname { font-weight:600; } .tright { display:flex; gap:10px; align-items:center; }
+
+input[type=text] { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:8px; width:200px; }
+
+.msg { color:var(--cut); font-size:13px; margin-left:8px; }
+
+
+
+/* ---- 2026-10-14 patch: splitting gate, wider targets, platform screens ---- */
+
+.sent { touch-action:manipulation; }
+
+.gap { width:14px; }
+
+.sent .gap.cut { width:18px; }
+
+.sent.todo { background:#fffbea; }
+
+.nos { font-size:12px; margin-left:10px; padding:2px 10px; border:1px solid var(--line);
+
+       border-radius:999px; background:#fff; font:inherit; font-size:12px; cursor:pointer;
+
+       vertical-align:middle; }
+
+.nos:hover { border-color:var(--accent); }
+
+.nos.on { border-color:var(--accent); background:var(--accent-soft); font-weight:600; }
+
+.hint { font-size:13px; color:#475467; margin:0 0 10px; }
+
+.ctxnone { font-size:13px; color:var(--ctx); font-style:italic; }
+
+.code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:20px; letter-spacing:2px;
+
+        background:var(--how); border:1px solid var(--line); border-radius:6px; padding:4px 12px; }
+
+a.btn { display:inline-block; font:inherit; text-decoration:none; border-radius:8px;
+
+        border:1px solid var(--line); background:#fff; padding:8px 16px; cursor:pointer; color:var(--ink); }
+
+a.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+.warn { color:var(--cut); }
+
+
+
+.dump { width:100%; min-height:260px; font-family:ui-monospace,Menlo,Consolas,monospace;
+
+        font-size:12px; border:1px solid var(--line); border-radius:8px; padding:8px;
+
+        white-space:pre; overflow:auto; }
+
+
+
+.alarm { background:#fde7e5; border:2px solid var(--cut); border-radius:10px; padding:12px 14px;
+
+         margin-bottom:14px; font-size:14px; line-height:1.45; color:#7a140c; }
+
+.alarm strong { color:var(--cut); }
+
+
+
+
+.gold { border-color:#2f5bd3; background:#f4f7ff; } .gold .ans { font-weight:600; margin:4px 0; }
+ol { padding-left:20px; } li { margin:4px 0; }
+.card.guide { padding:28px 36px; } .guide h1 { font-size:1.35em; margin:0 0 8px; } .guide h2 { font-size:1.1em; margin-top:26px; color:#333; border-bottom:2px solid #ddd; padding-bottom:4px; }
+.guide .gl { margin:8px 0; } .guide .ex { margin:8px 0 8px 18px; padding:6px 10px; border-radius:6px; }
+.guide .ex.ok { border-left:5px solid #2e7d32; background:#f3f9f3; margin:10px 0; padding:8px 12px; } .guide .ex.ok p.gl { margin:4px 0; } .guide .ex.ok ul.gl { margin:4px 0 4px 22px; }
+.guide .lead { color:#555; } .guide ul.gl { margin:4px 0 10px 24px; padding:0; } .guide ul.gl li { margin:3px 0; } .guide p.sp { margin:0; height:8px; }
+.guide details.tips { margin:10px 0 4px; } .guide details.tips summary { cursor:pointer; } .guide details.tips ul { margin:6px 0 0 18px; }
+.card.gate { text-align:center; padding:48px 24px; min-height:50vh; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px; } .card.gate button.big { font-size:17px; padding:12px 28px; }
+.card.src { padding:8px 12px; background:#fff5f5; border:2px solid #c62828; } .card.src .part { color:#b71c1c; margin-bottom:4px; } .card.src .srcnote { font-size:14px; color:#7f1d1d; }
+.overlay { position:fixed; inset:0; background:rgba(16,24,40,.55); z-index:50; overflow:auto; padding:24px 12px; }
+.overlay-box { max-width:900px; margin:0 auto; } .overlay-box .nav { position:sticky; top:0; background:var(--bg); padding:8px 0; z-index:1; }
+header .hbtn { background:#fff; color:#1f2a44; border:0; border-radius:6px; padding:4px 10px; font:inherit; font-size:13px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header><span class="t" id="htitle"></span><button class="hbtn" id="hguide" type="button" style="display:none">Leitfaden</button><span class="p" id="hprog"></span></header>
+<div class="bar"><div id="hbar"></div></div>
+<main id="app"></main>
+<script id="data" type="application/json">{"built": "20261207080538", "mode": "crowd", "task": "T1_scope", "language": "German", "lang": "de", "title": "Politische Artikel: national oder international?", "intro": "Sie lesen kurze politische Texte und beantworten zu jedem zwei Fragen: Geht es um Politik, und geht es hauptsächlich um nationale oder um internationale Politik?", "instr": {"q1": {"q": "Q1. Geht es in diesem Artikel um Politik?", "how": ""}, "q4": {"q": "Q4. Bezieht sich die hervorgehobene Aussage auf (Un-)Gleichheit?", "how": ""}, "q5": {"q": "Q5. Welche Art von Gleichheit? Wählen Sie EINE Kategorie.", "how": "", "opts": [{"key": "econ", "name": "Economic equality", "desc": ""}, {"key": "chances", "name": "Equal chances", "desc": ""}, {"key": "rights", "name": "Equal rights", "desc": ""}, {"key": "other", "name": "Other kind of (in)equality", "desc": ""}]}, "q6": {"q": "Q6. Welche Position nimmt die Aussage zu Gleichheit ein?", "how": ""}}, "q2": {"q": "Q2. Geht es hauptsächlich um deutsche (also nationale) Politik oder um internationale Politik?", "how": ""}, "ui": {"This browser is NOT saving your answers. ": "Dieser Browser speichert Ihre Antworten NICHT. ", "This page is open inside another website, so the download may be blocked. ": "Diese Seite ist innerhalb einer anderen Website geöffnet, der Download kann daher blockiert sein. ", "Stop — do not code in this window. ": "Stopp — kodieren Sie nicht in diesem Fenster. ", "Close it, download the file to your computer, and open it from there (double-click it). ": "Schließen Sie es, laden Sie die Datei auf Ihren Computer herunter und öffnen Sie sie von dort (Doppelklick). ", "The page needs no internet. Opening it from inside Dropbox, Drive or an e-mail preview ": "Die Seite braucht kein Internet. Das Öffnen aus Dropbox, Drive oder einer E-Mail-Vorschau heraus ", "does not work.": "funktioniert nicht.", "Item ": "Item ", " of ": " von ", "Practice": "Übung", "Qualification": "Qualifikation", "Coding": "Kodierung", "Annotation task": "Annotationsaufgabe", "End of the preview": "Ende der Vorschau", "In the real study the qualification would start here. This preview shows only the instructions and the practice examples.": "In der eigentlichen Studie würde hier die Qualifikation beginnen. Diese Vorschau zeigt nur die Anleitung und die Übungsbeispiele.", "Back to the start": "Zurück zum Anfang", "See the examples again": "Beispiele noch einmal ansehen", "Expert pilot: your answers are saved in this browser while you work (you can close the page and continue later on the same computer); at the end you download them as a CSV file and send it to Sergio.": "Expertenpilot: Ihre Antworten werden während der Arbeit in diesem Browser gespeichert (Sie können die Seite schließen und später auf demselben Computer fortfahren); am Ende laden Sie sie als CSV-Datei herunter und senden sie an Sergio.", "Opened from ": "Geöffnet über ", " (no participant id in the link).": " (keine Teilnehmer-ID im Link).", " Dry run: nothing will be submitted.": " Testlauf: Es wird nichts übermittelt.", "Guidelines: the definitions and the task. Please read them first; you can reopen them at any time with the Guidelines button at the top.": "Leitfaden: die Definitionen und die Aufgabe. Bitte lesen Sie ihn zuerst; Sie können ihn jederzeit über die Schaltfläche „Leitfaden“ oben erneut öffnen.", "Practice: ": "Übung: ", " example": " Beispiel", " examples": " Beispiele", " you code yourself, each followed by the answer of the research team.": ", die Sie selbst kodieren, jeweils gefolgt von der Antwort des Forschungsteams.", "Qualification: ": "Qualifikation: ", " items you code yourself; ": " Items, die Sie selbst kodieren; ", "afterwards you see the answers of the research team next to yours.": "danach sehen Sie die Antworten des Forschungsteams neben Ihren.", "you continue only if you pass.": "Sie fahren nur fort, wenn Sie bestehen.", "Coding: ": "Kodierung: ", " items": " Items", " (all of them; you can close the page and continue later on the same computer).": " (alle; Sie können die Seite schließen und später auf demselben Computer fortfahren).", ". At the end you receive your completion code.": ". Am Ende erhalten Sie Ihren Abschlusscode.", "PREVIEW for the research team: this file shows the instructions and the practice examples exactly as coders will see them. Nothing is recorded or sent.": "VORSCHAU für das Forschungsteam: Diese Datei zeigt die Anleitung und die Übungsbeispiele genau so, wie Kodierer sie sehen. Nichts wird aufgezeichnet oder gesendet.", "Start": "Start", "Continue coding": "Kodierung fortsetzen", "Show result": "Ergebnis anzeigen", "Continue to qualification": "Weiter zur Qualifikation", "Continue the practice": "Übung fortsetzen", "coding task": "Kodieraufgabe", "Your name (for the answer file):": "Ihr Name (für die Antwortdatei):", "Back": "Zurück", "I have read the guidelines — continue to the ": "Ich habe den Leitfaden gelesen — weiter zur ", "practice": "Übung", "qualification": "Qualifikation", "Guidelines": "Leitfaden", "Close": "Schließen", "Q1 political: ": "Q1 politisch: ", "Q2 national/international: ": "Q2 national/international: ", "Q4 refers to (in)equality: ": "Q4 Bezug zu (Un-)Gleichheit: ", "Q5 kind: ": "Q5 Art: ", "Q6 position: ": "Q6 Position: ", "Answer of the research team": "Antwort des Forschungsteams", "Qualification passed": "Qualifikation bestanden", "Practice finished": "Übung abgeschlossen", "The qualification starts now: ": "Jetzt beginnt die Qualifikation: ", " items.": " Items.", "Start qualification": "Qualifikation starten", "Thank you. The coding task starts now. From here on there are no more examples with answers.": "Vielen Dank. Die Kodieraufgabe beginnt jetzt. Ab hier gibt es keine Beispiele mit Antworten mehr.", "Start coding": "Kodierung starten", "Qualification: your answers and the answers of the research team": "Qualifikation: Ihre Antworten und die Antworten des Forschungsteams", " items agree with the research team": " Items stimmen mit dem Forschungsteam überein", " (a crowd coder would pass).": " (ein Crowd-Kodierer würde bestehen).", " (a crowd coder would be screened out here; in this expert run the task continues).": " (ein Crowd-Kodierer würde hier ausgeschlossen; in diesem Expertendurchlauf geht die Aufgabe weiter).", "Source: ": "Quelle: ", " · agrees": " · stimmt überein", " · differs": " · weicht ab", "Your answer": "Ihre Antwort", "Thank you for taking part": "Vielen Dank für Ihre Teilnahme", "Based on the qualification items, this study is not a good match, so it ends here. ": "Nach den Qualifikationsitems passt diese Studie nicht gut zu Ihnen, daher endet sie hier. ", "You will be paid for the time spent on the qualification according to the study description.": "Die für die Qualifikation aufgewendete Zeit wird gemäß der Studienbeschreibung vergütet.", "Your code is:": "Ihr Code lautet:", "Return to ": "Zurück zu ", "Copy this code into the platform.": "Kopieren Sie diesen Code in die Plattform.", "Start the qualification": "Qualifikation starten", "Finish": "Abschließen", "Next": "Weiter", "Part A · Read the article, then answer": "Teil A · Lesen Sie den Artikel, dann antworten Sie", " · Read the article, then answer": " · Lesen Sie den Artikel, dann antworten Sie", " · Read the sentence highlighted in yellow, then answer": " · Lesen Sie den gelb markierten Satz, dann antworten Sie", "You will read one highlighted statement (a sentence) at a time, with its neighbours as context. Only the highlighted statement is to code.": "Sie lesen jeweils eine hervorgehobene Aussage (einen Satz) zusammen mit den Nachbarsätzen als Kontext. Nur die hervorgehobene Aussage ist zu kodieren.", "Read the article, then answer.": "Lesen Sie den Artikel, dann antworten Sie.", "No surrounding sentences are available for this one. ": "Für diesen Satz sind keine Nachbarsätze verfügbar. ", "Code it on its own.": "Kodieren Sie ihn für sich allein.", "Optional note for Sergio about this item (unclear case, wording problem, anything odd)": "Optionale Anmerkung für Sergio zu diesem Item (unklarer Fall, Formulierungsproblem, Auffälligkeiten)", "Expert note (optional; not part of the crowd version)": "Expertenanmerkung (optional; nicht Teil der Crowd-Version)", "Tasks": "Aufgaben", "Example ": "Beispiel ", "Item ID ": "Item-ID ", "Press release: political by definition, so Q1 is skipped.": "Pressemitteilung: per Definition politisch, Q1 entfällt daher.", "Not political: no further question for this article. Click Next.": "Nicht politisch: keine weitere Frage zu diesem Artikel. Klicken Sie auf „Weiter“.", "No reference to (in)equality: Q5 and Q6 are skipped. Click Next.": "Kein Bezug zu (Un-)Gleichheit: Q5 und Q6 entfallen. Klicken Sie auf „Weiter“.", "Optional: anything unclear in the instructions or the examples? Anything that did not work on your screen?": "Optional: War etwas in der Anleitung oder in den Beispielen unklar? Hat etwas auf Ihrem Bildschirm nicht funktioniert?", "One last question (pilot)": "Eine letzte Frage (Pilot)", "This is a pilot run. Your comments help us fix the instructions before the main study. You can leave the box empty.": "Dies ist ein Pilotdurchlauf. Ihre Kommentare helfen uns, die Anleitung vor der Hauptstudie zu verbessern. Sie können das Feld leer lassen.", "Send and get my code": "Absenden und Code erhalten", "Task finished": "Aufgabe abgeschlossen", "Back to tasks": "Zurück zu den Aufgaben", "Your completion code is:": "Ihr Abschlusscode lautet:", "Click the button to register your submission. ": "Klicken Sie auf die Schaltfläche, um Ihre Teilnahme zu registrieren. ", "If the page does not return, copy the code above into the platform.": "Falls die Seite nicht zurückkehrt, kopieren Sie den Code oben in die Plattform.", "Copy this code into the platform to register your submission.": "Kopieren Sie diesen Code in die Plattform, um Ihre Teilnahme zu registrieren.", "Download a copy (CSV)": "Kopie herunterladen (CSV)", "Show answers as text": "Antworten als Text anzeigen", "This task is finished, but other tasks are still open. ": "Diese Aufgabe ist abgeschlossen, aber andere Aufgaben sind noch offen. ", "Go back to the task list and finish them before you close the page.": "Gehen Sie zur Aufgabenliste zurück und schließen Sie sie ab, bevor Sie die Seite schließen.", "Dry run: answers were not submitted.": "Testlauf: Die Antworten wurden nicht übermittelt.", "Expert pilot: please click “Download a copy (CSV)” below and send the file ": "Expertenpilot: Bitte klicken Sie unten auf „Kopie herunterladen (CSV)“ und senden Sie die Datei ", "to Sergio.": "an Sergio.", "No submission endpoint is configured, so answers stay in this browser.": "Es ist keine Übermittlungsadresse konfiguriert, die Antworten bleiben daher in diesem Browser.", "Sending your answers…": "Ihre Antworten werden gesendet…", "Answers received.": "Antworten empfangen.", "Your answers could not be sent (": "Ihre Antworten konnten nicht gesendet werden (", "Please download a copy with the button below and send it to the researcher, then use the code.": "Bitte laden Sie mit der Schaltfläche unten eine Kopie herunter, senden Sie sie an den Forscher und verwenden Sie dann den Code.", "Answers downloaded": "Antworten heruntergeladen", "Your browser was asked to save ": "Ihr Browser wurde aufgefordert, die Datei ", " — look in your Downloads folder": " zu speichern — sehen Sie in Ihrem Downloads-Ordner nach", ", then send the file to Sergio.": ", und senden Sie die Datei dann an Sergio.", ", then put the file in the shared Dropbox folder.": ", und legen Sie die Datei dann im gemeinsamen Dropbox-Ordner ab.", ". Keep it as your copy.": ". Behalten Sie sie als Ihre Kopie.", "No file appeared? Nothing is lost. Click “Show answers as text” ": "Keine Datei erschienen? Nichts ist verloren. Klicken Sie unten auf „Antworten als Text anzeigen“ ", "below and copy them out instead.": "und kopieren Sie sie stattdessen heraus.", "Download again": "Erneut herunterladen", "This window cannot save a file": "Dieses Fenster kann keine Datei speichern", "Answers as text": "Antworten als Text", "Your answers are complete and shown below — nothing is lost. This window cannot ": "Ihre Antworten sind vollständig und werden unten angezeigt — nichts ist verloren. Dieses Fenster kann ", "write a file, so copy everything in the box and save it as answers.csv.": "keine Datei schreiben; kopieren Sie daher alles im Feld und speichern Sie es als answers.csv.", "Copy everything in the box below and save it as a file called answers.csv.": "Kopieren Sie alles im Feld unten und speichern Sie es als Datei mit dem Namen answers.csv.", "Copy to clipboard": "In die Zwischenablage kopieren", "Copied. Save it as answers.csv": "Kopiert. Speichern Sie es als answers.csv", "Copy did not work — click in the box, press Ctrl+A then Ctrl+C.": "Kopieren hat nicht funktioniert — klicken Sie in das Feld, drücken Sie Strg+A und dann Strg+C.", "Try the download again": "Download erneut versuchen"}, "training": [{"id": "DE_S02", "press": false, "title": "", "paras": ["Impfpflicht Seit Mitte März müssen Mitarbeiterinnen und Mitarbeiter in Pflegeheimen, Krankenhäusern und ähnlichen Einrichtungen nachweisen, dass ihnen ein Vakzin gegen das Coronavirus gespritzt wurde. Beschwerden gegen dieses Gesetz hat das Bundesverfassungsgericht zurückgewiesen. Es hat dabei Aussagen getroffen, die für künftige Pandemien hilfreich sein können Im Zweifel für die Schwachen Das Bundesverfassungsgericht begründet auf 85 Seiten, warum die Impfpflicht rechtmäßig ist. Auch wenn mittlerweile klar ist, dass selbst Immunisierte das Virus weitergeben können, muss der Staat alles tun, um Gefährdete zu schützen Man kann wirklich nicht behaupten, das Ja aus Karlsruhe zur Impfpflicht für Pflege- und Klinikpersonal sei überraschend gekommen. Das Bundesverfassungsgericht hat während der gesamten Pandemie einen zurückhaltenden Kurs gegenüber den Corona-Maßnahmen verfolgt, man denke nur an die Entscheidungen zu Bundesnotbremse und Ausgangssperre.", "Und nachdem das Gericht die Teilimpfpflicht im Februar per Eilentscheid vorläufig gebilligt hatte, war klar: Da kommt kein Veto aus Karlsruhe. Und dennoch enthält die am Donnerstag veröffentlichte Entscheidung eine ganze Reihe von Aussagen, die für das politische Handeln womöglich noch hilfreich sein werden, sei es in dieser noch nicht überstandenen Pandemie, sei es für den Umgang mit den Viren einer noch ungewissen Zukunft. Bereits der mit 85 Seiten stattliche Umfang des Beschlusses, für den im Ersten Senat Yvonne Ott als Berichterstatterin zuständig war, macht deutlich: Eine Pandemie ist eine komplexe Angelegenheit, auch in juristischer Hinsicht. Die erste Botschaft geht an die Adresse derer, die gegen die einrichtungsbezogene Impfpflicht auf die Straße gegangen sind, mit Transparenten, auf denen von Freiheit und Selbstbestimmung die Rede ist. Die Antwort des Bundesverfassungsgerichts lautet: Ja, die Impfung \"stellt einen nicht unerheblichen Eingriff in die körperliche Unversehrtheit dar\".", "Das ist nicht nur beschwichtigende Rhetorik. Ausführlich befasst sich das Gericht mit Nebenwirkungen und erwähnt einen Sicherheitsbericht des Paul-Ehrlich-Instituts vom Dezember zum Sterberisiko. Bei 78 gemeldeten Todesfällen (bei damals knapp 108 Millionen Immunisierungen) sei danach ein ursächlicher Zusammenhang mit der Impfung \"möglich oder wahrscheinlich\". Das wird nicht verschwiegen. Also nicht nur ein kleiner Piks, heißt das, sondern eine ernste Grundrechtsfrage.", "Dass Pfleger und Krankenschwestern der Impfung entkommen können, indem sie ihren Beruf aufgeben, hält das Gericht zudem für eine eher theoretische Wahlfreiheit. Denn \"die an sich selbstbestimmt zu treffende Impfentscheidung, also die Entscheidung über das Einbringen eines Stoffes in den Körper, wird damit von äußeren, faktischen und rechtlichen Zwängen bestimmt\". Dann freilich folgt ein Schnellkurs in Sachen Grundrechtsabwägung für all jene, die bei der Impfung nur an den eigenen Oberarm denken. Die Impfpflicht diene \"Verfassungsgütern mit überragendem Stellenwert\", nämlich dem Schutz der vulnerablen Gruppen. Hinter diesem ein wenig ausgelaugten Terminus aus der Pandemiesprache verbirgt sich eine tödliche Realität, die zu den bedrückendsten Erfahrungen der vergangenen zwei Jahre gehört.", "Betreute Menschen im Pflegeheim oder Patienten in der Klinik tragen ein Mehrfachrisiko, entnimmt man der Entscheidung. Erstens, weil sie die ersten Kandidaten für schwere Verläufe sind, zweitens, weil sie auf Impfungen weniger gut ansprechen. Und drittens, weil sie dem nahen physischen Kontakt mit dem Personal nicht ausweichen können. Das heißt: Der wichtigste Schutzwall gegen das Virus sind Ärzte, Schwestern, Pflegerinnen. Sind sie ungeimpft, hat der Schutzwall Lücken.", "Es ist, mit anderen Worten, eine pure Selbstverständlichkeit, dass die verfassungsrechtlichen Gewichte auf der Seite der Schwachen sind. Das Gericht spricht übrigens nicht nur von den Rechten der Betroffenen, sondern auch von Pflichten auf der anderen Seite: Es obliege dem Gesetzgeber, sich zur Erfüllung seiner Schutzverpflichtung aus dem Grundgesetz \"schützend vor das Leben und die körperliche Unversehrtheit zu stellen\". Daraus folgt noch keine Pflicht zur Impfpflicht – aber eben auch nicht, dass man die Hände in den Schoß legen darf. An dieser Stelle folgt oft der Einwand, die Impfung bedeute keine Rundumversicherung, sondern schütze weder vor Infektion noch vor Weitergabe des Virus – jedenfalls nicht zuverlässig. Auch damit hat sich das Gericht auseinandergesetzt, und hier merkt man der Entscheidung an, wie sehr sich die Umstände seit der Verabschiedung des Gesetzes im Dezember verändert haben.", "Damals, so schreibt das Gericht, \"ging eine deutliche fachwissenschaftliche Mehrheit davon aus, dass sich geimpfte und genesene Personen seltener mit dem Coronavirus Sars-CoV-2 infizieren und auch das Virus seltener übertragen können\". Die Impfpflicht sei also wegen einer relevanten Impflücke im Pflegesektor durchaus hilfreich, und zwar stärker als Maske und Tests. Und heute? Da klingt der Befund weniger enthusiastisch. Die Infektionsgefährdung ist laut Robert-Koch-Institut (RKI) für die Ungeimpften \"sehr hoch\", für die zweimal Geimpften \"hoch\" und für die Abteilung Booster \"moderat\".", "Das rechtfertigt nach wie vor eine Impfpflicht, findet das Gericht. Aber es klingt wie \"gerade noch\". An dieser Stelle kommt der \"Einschätzungsspielraum\" des Gesetzgebers ins Spiel. Das Verfassungsgericht erwähnt ihn zwar auch dann gern, wenn er nahe null liegt. Aber in der Pandemie ist der Einschätzungsspielraum geradezu zum Generalbass der Karlsruher Begleitmusik geworden.", "Und das gilt auch für die Impfpflicht, diesen \"nicht unerheblichen Eingriff in die körperliche Unversehrtheit\". Einschätzungsspielraum bedeutet: Die Regierungskoalition durfte im Dezember davon ausgehen, dass die Seuche sich schlimmer entwickeln würde, als sie es am Ende tat. Die Parameter standen nicht günstig damals, die Fallzahlen waren hoch. Natürlich dürfen Minister und Abgeordnete eine solche Prognose nicht aus der Luft greifen, aber das haben sie aus Sicht des Gerichts auch nicht getan, dem RKI und den Heerscharen von Virologinnen und Epidemiologen sei Dank. Es ist das Credo einer Karlsruher Selbstbeschränkung: Wenn sich der Gesetzgeber in einer so unübersichtlichen wie brisanten Lage zu einem gravierenden Eingriff in die körperliche Unversehrtheit entschließt, dann darf das Gericht hinterher nicht kleinlich die Grundrechte abrechnen.", "In Zeiten einer komplexen, dynamischen Krise müssen Parlament und Regierung eine gewisse Handlungsfreiheit genießen, weil das Gericht es auch nicht besser weiß – das heißt Einschätzungsspielraum. Was all dies für die Verfassungsmäßigkeit einer allgemeinen Impfpflicht bedeutet – die auf der politischen Agenda weit nach unten gerutscht ist –, bleibt damit aber nach wie vor im Dunkeln. Klar, der Spielraum macht vieles möglich, aber die Abwägung wäre grundlegend anders gelagert, wenn die Immunisierung nicht nur in der besonderen Risikokonstellation von Pflegeheim und Krankenhaus angeordnet würde, sondern nahezu flächendeckend. Da dürften dann wieder die Szenarien der Wissenschaftler eine entscheidende Rolle spielen. Aber eine Botschaft – Stichwort Schutzpflicht – enthält der Beschluss schon: Die Aufgabe der Regierenden, Vorsorge zu treffen, hat seine Wurzeln ebenfalls im Grundgesetz.", "Es geht um eine ernste Grundrechtsfrage, nicht nur um einen Piks, macht das Gericht klar \"Verfassungsgüter mit überragendem Stellenwert\": Die Karlsruher Richter mussten den Ausgleich suchen zwischen dem Schutz Hilfsbedürftiger und dem Recht auf körperliche Unversehrtheit."], "gold": {"q2": "national", "q1": "yes"}, "src": "Zeitung"}, {"id": "DEC_025", "press": false, "title": "", "paras": ["PEKING, 1. Januar. Nordkoreas Machthaber Kim Jong-un hat sich überraschend zu einem Treffen mit der südkoreanischen Präsidentin Park Geun-hye bereit erklärt. Wenn die Gegebenheiten und die Atmosphäre es zuließen, gebe es keinen Grund, ein solches Treffen nicht abzuhalten, sagte Kim Jong-un in seiner Neujahrsansprache am Freitag. Es ist das erste Mal, dass der Machthaber, der seit drei Jahren Nordkorea führt, von einem Gipfel spricht.", "Die Regierung Südkoreas reagierte vorsichtig positiv auf den Vorstoß. Die Ankündigung sei bedeutsam, sagte der Minister für die Wiedervereinigung, Ryoo Kihl-jae. Die südkoreanische Regierung hatte zu Beginn der Woche dem Norden neue Gespräche auf Ministerebene über Fragen gemeinsamen Interesses und den Weg zu einer Wiedervereinigung vorgeschlagen. Zuletzt hatte es im vergangenen Sommer ranghohe Begegnungen zwischen Nord- und Südkorea gegeben, als eine Delegation der nordkoreanischen Parteiführung überraschend zu den Asienspielen nach Südkorea reiste und dann kurz mit südkoreanischen Regierungsmitgliedern zusammentraf. Die Gespräche brachten aber keine Ergebnisse.", "Kim Jong-un widmete den innerkoreanischen Beziehungen in seiner Neujahrsansprache, die vom nordkoreanischen Fernsehen übertragen wurde, mehr Zeit als im vergangenen Jahr. Er wolle die Beziehungen verbessern, sagte er, wiederholte aber Nordkoreas Forderung, dass Südkorea und die Vereinigten Staaten ihre gemeinsamen Militärmanöver einstellen müssten. Zuletzt hatten sich die Führungen Nord- und Südkoreas im Jahr 2007 getroffen. Der südkoreanische Präsident Roh Moo-hyun reiste nach Pjöngjang, um dort den damaligen Machthaber Kim Jong-il, den Vater des jetzigen nordkoreanischen Führers, zu treffen. Nord- und Südkorea befinden sich seit dem Ende des Korea-Kriegs, das nur mit einem Waffenstillstand besiegelt wurde, noch im Kriegszustand.", "Der nordkoreanische Überläufer Park Sang-hak, der in Südkorea lebt, kündigte unterdessen an, 100000 Kopien der Hollywood-Komödie \"The Interview\", die von einem Mordkomplott gegen Kim Jong-un handelt, mit Ballons nach Nordkorea schicken zu wollen. (Siehe Seite 3.)"], "gold": {"q2": "international", "q1": "yes"}, "src": "Zeitung"}, {"id": "DEP_010", "press": true, "title": "", "paras": ["Die drastische Zunahme der Zahl der Aufstocker ist das Ergebnis staatlich forcierten Lohndumpings. Schwarz-Gelb blockiert einen gesetzlichen Mindestlohn und die Gleichbezahlung von Leiharbeit, fördert aber prekäre Beschäftigung wie zum Beispiel Minijobs. Das kommt die Steuerzahler teuer zu stehen. Denn der Staat stockt Jahr für Jahr die Niedriglöhne von Hunderttausenden Erwerbstätigen mit Milliarden Hartz IV-Geldern auf. Für die Betroffenen ist der Gang zum Amt eine Erniedrigung ohnegleichen, kommentiert Sabine Zimmermann Medienberichte über eine weitere Zunahme der Zahl der Aufstocker.", "Die arbeitsmarktpolitische Sprecherin der Fraktion DIE LINKE weiter: DIE LINKE will das staatlich organisierte Lohndumping stoppen. Wir fordern einen gesetzlichen Mindestlohn von zehn Euro in der Stunde. Der jüngsten Prognos-Studie zufolge könnte der Staat dadurch jährlich 2,5 Milliarden Euro an Sozialleistungen einsparen, weil 7,7 Millionen Arbeitnehmer höhere Löhne bekämen und nicht mehr – oder nur noch in geringem Umfang – auf ergänzende Leistungen angewiesen wären. Zählt man noch die infolge der Lohnerhöhungen steigenden Steuer- und Sozialversicherungseinnahme mit, beliefe sich der gesamtfiskalische Effekt sogar auf 12,8 Milliarden Euro. Dass die steigende Zahl der Aufstocker auf eine Zunahme von Teilzeit- und Minijobbeschäftigung zurückgeht, relativiert das Problem in keiner Weise.", "Viele Betroffenen würden gerne länger und in regulärer Beschäftigung arbeiten. Doch durch die falsche Arbeitsmarktpolitik der Bundesregierung, die Billigjobs fördert, wird ihnen das verwehrt."], "gold": {"q2": "national"}, "src": "Pressemitteilung einer Partei (Die Linke)"}, {"id": "DE_X01", "press": false, "title": "", "paras": ["STUTTGART, 2. August. Zwölf Tage streunte der kroatische Mischlingshund Flecki durch die Felder und Wiesen am Südrand der Schwäbischen Alb: Am Freitagabend entdeckte eine Frau aus Blaubeuren dann den scheuen Hund bei sich im Garten. Um 19.30 Uhr ging bei der Sanitäterin der \"UNA-Tierrettung\" sowie bei den Hundehaltern Lisa Metzler und Sven Hossalla die erlösende Meldung ein. Seit Mittwoch hatte ein Team der professionellen, aber ehrenamtlichen Tierrettungsorganisation das Gebiet, in dem sich der Hund aufhalten könnte, durch die Erstellung eines Bewegungsprofils auf ein etwa 16 Quadratkilometer großes Territorium eingrenzen können.", "So dauerte es nur zehn Minuten, bis die Hundebesitzer am Freitagabend am Fundort des Hundes waren. Unter großer Anteilnahme der Medien und mit der Hilfe zahlreicher gutwilliger Tierfreunde hatten der 36 Jahre alte Gebäudereiniger und seine 24 Jahre alte Partnerin fast zwei Wochen auf einem unwirtlichen Rastplatz bei Ulm an der Autobahn 8 verbracht, um den Mischlingshund wieder zu sich zu locken. Das Paar hatte den Mischlingshund aus einem kroatischen Tierheim mitgebracht. Weil er früher offenbar misshandelt worden war, verhielt er sich ausgesprochen ängstlich. Bei einer \"Gassipause\" in den frühen Morgenstunden des 20.", "Juli wurde er durch eine Sprengung für das Projekt Stuttgart 21 derart erschreckt, dass er vom Rastplatz flüchtete. Metzler und Hossalla hatten die ersten Nächte im Auto geschlafen und auf ihre Einkünfte verzichtet, weil sie das Tier unbedingt wiederfinden wollten. Der Hund sei beim Auffinden leicht dehydriert und völlig erschöpft gewesen, sagte Angela Kazmaier vom Tierrettungsdienst UNA. \"Wir waren sehr nah dran und wussten, dass es sich nur um zwei oder drei Tage handeln würde, bis wir ihn finden würden. Denn in einer solchen Situation musste sich der entlaufene Hund entweder den Futterstellen nähern, die wir aufgebaut hatten, oder er musste versuchen, sich wieder auf Menschen zuzubewegen, weil er ja Hunger hatte.\" In all den Jahren habe sie noch nie erlebt, dass jemand so lange an einem Ort ausharre in dem festen Glauben, dass ein Hund zurückkomme, sagte Kazmaier über Metzler und Hossalla: \"Die haben für ihren Hund ihr eigenes Leben komplett lahmgelegt.\" In der Theorie sei das richtig.", "In der Praxis wisse sie nicht mal, ob sie selbst so handeln würde. Insgesamt soll Flecki während seiner zwölftägigen Odyssee 80 Kilometer zurückgelegt haben. Am Donnerstag - nach eineinhalb Wochen - hatten Fleckis Besitzer den Rastplatz verlassen und ihren Campingwagen in der Nähe von zwei letztgenannten Sichtungsorten aufgestellt, um dem Hund nahe zu sein. Sie hatten immer darauf gehofft, dass er ihr BMW-Cabrio, in dem sie ihn aus Kroatien mitgebracht hatten, als fahrende Hundehütte wiedererkennen würde. RÜDIGER SOLDT"], "gold": {"q1": "no"}, "src": "Zeitung"}], "entry": {"items": [{"id": "DEC_033", "press": false, "title": "", "paras": ["WASHINGTON, 7. Mai. In beispielloser Deutlichkeit hat die amerikanische Regierung Peking Angriffe auf die Computernetze des Pentagons und anderer Ministerien in Washington sowie von Privatunternehmen vorgeworfen. \"China nutzt seine Möglichkeiten zum Eindringen in Computernetze, um Informationen über diplomatische, wirtschaftliche sowie militärische Belange zu sammeln\", heißt es im Jahresbericht des Verteidigungsministeriums zur Entwicklung des chinesischen Militärs. Die Hacker-Angriffe könnten \"direkt auf die chinesische Regierung und das Militär zurückgeführt\" werden.", "China könne die gestohlenen Informationen für seine eigene Rüstungsindustrie nutzen. In dem Bericht wird außerdem festgestellt, dass Peking bei der Entwicklung der Tarnkappentechnik für Jagdbomber sowie beim Aufbau seiner Flugzeugträgerflotte beträchtliche Fortschritte gemacht habe. Chinas Aufrüstung reflektiere das Bestreben Pekings, größeren Einfluss in der gesamten Region zu gewinnen, statt sich wie in den vergangenen Jahrzehnten vor allem auf einen möglichen Konflikt mit Taiwan vorzubereiten. Nach offiziellen Angaben Pekings ist der Militäretat in den letzten zehn Jahren inflationsbereinigt jährlich um etwa zehn Prozent auf 106 Milliarden Dollar im Jahr 2012 gestiegen. Die tatsächlichen Ausgaben dürften nach Einschätzung des Pentagons aber zwischen 135 und 215 Milliarden Dollar gelegen haben.", "Der amerikanische Verteidigungsetat liegt im laufenden Haushaltsjahr bei mehr als 500 Milliarden Dollar. Die Regierung in Peking wies die Vorwürfe zurück. Die Sprecherin des chinesischen Außenministeriums Hua Chunying sagte, das Pentagon habe schon oft \"unverantwortliche Kommentare zu Chinas normalen und gerechtfertigten Rüstungsaufwendungen abgegeben\". China verfolge lediglich den Schutz seiner nationalen Unabhängigkeit und Souveränität. Die Hacker-Vorwürfe entbehrten jeder Grundlage und beschädigten die Bemühungen um Zusammenarbeit und Dialog."], "gold": {"q2": "international", "q1": "yes"}, "src": "Zeitung"}, {"id": "DEC_014", "press": false, "title": "", "paras": ["KOBLENZ, 4. Dezember. Die Innenminister der Länder haben nach einem Treffen mit dem Leiter des Bundesamts für Migration und Flüchtlinge (BAMF), Frank-Jürgen Weise, in Koblenz heftige Kritik an diesem geübt. Dem Vernehmen nach wurde sein Auftritt allgemein als ignorant bis arrogant aufgefasst. Das hatte süffisante Äußerungen der Landesminister zur Folge.", "Der Vorsitzende der Innenministerkonferenz, der Rheinland-Pfälzer Roger Lewentz (SPD), sagte auf einer Pressekonferenz, Weise sei \"gerngesehener Gast, aber Gast\". Sein nordrhein-westfälischer Amtskollege Ralf Jäger (SPD) sprach davon, dass Weise \"seine Rolle noch finden muss\". Der Innenminister von Mecklenburg-Vorpommern, Lorenz Caffier (CDU), fügte hinzu, er habe dem nichts hinzuzufügen. Später setzte wiederum Jäger nach: \"Herr Weise ist Präsident einer nachgeordneten Behörde des Bundesinnenministers.\" Einer der Auslöser für die Verstimmung war eine kurze Schilderung des saarländischen Innenministers Klaus Bouillon (CDU), in dessen Landesaufnahmestelle Flüchtlinge im Zwei-Schicht-Betrieb registriert werden. Auf seine Nachfrage, ob das nicht auch für das BAMF erwogen werden könnte, reagierte Weise nach Darstellung der Landesminister zurückhaltend bis ablehnend.", "Angeblich verwies er auf rechtliche Hindernisse. Das führte Caffier zu der Anmerkung: \"Im Zweifelsfall sind auch im öffentlichen Dienst Überstunden möglich.\" An die Adresse von Bundeskanzlerin Angela Merkel (CDU) gerichtet, sagte er, was den Kommunen und Ländern abverlangt werde, müsse auch vom Bund geleistet werden. Für weiteren Unmut sorgte, dass Weise sich angeblich außerstande sah, den Innenministern zu sagen, wie viele Asylanträge etwa in diesem Jahr bearbeitet werden könnten. Was er mitteilte, war, dass er die Produktivität bei der Bearbeitung habe steigern können. Auch die Zahl der täglich bearbeiteten Anträge habe sich erhöht, von tausend auf 1600.", "Das halten die Minister aber für nicht ausreichend. Es gebe einen Rückstand von 300000 nicht bearbeiteten Anträgen, sagte Lewentz, hinzu kämen Hunderttausende Flüchtlinge, die ihren Antrag noch nicht gestellt hätten. Die Minister wiesen im Gespräch mit Weise darauf hin, dass selbst bei der konservativen Annahme, dass täglich 3000 Flüchtlinge nach Deutschland kämen, 1600 bearbeitete Anträge nicht genug seien. Die Differenz von 1400 habe Weise aber \"nicht anerkannt\", sagte Caffier. Erst am Vortag hatten die Innenminister dem sicherheitspolitisch motivierten Vorhaben von Bundesinnenminister Thomas de Maizière (CDU) zugestimmt, die Einzelfallprüfung auch für syrische Flüchtlinge wieder einzuführen.", "Sie hatten aber verlangt, das dürfe nicht mit weiteren Verzögerungen bei der Registrierung einhergehen. De Maizière sagte daraufhin, das verstehe sich von selbst."], "gold": {"q2": "national", "q1": "yes"}, "src": "Zeitung"}, {"id": "DEC_060", "press": false, "title": "", "paras": ["FRANKFURT, 31. Januar. Als Terry Wogan 2008 als Kommentator des \"Eurovision Song Contest\" (ESC) für die BBC abtrat, gab er seinem Nachfolger Graham Norton den Rat mit auf den Weg, nicht vor dem neunten Lied mit dem Alkohol anzufangen, weil ESC-Abende ziemlich lange dauern können. Wogan saß bekanntermaßen beim alljährlichen Musikwettbewerb stets mit mindestens einer Flasche Wein (oder war es doch Whisky?) in seiner Kommentatorenbox, nicht allein weil er ohne Alkohol so manchen Gesang nicht ertragen hätte, sondern auch weil er gerne und, wie er selbst sagte, meist zu viel trank. Der Mann, der wie kein anderer schuld an der ESC-Begeisterung seiner Landsleute war, weil er so herrlich gemein über alles und jeden beim ESC herzog (\"der einzige Sinn der Veranstaltung ist doch, dass man sich über die anderen lustig macht\"), kommentierte erstmals 1971 den Grand Prix, damals noch fürs Radio, wenig später dann fürs Fernsehen.", "Im Guildo-Horn-Jahr 1998 stand er sogar selbst als Moderator auf der Bühne und führte mit Ulrika Jonsson durch den Abend in Birmingham. Sir Michael Terence Wogan (unser Bild) war Ire. Der 1938 in Limerick geborene spätere Jesuitenschüler, der zunächst in einer Bank arbeitete, bevor er 1956 beim irischen Sender RTÉ anfing, begann in den sechziger Jahren für die BBC zu moderieren. Eine seiner erfolgreichsten Sendungen war \"Wake Up to Wogan\" für Radio 2 mit teilweise acht Millionen Zuhörern. Zudem kümmerte er sich um Kinder in Not und gründete die Spendengala \"Children in Need\" mit. 2005 wurde Wogan britischer Staatsbürger und von Königin Elisabeth II. zum Ritter geschlagen.", "Noch bis zum November war er regelmäßig auf Radio 2 (\"Weekend Wogan\") zu hören. Am Sonntag ist er nach kurzer Krankheit gestorben. Wie seine Frau Helen Joyce, mit der er vier Kinder hatte und fast 51 Jahre verheiratet war, sagte, starb ihr Mann an Krebs. Norton zollte Wogan am Sonntag Respekt und teilte mit, er werde beim ESC im Mai in Stockholm ein Extra-Glas beim neunten Lied auf ihn trinken."], "gold": {"q1": "no"}, "src": "Zeitung"}], "rule": {"min_scope_correct": 2}}, "batches": [[{"id": "DE_T1_01", "press": false, "title": "Prozess gegen Glaeseker und Schmidt beginnt", "paras": ["HANNOVER, 8. Dezember. An diesem Montag beginnt vor dem Landgericht Hannover ein weiterer Korruptionsprozess, bei dem es um das Umfeld des früheren Bundespräsidenten und niedersächsischen Ministerpräsidenten Wulff geht. Dabei wird dessen früherer Sprecher und engster Berater in Hannover und später in Berlin, Olaf Glaeseker, wegen Bestechlichkeit angeklagt, sein Freund Manfred Schmidt wegen Bestechung. Mit dem Prozess gegen Wulff wegen Vorteilsannahme, der möglicherweise in zehn Tagen verkürzt oder vorzeitig beendet wird, ist der Prozess gegen Glaeseker und Schmidt nicht nur wegen der handelnden Personen eng verbunden.", "Aussagen in dem Glaeseker-Prozess könnten dem Ansehen Wulffs stärker schaden als jene im bereits laufenden Verfahren gegen ihn. Der Sachverhalt, um den es dort geht - drei sogenannte Nord-Süd-Dialoge der beiden Bundesländer Niedersachsen und Baden-Württemberg, die der Eventmanager Schmidt mit einigem finanziellen Gewinn organisierte -, ist nicht Gegenstand des Wulff-Verfahrens. Die Staatsanwaltschaft, in beiden Prozessen sind es dieselben Kläger, hatte die Vorgänge dazu untersucht, in der Frage der Nord-Süd-Dialoge aber nur Anklage gegen Glaeseker und Schmidt, nicht gegen Wulff erhoben. Vorgeworfen wird dem früheren Staatssekretär Glaeseker, er habe in den Jahren 2007 bis 2009 Sponsoren aus der Wirtschaft für die Netzwerk-Treffen in Hannover und Stuttgart gesucht und sich dafür vom Veranstalter Schmidt mehrfach nach Spanien und nach Portugal einladen lassen. Glaeseker - er wurde ebenso wie im Wulff-Prozess der mitangeklagte Filmproduzent David Groenewold niemals von den Staatsanwälten zu den Vorwürfen vernommen - hält dem entgegen, zwischen Schmidt und ihm gebe es eine alte und tiefe Freundschaft, bei denen es beiderseitige und ausgeglichene Einladungen gegeben habe.", "Zudem sei die Sponsorensuche nicht eine - als Teil des Straftatbestandes vorausgesetzte - \"dienstliche Handlung\" gewesen, sondern eine Privathandlung im Landesinteresse. Die Vorsitzende Richterin hat zwanzig Verhandlungstermine bis zunächst April angesetzt. Im Prozess sind mehrere bekannte Zeugen vorgeladen, darunter die Fernsehmoderatorin Sabine Christiansen. Wulff soll im Februar als Zeuge befragt werden. Das niedersächsische Kabinett entband Wulff am vergangenen Dienstag von seiner Schweigepflicht und erteilte ihm eine Aussagegenehmigung im Glaeseker-Prozess.", "Bei polizeilichen Vernehmungen soll Wulff sich von Glaeseker distanziert und behauptet haben, er habe von vielen Vorgängen und Urlauben nichts gewusst. Dem widersprachen andere Beteiligte: Er habe von den Urlauben Glaesekers gewusst und mit ihm in dieser Zeit auch Kontakt gehabt. Wulff hatte Glaeseker im Dezember 2011, wenige Wochen vor seinem Rücktritt vom Amt des Bundespräsidenten, ohne Begründung entlassen, ihn aber zuvor vielfach als seinen siamesischen Zwilling bezeichnet, ohne den nichts gehe. Im Rahmen der langjährigen Zweckfreundschaft hatte Glaeseker als \"Spindoctor\" das Bild Wulffs gewandelt von einem farblosen Oppositionsführer im Niedersächsischen Landtag zu einem \"Liebling aller Schwiegermütter\" und die Trennung Wulffs von seiner ersten Ehefrau durch Zusammenarbeit mit der \"Bild\"-Zeitung publizistisch wohlwollend begleiten lassen. Die Freundschaft zwischen Wulff und Glaeseker ist inzwischen, wie es heißt, zerbrochen. (Kommentar Seite 10.)"], "src": "Zeitung"}, {"id": "DE_T1_02", "press": false, "title": "Wieder deutlich mehr Kirchentagsbesucher", "paras": ["Nach Angaben der Veranstalter haben sich in Dresden 117 957 Dauerteilnehmer für den Evangelischen Kirchentag angemeldet. Das ist ein deutlicher Zuwachs im Vergleich mit dem Evangelischen Kirchentag in Bremen vor zwei Jahren, als die - für die Veranstalter wichtige - Schwelle von 100 000 Teilnehmern erreicht wurde. 1997 in Leipzig, beim ersten Evangelischen Kirchentag in Ostdeutschland nach der friedlichen Revolution, war die Zahl der Teilnehmer noch hinter den Erwartungen der Veranstalter zurückgeblieben. Das wurde vor allem auf das mäßige Interesse an Religion in den neuen Ländern zurückgeführt, während der Besucherstrom aus dem Westen damals recht konstant blieb. Befürchtungen, dies könnte sich dieses Jahr in Dresden wiederholen, haben sich nicht bestätigt: Unter den Dauerteilnehmern sind allein 26930 aus der lutherischen Landeskirche Sachsens - ein für eine Minderheitskirche erstaunlich hoher Mobilisierungsgrad. 89 Prozent der Kirchentagsbesucher sind evangelisch, acht Prozent katholisch. Mit 60 Prozent sind auch in Dresden wieder die Frauen in der klaren Mehrheit. 38 Prozent der Teilnehmer sind jünger als 30 Jahre.", "Wie gewohnt stellen Einzelteilnehmer, Gruppenteilnehmer und Mitwirkende jeweils etwa ein Drittel der Teilnehmer. Aus den Gemeinden sind allein 527 Bläserchöre mit 6151 Bläsern angereist. Zur Finanzierung des Kirchentagshaushalts von 14,8 Millionen Euro tragen laut Veranstalterangaben Teilnehmerbeiträge und Sponsoren sechs Millionen Euro, der Freistaat Sachsen 5,5 Millionen Euro, die Stadt Dresden zwei Millionen Euro, die Landeskirche eine Million Euro und der Bund 400000 Euro bei. (bin.)"], "src": "Zeitung"}, {"id": "DE_T1_03", "press": false, "title": "Hofft auf Obama", "paras": ["Die Hohepriesterin der spanischen Sozialistischen Partei hat für das neue Jahr ein \"historisches Ereignis\" von geradezu \"planetarischer\" Bedeutung vorausgesagt. Leire Pajín, Organisationssekretärin der PSOE, sah bei einem Blick in ihre politische Kristallkugel ein kosmisches Zusammentreffen \"zweier fortschrittlicher Führungskräfte auf beiden Seiten des Atlantiks\": Drüben die fortdauernd wohltuende Präsidentschaft Barack Obamas und hüben die Übernahme der rotierenden EU-Ratspräsidentschaft durch Spanien und dessen Ministerpräsidenten José Luis Rodríguez Zapatero. Der spanische Außenminister Moratinos hielt es dann zum Stichtag am 1. Januar eine Nummer kleiner, indem er versicherte, sein Chef und er würden ihre Aufgaben an der Spitze der Union \"mit Demut und Bescheidenheit\" verrichten. Zum Beweis beteuerte auch Zapatero, dass Madrid nicht daran denke, dem neuen EU-Führungsduo Herman van Rompuy und Catherine Ashton das Rampenlicht streitig zu machen.", "Im Gegenteil: Die Spanier wollen nach dem Inkrafttreten des Lissabonner Vertrags sogleich einen protokollarischen Präzedenzfall schaffen und den ständigen Präsidenten aus Belgien auch ständig präsidieren lassen. Wie sich doch die Zeiten geändert haben, seit der stets auf die Innenpolitik konzentrierte damalige Oppositionsführer sitzen blieb, als auf einer Madrider Militärparade die amerikanische Fahne an ihm vorbeizog. Es folgten nach seinem Wahlsieg 2004 (er hatte 2000 den Vorsitz der Sozialistischen Partei errungen) fünf Jahre der absichtsvollen Nichtzurkenntnisnahme im Weißen Haus, weil der Hausherr George W. Bush dem spanischen Regierungschef den abrupten Abzug der spanischen Soldaten aus dem Irak nicht verzieh. Erst mit Obama kam die erste Einladung.", "Nun hofft der Spanier, der als Gastgeschenk gerade eine Erhöhung des Truppenkontingents in Afghanistan ankündigte, so sehr zu Obamas Liebling zu werden, wie sein Vorgänger Aznar dies bei Bush gewesen war. Der unvermittelte internationale Ehrgeiz des 1960 in Valladolid geborenen Zapatero in seiner zweiten Amtsperiode fällt mit einer schweren Wirtschaftskrise daheim und dem entsprechendem Niedergang seiner Popularität zusammen. Sein Motto für die sechs Monate des EU-Postens, nämlich \"mehr Europa\", ist daher auch eine Flucht nach vorn. Die Themen Abbau der Arbeitslosigkeit (sie beträgt 20 Prozent), Wachstum (noch negativ) und Staatsdefizit (10 Prozent) will er in einen europäischen Rahmen einbetten. Das Gleiche soll für die Nachbereitung von Kopenhagen (Klimawandel), Sicherheitsfragen (Terrorismus, Immigration, Piraterie) gelten.", "Schließlich steht noch ein ganzer Strauß profilierungsfähiger EU-Gipfeltreffen auf der Tagesordnung: mit Obama, Russland, Japan, Marokko, der Mittelmeerunion, Lateinamerika, dem Maghreb. Und sogar auf einem heimischen Feld will der diskrete Büroraucher für alle EU-Gäste sichtbar Führungskraft vorführen: bei der Verschärfung des löchrigen Rauchverbots in Spanien. LEO WIELAND"], "src": "Zeitung"}, {"id": "DE_T1_04", "press": false, "title": "Risiko Pilot", "paras": ["Es ist verständlich, dass die Lufthansa den Absturz in Frankreich im ersten Schreck als Folge eines extremen Einzelfalls dargestellt hat, der nichts über die Flugtauglichkeit und Gesundheit ihres übrigen Personals aussagt. Dass der Kopilot den Dienst antrat, obwohl er krankgeschrieben war, ist ein Hinweis darauf, dass da in der Tat jemand am Werke war, der - aus welchen Gründen auch immer - seinen Arbeitgeber und die ihm anvertrauten Menschen in einem Maße hintergangen hat, das in einem verantwortungsvollen Beruf eine seltene Ausnahme sein sollte. Trotzdem ist der Vorfall so schwerwiegend, dass grundsätzlich darüber nachzudenken ist, wie der Flugverkehr vor dem Risiko Pilot besser geschützt werden kann. Wenn 149 Kunden und Mitarbeiter ums Leben kommen, muss das betroffene Unternehmen, aber auch der Gesetzgeber jedes Verfahren überprüfen und in Frage stellen. Dass die deutschen Fluggesellschaften nun vereinbart haben, dass künftig kein Pilot mehr allein im Cockpit bleiben darf, ist ein erster Schritt in die richtige Richtung.", "In einem Szenario, wie es sich vermutlich auf dem Germanwings-Flug abgespielt hat, könnte eine Flugbegleiterin immerhin noch die Tür für den ausgeschlossenen Piloten öffnen oder vielleicht durch ihre bloße Anwesenheit das Schlimmste verhindern. Der andere Schluss, den die bisher bekannten Umstände nahelegen, lautet, dass die Fluglinien sich besser um die mentale Stabilität ihres Personals kümmern müssen. Wenn ein Pilot über längere Zeiträume psychische Probleme hat, dann sollte ein Facharzt durchaus in der Lage sein, das zu erkennen. Auf Hinweise der Arbeitskollegen kann man da nicht vertrauen, denn dafür sind sie nicht geschult. Gegen solche Maßnahmen wird oft eingewandt, dass es keine hundertprozentige Sicherheit geben könne.", "Auch der Vorstandsvorsitzende der Lufthansa hat so argumentiert. Das ist richtig, trifft aber nicht den Kern der Sache. Eine Fluggesellschaft unterlässt ja auch nicht das Warten ihrer Turbinen, weil stets die Gefahr des Vogelschlags besteht. In der Flugsicherheit geht es darum, erkannte Risiken so weit wie möglich zu verringern. Auf dieser langen Liste steht nun auch der Selbst- und Massenmörder im Cockpit.", "Jede Vorkehrung, die nur einen von seiner Tat abhält, rettet viele Menschenleben."], "src": "Zeitung"}, {"id": "DE_T1_05", "press": false, "title": "Bild, Kurz, Lexikon", "paras": ["Vertrauen ist gut, Kontrolle ist besser – die Weisheit wird häufig Lenin zugeschrieben. Der Satz findet sich in keiner Quelle, aber er entspricht wohl den Überzeugungen Lenins. Vertraue, aber prüfe nach, soll er oft gesagt haben. Wer als Politiker zu sehr auf Vertrauen setzen muss, hat keine Kontrolle mehr – das zeigt das Beispiel Angela Merkels, deren Kandidat Kauder in der Unionsfraktion durchfiel. Verschiedentlich wird ihr empfohlen, im Bundestag nun die Vertrauensfrage zu stellen.", "Die Frage ist in parlamentarischen Demokratien ein dem Regierungschef vorbehaltenes Mittel, um seine Koalition auf Linie zu zwingen und so Handlungsfähigkeit zu demonstrieren. Nach Artikel 68 des Grundgesetzes kann der Bundespräsident, verfehlt der Kanzler die Mehrheit, auf dessen Vorschlag binnen 21 Tagen den Bundestag auflösen; dieses Recht erlischt, sobald das Parlament einen anderen Kanzler wählt. Die Kanzler Brandt, Kohl und Schröder nutzten 1972, 1982 und 2005 die Vertrauensfrage, um auf verfassungsrechtlich fragwürdige Weise durch bewusst herbeigeführte Niederlagen Neuwahlen zu erzwingen. Das lohnte sich für Brandt und Kohl, für Schröder nicht. Merkel will die Vertrauensfrage nicht stellen; sie scheint nicht überzeugt zu sein, die Kontrolle zu haben.", "Neuwahlen will sie auch nicht."], "src": "Zeitung"}, {"id": "DE_T1_06", "press": false, "title": "Wenn das Schule macht", "paras": ["An der Tafel steht in Schreibschrift: \"I love communism – ich liebe den Kommunismus.\" Gleichzeitig wird im Off die akute Bedrohung erläutert, der österreichische Schüler Tag für Tag ausgesetzt sind: \"Viele Lehrer scheuen nicht davor zurück, ihr meist linkes Gedankengut in die Köpfe der Schüler zu verpflanzen.\" Diese Warnung, verbunden mit dem Hinweis, dass Parteiwerbung an Schulen verboten sei und auch \"schulfremde Experten\" Parteien nicht \"in den Schmutz ziehen\" dürften, finden sich auf der neuen Webseite www.parteifreie-schule.at. Indoktrination, Manipulation und Kommunistenliebe – alles das kann neuerdings per Formular samt Beweismaterial hochgeladen und gemeldet werden. Ein Schelm, wer Böses denkt, wenn er liest, wohin Schüler oder Lehrer Agitprop-Vorfälle in Zukunft melden sollen: direkt an die FPÖ. Die ist nun zwar eindeutig eine Partei; sie will die Fälle, die ihr bekannt werden, aber von unabhängiger Seite prüfen lassen. Den konkreten Anlass, der die Aktion \"parteifreie Schule\" ausgelöst hat, den hat die FPÖ in Oberösterreich indes gleich selbst geliefert.", "Der Direktor eines Linzer Gymnasiums hatte unlängst einen Vortrag über Extremismus abbrechen lassen, nachdem der Elternvertreter und FPÖ-Parlamentsabgeordnete Roman Haider im Direktorat angerufen und, dem Vernehmen nach unterlegt mit Drohungen gegen den zuständigen Lehrer, eine Intervention des Rektors erzwungen hatte. Er war zuvor von seinem Sohn aus dem Unterricht heraus alarmiert und mit Handyfotos versorgt worden. Haiders Vorwurf: In dem Vortrag werde die FPÖ mit Rechtsextremismus in Verbindung gebracht. Der Redner, ein Welser Grünen-Politiker, sei \"Pseudo-Experte und Linksextremist\". Mit der SZ wollte Haider nicht sprechen, er schickte aber Material: parlamentarische Anfragen zu politischen Aktivitäten in Schulen und zu der Frage, wie viel Schüler für Vorträge zahlen müssten.", "Thomas Rammerstorfer, im Hauptberuf in der Altenpflege tätig und seit Jahren als Autor und Vortragender in Sachen Extremismus unterwegs, kann Auskunft geben: Er bekam 170 Euro. Die Folien zu seinem Vortrag kann man nachlesen. Die FPÖ kommt einmal vor – im Zusammenhang mit ihrer intensiven Verquickung mit schlagenden, oft rechtsextremen Verbindungen. Als er auf Druck der FPÖ gestoppt wurde, diskutierte die Klasse gerade über Scientology. Rammerstorfer, der auch in KPÖ-Broschüren publiziert, wird seither in Linz persönlich bedroht.", "Als Angestellter des FPÖ-dominierten Magistrats in Wels ist er nun auch beruflichem Druck ausgesetzt. Noch beweist er Humor: Derzeit gebe er \"zehn Prozent Rabatt auf abgebrochene Vorträge\". Eine Untersuchung habe keine Verfehlung des Redners oder des Lehrers ergeben, sagt Landesschulratspräsident Fritz Enzenhofer. Er habe Haider, dem erregten Vater und Politiker, angeboten, selbst vor der Klasse zu reden, aber der habe abgelehnt. Enzenhofer hält das Ganze für eine \"Inszenierung\", um Druck auf Schulbehörden auszuüben.", "Natürlich müsse eine Schule abwägen, wo Staatsbürgerkunde aufhöre und Parteipolitik anfange. Solange aber Sozialkunde in Österreich immer noch Teil des Geschichtsunterrichts sei, gebe es eher zu wenig politische Bildung an den Schulen."], "src": "Zeitung"}, {"id": "DE_T1_07", "press": false, "title": "Bild, Prozessbericht, Überblick", "paras": ["Europa und der Datenschutz Eigentlich war es schon lange klar: US- Geheimdienste greifen auf Massen von Internetdaten zu, deshalb können Daten in den USA nicht sicher sein. Nun hat dies auch der Europäische Gerichtshof festgestellt. Das Urteil trifft Facebook und andere Unternehmen, die vom Wissen über ihre Kunden profitieren. Werden sie den Datenschutz jetzt ernst nehmen? Ende einer Legende Die Vereinbarung zwischen EU und Amerika zum Datenschutz war von Anfang an mangelhaft.", "Nun müssen Europas Behörden entscheiden, wie streng sie das Urteil umsetzen Natürlich mussten ein paar Superlative her, um die historische Dimension des Luxemburger Facebook-Urteils begreifbar zu machen. Es sei ein \"starkes Signal\", ein \"Paukenschlag\", ein \"Meilenstein für den Datenschutz\", war nach der Verkündung des Urteils zu lesen. Aber anders als im sonst üblichen Wettbewerb um die lauteste Vokabel war nichts davon übertrieben. Man muss sich das einmal vor Augen halten: Der globale Datenfluss bildet das Adernsystem der digitalen Wirtschaft, der Schutz persönlicher Informationen gilt da eher als Sand im ökonomischen Getriebe und noch dazu als Sicherheitsrisiko, falls man den nimmermüden Sammlern in den US-Geheimdiensten glauben mag. Die Zeichen deuten also eher auf Erosion – und just in dieser Situation spricht der Europäische Gerichtshof (EuGH) ein Machtwort.", "Es lautet: Der europäische Datenschutz ist ein starkes Grundrecht, das sogar über den Atlantik hinausreicht. Der Datenfluss gen USA ist an EU-Standards gebunden, das Grundrecht bleibt nicht irgendwo im Glasfaserkabel hängen. Das Verfahren hat das Zeug zu einer echten Heldengeschichte. Dem findigen Wiener Jurastudenten Max Schrems gelingt es, von Facebook eine endlose Liste seiner dort gespeicherten Daten zu erhalten. Und weil Facebook, wie man durch Edward Snowdens Enthüllungen gelernt hat, ein Selbstbedienungsladen für den datenhungrigen US- Geheimdienst NSA ist, klagt er sich bis zum EuGH durch.", "Und zwar – Glück für ihn – in einer Phase, in der sich der EuGH als europäisches Grundrechtegericht zu positionieren beginnt; das Gericht hat die Vorratsdatenrichtlinie gekippt und Google (\"Recht auf Vergessenwerden\") in die Schranken gewiesen. Dass der EuGH vor einer personellen Zäsur steht – Präsident Vassilios Skouris räumt an diesem Mittwoch nach zwölf Jahren seinen Schreibtisch –, mag die Bereitschaft für ein geschichtsträchtiges Urteil begünstigt haben. Jedenfalls, so ist zu hören, standen die Richter mit großer Mehrheit hinter dem Spruch; nur einer von fünfzehn soll dagegen gestimmt haben. Die Grundaussage des Urteils ist klar. Der Gerichtshof hat das sogenannte Safe-Harbor- Abkommen zum \"angemessenen Schutzniveau\" in den USA für ungültig erklärt.", "Das war im Grunde wenig verwunderlich, denn Safe Harbor war, rechtsstaatlich gesehen, schon immer ein merkwürdiges Konstrukt. Damit wurde unterstellt, europäische Daten landeten bei ihrem Transfer in die USA in einem \"sicheren Hafen\" – allerdings ohne hinreichende Kontrolle durch US-Behörden und auf der Grundlage einer \"Selbstzertifizierung\" der beitretenden Unternehmen, die sich damit gleichsam selbst den datenschutzrechtlichen Persilschein ausstellten. Die Pointe des Urteils: Laut EuGH ergibt sich nicht einmal aus der Safe-Harbor-Erklärung selbst, welche die EU-Kommission im Jahr 2000 abgegeben hat, dass die Daten in den USA hinreichend geschützt seien – die Geschichte vom sicheren Hafen war schon immer eine Legende. Die Erklärung enthalte \"keine hinreichenden Feststellungen\" zu den Maßnahmen, mit denen die USA ein \"angemessenes Schutzniveau\" gewährleisten wollten. Ganz im Gegenteil, die Kommission selbst habe erklärt, dass nach US-Recht im Zweifel der Datenschutz hinter der nationalen Sicherheit zurückstehen müsse.", "Anders ausgedrückt: Der Datenschutz stand unter dem Vorbehalt eines Zugriffs der NSA, etwa im Zuge des Programms Prism, mit dem massenhaft Internetdaten erfasst werden. \"Das ist eine späte Genugtuung für Edward Snowden\", sagt der Hamburger Datenschutzbeauftragte Johannes Caspar. Der Datenschützer, zuständig auch für Facebook Deutschland, wird sich am Donnerstag in Brüssel mit seinen europäischen Kollegen und am Freitag in Hannover mit den deutschen Datenschützern treffen, um über die Konsequenzen aus dem Urteil zu beraten. Denn mit dem Urteil kommt den Datenschützern eine Schlüsselrolle zu. Sie wollen sich auf ein gemeinsames Vorgehen verständigen, auch, weil einzelne Behörden im Konflikt mit den Konzernen womöglich überfordert sind; das Hamburger Landesamt verfügt über gerade mal 16Mitarbeiter.", "Zwei Optionen sind denkbar: entweder eine Übergangsfrist für die rund 4400 Unternehmen, die im Safe-Harbor-Abkommen aufgelistet sind, oder, der schlimmste Fall für die Wirtschaft, der sofortige Stopp des Datenflusses. Das müssen nun Europas Datenschützer entscheiden. Zwar haben sich die Unternehmensjuristen bereits auf die Suche nach Auswegen begeben. Denkbar sind etwa sogenannte Standardvertragsklauseln oder auch konzerninterne Datenschutzgarantien; auch über eine ausdrückliche Einwilligung der Nutzer zum Datentransfer in den unsicheren Hafen wird nachgedacht. Ob das angesichts der Grundsatzkritik des EuGH am US-Datenschutz reichen wird, ist allerdings fraglich: \"Nach diesem Urteil wird es ganz schwer, den Datenfluss in die USA über andere Instrumente aufrechtzuerhalten\", sagt Caspar.", "Ähnlich sieht es Tobias Neufeld von der Anwaltskanzlei Allen & Overy: \"Das Prism-Problem bekommen wir dadurch nicht gelöst.\" Bleiben die laufenden politischen Verhandlungen zwischen EU und USA über ein neues Schutzabkommen. Und dort liegen künftig nicht nur die Wirtschaftsinteressen auf dem Tisch, sondern auch die EU-Grundrechtecharta. Der EuGH hat hier ein paar Brandmauern eingezogen. Erstens: Das Datenschutzniveau in den USA muss jenem in der EU \"gleichwertig\" sein – und nicht nur \"angemessen\", wie die bisherige, eher wachsweiche Formulierung lautete. Zweitens: Wer der NSA eine Hintertür öffnet, rührt an den Kern des Datenschutzes.", "Eine Regelung, die den US-Behörden den generellen Zugriff auf den Inhalt elektronischer Kommunikation gestatte, verletze den \"Wesensgehalt\" des Grundrechts auf Achtung des Privatlebens. Und drittens: Das oberste EU-Gericht behält sich eine \"strikte Kontrolle\" vor. Dieser letzte Punkt dürfte zu den wichtigsten Aussagen des Urteils gehören. Der \"Wertungsspielraum\" der Kommission sei \"eingeschränkt\" – was nichts anderes bedeutet, als dass die Zeit für faule Kompromisse vorbei ist. Die Richter in Luxemburg wollen sich den Datenschutz nicht mehr aus den Händen nehmen lassen.", "Bisher konnten sich die Unternehmen selbst einen Persilschein ausstellen Die Richter behalten sich eine \"strikte Kontrolle\" der Umsetzung vor Er hat eine Entscheidung des Europäischen Gerichtshofs erstritten: der Wiener Jurastudent Max Schrems am Dienstag in Luxemburg."], "src": "Zeitung"}, {"id": "DE_T1_08", "press": false, "title": "Bild, Glosse / Satire", "paras": ["(SZ) Wenn man den deutschen Außenminister mit einem Tier vergleichen wollte – was man übrigens unterlassen sollte, denn Tiervergleiche gelten als unstatthaft –, dann müsste es die Eule sein. Nicht die ganz normale Eule mit ihrem feinen Schuhu-Ruf zu Zeiten, wenn alles schläft und über deutschen Flughäfen das Nachtflugverbot hängt. Nein, die Eule der Minerva wäre als Referenzeule für den Minister angemessen. Allerdings käme für Heiko Maas einzig die Hegel'sche Eule der Minerva infrage, jene also, die erst in der Dämmerung ihren Flug beginnt, zu einem Zeitpunkt, da alle geschichtlichen Ereignisse bereits geschehen sind. Maas hat nämlich am Wochenende schon wieder einen Flug verpasst, weil eine Hilfsturbine zu wenig Druckluft zum Starten auf der Pfanne hatte.", "Deshalb musste von außen Luft reingepustet werden. Was sind das denn bitte für irre Allegorien? Rein statistisch gesehen steht Heiko Maas mit seinen bislang drei Flugverspätungen in diesem Jahr einigermaßen gut da. Ein durchschnittlicher Easyjet-Kunde, der womöglich noch in Tegel starten oder landen muss, ist naturgemäß darauf eingestellt, einen Großteil seines künftigen Lebens unten im Sicherheitsbereich oder oben in der Warteschleife verbringen zu müssen. Aber ein Minister, der mit den besten Maschinen seines Landes unterwegs ist und bei jeder Reise Gefahr läuft, verspätet einzutreffen, muss mit höhnischen Schulterklopfszenarien seiner Kollegen rechnen.", "Kollegen aus Burundi, Nepal und Österreich sind mit ihren lustigen Flugzeugen pünktlich und erholt am Zielort eingetroffen. Nur der deutsche Minister bekommt seine Zeitzonen gewissermaßen von der Flugbereitschaft mitgeliefert. Warum sind die Verspäteten, obwohl man ihrer ungeduldig harrt, nicht gern gesehen? Warum gilt das eigentlich sympathische \"Fangt schon mal ohne mich an\" immer noch als Zeichen von Unzuverlässigkeit und weniger als freundliche Absage an die Wichtigtuerei? Wäre Cäsar später zur Senatssitzung gekommen, hätte Brutus ins Leere gestochen.", "Die größte Verachtung für notorisches Zuspätkommen muss die Deutsche Bahn einstecken – und es stimmt natürlich, die traurigen Momente des außerplanmäßigen Halts sind die großen strategischen Niederlagen unseres durchgetakteten Lebens. Aber was würden wir kleinen und großen Rädchendreher schimpfen und blöd aus der Baldessarini-Wäsche gucken, wenn die Bahn plötzlich zu früh käme. Wenn der Zug bereits drei Minuten vor unserer Ankunft mit der wehenden Flagge der vorauseilenden Pünktlichkeit Richtung Frankfurt Flughafen abratterte? Und womit wäre uns und unserem Land gedient, wenn Heiko Maas zu jedem Gipfeltreffen einen Tag früher einträfe als alle anderen? Wir wären isoliert.", "Lassen wir Heiko Maas Zeit; nennen wir seine Art, zu spät zu kommen, diplomatisch und deeskalierend, ja nennen wir sie freundlich \"erweiterte Pünktlichkeit\"."], "src": "Zeitung"}, {"id": "DE_T1_09", "press": true, "title": "", "paras": ["Der Rechtsausschuss des Europaparlaments hat für die umstrittene Reform des europäischen Urheberrechts gestimmt. Joana Cotar, AfD-Bundestagsabgeordnete und stellv. Obfrau im Ausschuss Digitale Agenda, nimmt dazu wie folgt Stellung: \"Netz DG und DSGVO sind anscheinend nicht genug, nun sollen auch noch Uploadfilter folgen. Es ist mir völlig unverständlich, wie der Rechtsausschuss des Europaparlaments einer so weitreichenden, freiheitsfeindlichen und undurchdachten Richtlinie zustimmen konnte. Ebenfalls unverständlich ist die Tatsache, dass sich die Gro Ko im Koalitionsvertrag ausdrücklich gegen Uploadfilter ausgesprochen hat, Verhandlungsführer Axel Voss von CDU sich aber auf europäischer Ebene vehement für solche Filter einsetzt.", "Hier werden die deutschen Wähler an der Nase herumgeführt. Die geplanten Uploadfilter bedeuten das Aus für das Internet wie wir es kennen. Algorithmen sind gänzlich ungeeignet, um Urheberrechtsverletzung sinnvoll zu erkennen, Overblocking ist vorprogrammiert. Wie beim Netz DG sind die warnenden Stimmen der Fachleute und Internetpioniere laut, doch die Mehrheit der Abgeordneten ignorierte diese Bedenken, sie stimmte für eine Regelung, die der Zensur Tür und Tor öffnet und für ein Leistungsschutzrecht, das in Deutschland bereits krachend gescheitert ist. Die Einführung auf EU-Ebene entbehrt schlicht jeglicher Logik.", "Die AfD lehnt diesen weiteren Angriff auf die Meinungsfreiheit strikt ab und fordert die Bundesregierung dazu auf, alles dafür zu tun, dass dieses Vorhaben der EU keine Realität wird. Setzen Sie sich wenigstens einmal lautstark FÜR die Freiheit ein, liebe Kollegen der Union und der SPD!\""], "src": "Pressemitteilung einer Partei (AfD)"}, {"id": "DE_T1_10", "press": true, "title": "", "paras": ["\"Die deutsche Entwicklungspolitik hat in Afghanistan ihre Hausaufgaben gemacht. Fortschritte beim Aufbau des Landes sind sichtbar und kommen bei der Bevölkerung an. Dadurch spüren die Menschen, dass es sich für sie lohnt, die afghanische Regierung zu unterstützen und mit der internationalen Staatengemeinschaft zusammenzuarbeiten: Den Verlockungen der Extremisten und Terroristen wird damit der Boden entzogen. Die christlichliberale Koalition ist bereit, sich mit deutscher Entwicklungszusammenarbeit langfristig in Afghanistan zu engagieren. Dies erfordert aber, dass sich auch die Regierung von Afghanistan, angefangen beim Präsidenten, stärker dem langfristigen Gemeinwohl verschreibt und die Korruption und den Drogenanbau bekämpft.", "Tut sie dies nicht oder nur halbherzig, ist der Einsatz deutscher Steuermittel in Afghanistan nicht zu rechtfertigen. Trotz erreichter Erfolge bleiben viele Aufgaben bestehen. Angesichts des geringen Ausgangsniveaus der Entwicklung ist es eine langfristige Aufgabe der afghanischen Regierung und der internationalen Entwicklungszusammenarbeit, in der Breite nachhaltig gute Lebensbedingungen zu erreichen. Deutschland wird daher auch nach der Beendigung der internationalen militärischen Präsenz über die Entwicklungszusammenarbeit in Afghanistan präsent bleiben, sofern die Sicherheitslage dies zulässt.\" Hintergrund: In afghanischen Städten haben eine Million Menschen dank deutscher Hilfe eine bessere Trinkwasserversorgung. 800.000 Menschen haben eine bessere Stromversorgung. Tausende von Haushalten erhalten durch den Aufbau einer Mikrofinanzbank Kredite.", "Tausende Schüler können zusätzlich in Grundschulen gehen. Mehr als 2.000 Auszubildende erhalten eine berufliche Bildung (Quelle: Bundesministerium für wirtschaftliche Zusammenarbeit und Entwicklung)."], "src": "Pressemitteilung einer Partei (CDU/CSU)"}, {"id": "DE_T1_11", "press": true, "title": "", "paras": ["Zur Unterzeichnung des Kooperationsvertrags zwischen dem Goethe-Institut und den großen technischen Universitäten in Deutschland erklären die Sprecherin für Auswärtige Kultur- und Bildungspolitik der SPD-Bundestagsfraktion Ulla Schmidt und die zuständige Berichterstatterin Ulla Burchardt: Die SPD-Bundestagsfraktion begrüßt, dass in Zukunft das Goethe-Institut im Rahmen der Partnerschulinitiative (PASCH) mit den TU9, der Allianz der führenden technischen Universitäten in Deutschland kooperieren wird. Das Goethe-Institut betreut im Rahmen der PASCH-Initiative weltweit Schulen, an denen die Deutsche Sprache vermittelt wird. Durch diese Kooperation wird das Goethe-Institut dazu beitragen, Schülerinnen und Schüler in vielen Ländern auf ein Studium in den so genannten MINT-Fächern in Deutschland vorzubereiten (MINT = Mathematik, Informatik, Naturwissenschaft, Technik). Viele Absolventinnen und Absolventen werden in Deutschland bleiben und mit ihrer hochwertigen Qualifikation einen wichtigen Beitrag auf dem Deutschen Arbeitsmarkt leisten. Absolventinnen und Absolventen, die in ihre Herkunftsländer zurückkehren, sind wichtige Mittler im kulturellen Dialog und können in ärmeren Ländern zur Entwicklung beitragen.", "Die SPD-Bundestagsfraktion fordert, die Partnerschulinitiative weiter auszubauen, auch mit dem Ziel, noch mehr jungen Menschen aus anderen Ländern ein Studium in Deutschland zu ermöglichen – unter anderem in den MINT-Fächern. Dazu fordern wir, Mittel aus dem Sonderprogramm \"Bildung und Forschung\" zusätzlich zu investieren. Diese Mittel werden dem Auswärtigen Amt in Höhe von 92 Millionen Euro zur Verfügung gestellt. Sie dürfen nicht zum Stopfen von Haushaltslöchern verwendet werden."], "src": "Pressemitteilung einer Partei (SPD)"}, {"id": "DE_T1_12", "press": true, "title": "", "paras": ["Zur Bekanntgabe der Details zum Ankaufprogramm der EZB für ABS erklärt Dr. Gerhard Schick, Sprecher für Finanzpolitik: Der von der EZB angekündigte Aufkauf von ABS-Papieren wird keines der Probleme in Europa lösen. Im Gegenteil, erneut könnten Risiken aus dem Bankensektor von der Öffentlichkeit übernommen werden. An der derzeitigen Investitionsschwäche, an den Arbeitslosenquoten in Europa bis zu 25 Prozent und an der anhaltenden Deflationsgefahr wird das ABS-Programm der EZB nichts ändern. Denn es sind nicht Finanzierungsengpässe, die die Unternehmen bei Investitionsentscheidungen zögern lassen, sondern die schwache gesamtwirtschaftliche Nachfrage.", "Nur ein europäisches Investitionsprogramm kann hier Abhilfe schaffen. Der Ankauf von ABS-Papieren ist hingegen aus zweierlei Gründen höchst problematisch: Erstens drohen neue Risiken für die Steuerzahler. Die EZB wird am Markt für die ABS-Papiere allenfalls etwas bewegen können, wenn sie auch Papiere aufkauft, die sonst am Markt keine Abnehmer finden. Sie übernimmt auf diese Weise zwangsläufig Risiken aus den Bankbilanzen, die am Ende entweder bei der EZB verbleiben oder von den Mitgliedstaaten übernommen werden. De facto wird so versucht, Banken zu stabilisieren.", "Bankenrettung ist aber nicht Aufgabe der EZB, schon gar nicht zum Nulltarif. Auch hier sind die Regierungen und die Bankenaufsichten gefordert, die dafür sorgen müssen, dass die Banken ihre Bilanzen in Ordnung bringen und zwar nicht auf Kosten der Allgemeinheit, sondern unter Beteiligung der Eigentümer und gegebenenfalls auch der Gläubiger. Zweitens verfestigt sich das Bild einer Zentralbank, die immer dann einspringt, wenn die Politik nicht handeln will. Der Teufelskreis schwache Nachfrage, schwache Investitionen und hohe Arbeitslosigkeit kann nur von den Regierungen durchbrochen werden. Die Politik muss sich dieser Aufgabe endlich stellen und nicht darauf warten, dass die Zentralbank mit Maßnahmen der Geldpolitik realwirtschaftliche Probleme zu lösen versucht.", "Dies kann nicht gelingen."], "src": "Pressemitteilung einer Partei (Bündnis 90/Die Grünen)"}, {"id": "DE_T1_13", "press": true, "title": "", "paras": [". Der Bundesrat hat heute das Gesetz zur Neuregelung der Bestandsdatenauskunft gebilligt. Dazu erklärt die stellvertretende Vorsitzende und innenpolitische Sprecherin der FDP-Bundestagsfraktion Gisela PILTZ: Der Bundesrat hat heute dem Gesetz zur Neuregelung der Bestandsdatenauskunft zugestimmt und so den Weg für ein deutliches Plus an rechtsstaatlichen Hürden bei den Befugnissen der Sicherheitsbehörden frei gemacht. Das vom Bundesverfassungsgericht für verfassungswidrig erklärte Gesetz, das von Rot-Grün eingeführt worden war, wurde durch die Neuregelung mit rechtsstaatlichen Hürden wie Benachrichtigungspflichten und Richtervorbehalt versehen. Die Abfragebefugnis richtet sich nur auf Bestandsdaten, nicht auf Verkehrsdaten und erst recht nicht auf Inhaltsdaten von Telekommunikation.", "Es geht etwa um Daten wie den Inhaber einer Telefonnummer oder auch einer IP-Adresse zu einem bestimmten Zeitpunkt. Eine Speicherverpflichtung der Provider ist mit dem Gesetz nicht verbunden. Das Gesetz regelt zudem nur die Abfrage in konkreten Einzelfällen, keine Massenabfragen. Ein Zugriff der Sicherheitsbehörden auf Daten zum Surfverhalten oder gar auf E-Mail-Inhalte ist mit dem Gesetz nicht verbunden. Anders als zu rotgrünen Zeiten sind nun die Befugnisse der Sicherheitsbehörden mit strikten rechtsstaatlichen Vorgaben versehen.", "Anders als nach der bisherigen Rechtslage dürfen nur noch die im Gesetz explizit genannten Behörden überhaupt auf die Daten zugreifen. Zudem dürfen Zugangssicherungsdaten wie PINs oder PUKs, die bisher nach dem verfassungswidrigen rotgrünen Gesetz ohne besondere Sicherungsmechanismen abgefragt werden durften, nur noch mit Richtervorbehalt abgefragt werden. Zudem müssen die Betroffenen der Abfrage von dynamischen IP-Adressen anders als bisher benachrichtigt werden. Wie schon im bisher geltenden, von Rot-Grün eingeführten Recht ist die Abfrage zu Zwecken der Verfolgung von Straftaten und Ordnungswidrigkeiten sowie zur Gefahrenabwehr möglich. Eine Ausweitung der Befugnisse liegt darin nicht.", "Das Bundesverfassungsgericht hatte diese Zwecke ausdrücklich als verfassungsgemäß anerkannt. Selbstverständlich dürfen die Daten aber nicht willkürlich abgefragt werden, sondern nur dort, wo die Kenntnis eines bestimmten Bestandsdatums es erforderlich ist, um einen Verstoß gegen die Rechtsordnung zu verfolgen. 358-Piltz-Grundrechtsschutz.pdf"], "src": "Pressemitteilung einer Partei (FDP)"}, {"id": "DE_T1_14", "press": true, "title": "", "paras": ["\"Obamas Atom-Gipfel geht am eigentlichen Problem vorbei. Atomwaffen bleiben generell gefährlich, nicht nur, wenn sie in falsche Hände fallen\", kommentiert der stellvertretende Vorsitzende der Fraktion DIE LINKE, Jan van Aken, den Beginn des zweitägigen Atomgipfels in Washington zur Nichtverbreitung und Sicherung von militärischem und zivilem Nuklearmaterial. Van Aken weiter: \"Die Atomtechnologie ist immer eine Gefahr, egal wo sie eingesetzt und von wem sie kontrolliert wird. Mit jedem AKW und mit jedem Jahr Laufzeit wächst die Gefahr, dass nukleares Material für Bomben oder Atomwaffen verwendet wird. Die Bedrohung ist real, aber die Antworten in Washington auf diese Bedrohung sind die falschen.", "Auch mit noch so viel Kontrollen und Drohungen wird sich das nukleares Spaltmaterial auf dieser Welt nicht von Militärs und Terroristen fernhalten lassen. Wirkliche Sicherheit bietet nur ein weltweiter Atomausstieg. Dazu gehört eine umfassende atomare Abrüstung in Ost und West, ein sofortiger Stopp aller Atomexporte, ein schneller Atomausstieg in Deutschland und zum Beispiel auch ein Aussetzen des Atomdeals zwischen Indien und den USA. Obama ist unglaubwürdig, wenn er einerseits vor den atomaren Gefahren warnt, andererseits aber Indien indirekt bei der atomaren Aufrüstung unterstützt. Nichtweiterverbreitung und Abrüstung von Atomwaffen sind wichtige Ziele.", "Auf der Konferenz zum Atomwaffensperrvertrag im Mai in New York kann Obama zeigen, wie wichtig sie ihm sind.\""], "src": "Pressemitteilung einer Partei (Die Linke)"}, {"id": "DE_T1_15", "press": true, "title": "", "paras": ["Wie der parlamentarische Staatssekretär im Innenministerium, Stephan Mayer (CSU), bekannt gab, soll es eine Erschwerniszulage für Bundespolizisten geben, die Abschiebeflüge begleiten. Der AfD-Bundestagsabgeordnete und Mitglied des Innenausschusses, Lars Herrmann, zeigt sich darüber erfreut: \"Da ich als Bundespolizist selbst lange Zeit mit der Abschiebung vor allem nordafrikanischer Flüchtlinge befasst war, kenne ich die tatsächliche Situation sehr gut und hatte diesen Vorschlag bereits vor über einem Jahr gemacht. Damals hatte ich im Innenausschuss gegenüber Innenminister Seehofer genau das gefordert, was das Innenministerium nun umsetzt. Seehofer schloss seinerzeit eine solche Zulage noch aus. Lapidar meinte er, dass man nicht für alles eine Zulage zahlen könne.", "Der dienstliche Alltag von den sogenannten 'Personenbegleitern Luft' ist jedoch alles andere als leicht. Neben Widerstandshandlungen – vor allem bei Schüblingen aus afrikanischen Ländern – müssen die Beamten nicht nur körperlich fit sein, sondern auch seelische Stabilität vorweisen. Umso erfreulicher ist es, dass die Bundesregierung nun eine Forderung der AfD übernimmt. Ich hoffe, dass das entsprechende Gesetz zur Modernisierung der Beamtenbesoldung bald vorgelegt wird. Als AfD ist es uns egal, wer 'sein' Gesetz durchbekommt.", "Wichtig ist, dass sich in der Sache etwas zum Positiven verändert. Ich freue mich, mit meinem Vorschlag etwas für meine Kollegen bewegt zu haben. AfD wirkt!\""], "src": "Pressemitteilung einer Partei (AfD)"}, {"id": "DE_T1_16", "press": true, "title": "", "paras": ["\"Auch im 66. Jahr nach Verabschiedung der Allgemeinen Erklärung der Menschenrechte ist der Weg zu ihrer weltweiten Umsetzung noch weit. Vor allem durch die aktuellen Krisen im Nahen Osten und in der Ostukraine haben die Menschenrechtsverletzungen ein Ausmaß angenommen, das wir längst überwunden geglaubt hatten. So kosteten der Bürgerkrieg in Syrien und der Krieg gegen das Terrornetzwerk des sogenannten Islamischen Staates allein im zurückliegenden Monat mehr als 5.000 Menschenleben. Der syrischen Beobachtungsstelle für Menschenrechte zufolge waren mehr als 4.000 Tote in Syrien zu beklagen.", "Im Irak verloren allein im Monat November 1.000 Menschen ihr Leben. Auch die Meldungen aus der Ostukraine über den Tod Tausender erschrecken uns zutiefst. Immer mehr Menschen fliehen aus der Region. Nach Angaben des UNHCR wurden rund 430.000 innerhalb des Landes vertrieben. Nach der völkerrechtswidrigen Annexion der Krim spüren die Minderheiten dort einen wachsenden Druck aus Moskau.", "Vor allem die Krimtataren fürchten, erneut zum Verlassen der Heimat gezwungen zu sein. Diese Angst sitzt tief und ist offenbar wohl begründet: So wurde die Ankündigung der Minderheit, am Tag der Menschenrechte gegen die Einschränkung ihrer Rechte auf die Straße gehen zu wollen, mit einer Warnung der russischen Behörden vor illegalen Demonstrationen unterbunden. Wir fordern Russland mit Nachdruck dazu auf, auf der annektieren Halbinsel Krim die Rechte der Minderheiten zu wahren. Der Internationale Tag der Menschenrechte erinnert vor allem an die Bedeutung der Freiheit. Die westlichen Demokratien müssen den weltweiten Herausforderungen entschlossen und auf der Basis gemeinsamer Werte einheitlich entgegentreten.", "Die Wahrung der europäischen Nachkriegsordnung, der Kampf gegen die Expansion des Terrornetzwerks IS, die Linderung der Not der Flüchtlinge in Syrien, im Irak, aber auch in der Ukraine sind das Gebot der Stunde. Nur so können wir den Menschenrechten weltweit Geltung verschaffen.\""], "src": "Pressemitteilung einer Partei (CDU/CSU)"}]], "screeners": [{"id": "DEC_046", "press": false, "title": "", "paras": ["LONDON, 22. April. Die Juwelenräuber, die im August vergangenen Jahres Diamantschmuck im Wert von mehreren Millionen Euro aus einem Juweliergeschäft in der Londoner Bond Street erbeuteten, sind aufgrund von DNA-Spuren ermittelt worden. Neun Mitglieder der Bande stehen jetzt wegen des Raubes vor einem Geschworenengericht in Woolwich. Alle bestreiten die Beteiligung an der Tat.", "Zwei Männer hatten im August, stark geschminkt und in ihrem Äußeren um viele Jahre älter wirkend, die Geschäftsräume des Juweliers Graff in der teuersten Londoner Einkaufsgegend betreten. Die drei Wachleute eines privaten Sicherheitsdienstes an der Eingangstür des Ladens passierten sie unbehelligt. Im Inneren zogen sie Pistolen, zwangen damit Angestellte des Ladens, Vitrinen und Schaufenster zu öffnen, und räumten den Schmuck in einen Plastikbeutel. Als einer der Sicherheitsbeamten Anstalten machte, ihrer habhaft zu werden, gaben die Räuber Schüsse ab. Sie verschwanden in mehreren auf der Straße geparkten Wagen; die Beute warfen sie einem wartenden Motorradfahrer zu.", "Im Laufe der Gerichtsverhandlung stellte sich heraus, dass die Polizeifahnder den Angeklagten durch DNA-Reste auf die Spur kamen, die sich an den Schminkbestecken befanden, mit denen sie Stunden vor der Tat in einem Künstler-Studio ihr Aussehen hatten verändern lassen. Den Mitarbeitern des Schminkstudios hatten die Täter weisgemacht, sie wollten in einem Musikvideo agieren und hätten deswegen älter zu wirken. Offenbar fanden sich Reste ihrer Erbinformationen an einer Mascara-Bürste."], "gold": {"q1": "no"}, "src": "Zeitung"}, {"id": "DEP_007", "press": true, "title": "", "paras": ["\"Die Daten zur Kinderbetreuung von der Bertelsmann Stiftung belegen das Versagen der Bundesregierung. Die bekannten Probleme wurden ausgesessen\", kommentiert Norbert Müller, kinder- und jugendpolitischer Sprecher der Fraktion DIE LINKE, den aktuellen Ländermonitor frühkindliche Bildungssysteme der Bertelsmann Stiftung. Müller weiter: \"107.200 zusätzliche Vollzeitbeschäftigte zu jährlich rund 4,9 Milliarden Euro mahnt die Studie an, um einen Fachkraft-Kind-Schlüssel herzustellen, der bundesweit einheitlich und nach Ansicht zahlreicher Forscher notwendig wäre, um Frühförderung und gute Standards in der Betreuung zu gewährleisten. Doch dies ist nur eine von mehreren Baustellen. Es fehlt an Fachpersonal, es fehlen bis zu 350.000 Kita-Plätze - ohne die Themen Kitaöffnungszeiten, die immensen Unterschiede bei den Elternbeiträgen und die Aufwertung des Berufsfeldes Kita auch nur gestreift zu haben.", "Der zusätzliche Finanzbedarf im Kitasystem liegt letztendlich bei deutlich über zehn Milliarden Euro jährlich. Dazu schweigt die Bundesregierung konsequent. So darf es nicht weitergehen. DIE LINKE bleibt dabei und fordert ein Kitaqualitätsgesetz und den dauerhaften Einstieg des Bundes auch in die laufenden Betriebskosten der Kitas. Zudem müssen wir schrittweise die Beitragsfreiheit herstellen.", "Nur so können wir sicherstellen, dass Kinder gleichwertige Bedingungen zum Aufwachsen vorfinden und der Verfassungsauftrag zur Herstellung gleichwertiger Lebensverhältnisse im Bundesgebiet umgesetzt wird.\""], "gold": {"q2": "national"}, "src": "Pressemitteilung einer Partei (Die Linke)"}], "repeat_checks": [], "repeat_after": [], "screener_every": 5, "pilot": false, "preview_training": false, "guide_html": "<div class='guide'><h1>Leitfaden: politische Artikel</h1><p class='gl'>Sie lesen kurze Texte und beantworten je zwei Fragen: Geht es um Politik, und wenn ja, geht es hauptsächlich um nationale oder um internationale Politik? Einige Texte sind per Definition politisch. Bei diesen werden Sie nur nach dem nationalen oder internationalen Kontext gefragt. Zunächst sehen Sie Beispiele mit den Antworten des Forschungsteams, sowie eine kurze Qualifikation, bevor die Kodieraufgabe startet. Wichtig: Das Thema entscheidet, nicht ein einzelner Satz!</p><h2>Q1. Geht es in diesem Artikel um Politik?</h2><div class='ex ok'><p class='gl'>YES = Politik ist das Hauptthema, d.h.:</p><ul class='gl'><li>Regierung, Parlament, Parteien, Wahlen oder Gesetze</li><li>Politikerinnen und Politiker in ihrer politischen Rolle,</li><li>öffentliche Politik zu Steuern, Sozialleistungen, Schulen, Migration, Gesundheit, etc.,</li><li>Proteste, Gewerkschaften, sowie Forderungen von Bürgerinnen und Bürgern,</li><li>Wirtschaftsnachrichten,</li><li>Politik in einem anderen Land.</li></ul></div><div class='ex ok'><p class='gl'>NO = Themen ohne Bezug zur Politik:</p><ul class='gl'><li>Sport, Kultur oder Lifestyle,</li><li>Prominente und Human-Interest-Geschichten,</li><li>Nachrichten über private Unternehmen.</li></ul></div><p class='sp'>&nbsp;</p><h2>Q2. Geht es hauptsächlich um deutsche (also nationale) Politik oder um internationale Politik?</h2><div class='ex ok'><p class='gl'>NATIONAL = das Hauptthema ist eine nationale Angelegenheit:</p><ul class='gl'><li>die Bundesregierung, der Bundestag, nationale Parteien und ihre Spitzenpolitiker,</li><li>nationale Gesetze, Wahlen, politische Debatten,</li><li>Proteste innerhalb Deutschlands, bundesweite Gewerkschaften.</li></ul></div><p class='sp'>&nbsp;</p><div class='ex ok'><p class='gl'>INTERNATIONAL = das Hauptthema ist die Politik eines anderen Landes oder internationale Angelegenheiten, wie deutsche Politik innerhalb eines internationalen Abkommens oder einer internationalen Verhandlung.</p></div><p class='gl'><b>WICHTIG:</b> Es reicht nicht, dass ein deutscher Politiker oder politischer Akteur beteiligt ist, damit es national ist: Das Hauptthema selbst muss Deutschland sein.</p><p class='gl'>Beispiel:</p><ul class='gl'><li>der Bundeskanzler besucht Japan = international;</li><li>der Bundeskanzler spricht in Hamburg über Bürgerproteste = national.</li></ul></div>"}</script>
+<script id="config" type="application/json">{
+  "platform": "prolific",
+  "completion_code": "PF9SZXEM",
+  "screenout_code": "PNUFH5LQ",
+  "submit_url": "https://script.google.com/macros/s/AKfycbxDzEaMJMbsFVYbHiiGHYUTDhdUnWf_BBtKTsas2kam4qwr7YsyeG6xRB4fNNKL16HaNg/exec",
+  "expert_pilot": false,
+  "csv_name": "",
+  "prolific_return_url": "",
+  "prolific_screenout_url": "",
+  "cloudresearch_return_url": "",
+  "cloudresearch_screenout_url": "",
+  "complete_after": "task",
+  "id_params": {
+    "prolific": [
+      "PROLIFIC_PID",
+      "STUDY_ID",
+      "SESSION_ID"
+    ],
+    "cloudresearch": [
+      "participantId",
+      "projectId",
+      "assignmentId",
+      "workerId"
+    ]
+  }
+}</script>
+<script>
+// app.js v15 — per-item timing and tab-leave counts (flagging only; CSV columns item_pos ... check_type), repeated practice items as a second kind of check (check_type 'repeat', scored apart from the unseen hidden checks); v14 — the first screen always leads to the guidelines, and the practice always comes before the qualification until a qualification item has been answered (saved progress no longer skips them); ?reset=1 clears the saved state when the page is opened without a platform id; v13 — interface strings go through T() so a page can be fully German (D.ui dictionary from the builder); v12 — per-page localStorage key (pilot 23 Oct: a coder who had failed DE articles opened DE paragraphs and inherited the failed session); v11 — practice phase is hands-on (answer first, then the research team's answer), skipped when a task has no practice items; v10 — guidelines screen (embedded TRAINING_*.html) shown first after the introduction; Guidelines button in the header reopens it.
+(function () {
+
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var CFG = JSON.parse(document.getElementById('config').textContent);
+  var UI = D.ui || {};   // v13: interface strings of the page language (German pages carry a dictionary; missing keys fall back to English)
+  function T(s) { return Object.prototype.hasOwnProperty.call(UI, s) ? UI[s] : s; }
+  var KEY = 'annotation-' + D.mode + '-' + (D.task || '') + '-' + (D.lang || D.language || '') + '-' + D.built;   // v12: per page, so a coder doing several tasks never inherits another page's state
+  var GOLD = D.mode === 'gold';
+  var app = document.getElementById('app');
+
+  // ---------- platform context (Prolific / CloudResearch Connect) ----------
+  function params() {
+    var q = {}, s = String(location.search || '').replace(/^\?/, '');
+    if (!s) return q;
+    s.split('&').forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf('=');
+      var k = i < 0 ? kv : kv.slice(0, i);
+      var v = i < 0 ? '' : kv.slice(i + 1);
+      try { q[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); }
+      catch (e) { q[k] = v; }
+    });
+    return q;
+  }
+  function detect(q) {
+    var names = Object.keys(q), lower = {};
+    names.forEach(function (n) { lower[n.toLowerCase()] = n; });
+    function pick(list) {
+      for (var i = 0; i < list.length; i++) {
+        var hit = lower[list[i].toLowerCase()];
+        if (hit && q[hit]) return hit;
+      }
+      return null;
+    }
+    var plat = { name: 'none', pid: '', study: '', session: '', query: location.search || '' };
+    var pp = pick(CFG.id_params.prolific);
+    var cc = pick(CFG.id_params.cloudresearch);
+    if (pp) plat.name = 'prolific';
+    else if (cc) plat.name = 'cloudresearch';
+    else if (q.platform === 'prolific' || q.platform === 'cloudresearch') plat.name = q.platform;
+    var order = plat.name === 'cloudresearch'
+      ? CFG.id_params.cloudresearch.concat(CFG.id_params.prolific)
+      : CFG.id_params.prolific.concat(CFG.id_params.cloudresearch);
+    var idk = pick(order);
+    if (idk) plat.pid = q[idk];
+    var sk = pick(['STUDY_ID', 'projectId', 'project_id']);
+    if (sk) plat.study = q[sk];
+    var ssk = pick(['SESSION_ID', 'assignmentId', 'assignment_id']);
+    if (ssk) plat.session = q[ssk];
+    plat.dry = q.dry_run === '1' || q.preview === '1';
+    return plat;
+  }
+  var Q = params();
+  var PLAT = detect(Q);
+
+  // ---------- state ----------
+  // Health probe. A sandboxed preview (Dropbox, Drive, an e-mail client) can make
+  // localStorage throw and block downloads; silently swallowing that is how a whole
+  // session gets lost, so it is detected up front and shown on every screen.
+  var STORAGE_OK = (function () {
+    try {
+      var t = '__probe_' + Date.now();
+      localStorage.setItem(t, '1');
+      var ok = localStorage.getItem(t) === '1';
+      localStorage.removeItem(t);
+      return ok;
+    } catch (e) { return false; }
+  })();
+  var FRAMED = (function () { try { return window.top !== window.self; } catch (e) { return true; } })();
+  var SAVE_FAILED = false;
+
+  function load() { try { var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (e) { SAVE_FAILED = true; }
+  }
+  if (Q.reset === '1' && PLAT.name === 'none') { try { localStorage.removeItem(KEY); } catch (e) {} }   // v14: research team only, start this page from scratch
+  var S = load() || { coder: '', ans: {}, started: new Date().toISOString() };
+  if (!S.started) S.started = new Date().toISOString();
+  S.plat = PLAT;
+  save();
+
+  // ---------- older builds (answers from a previous version of this page) ----------
+  var CARRY = ['q1', 'q2', 'q4', 'q5', 'econ', 'chances', 'rights', 'other', 'note', 'cuts'];
+  function coded(st) {
+    var n = 0;
+    if (st && st.ans) Object.keys(st.ans).forEach(function (ik) {
+      var a = st.ans[ik];
+      for (var f = 0; f < CARRY.length; f++) if (a[CARRY[f]] !== undefined) { n++; return; }
+    });
+    return n;
+  }
+  // Older slots for this mode, richest first: a build that was merely opened must not
+  // shadow one that was actually coded in.
+  function olderKeys() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf('annotation-' + D.mode + '-') !== 0 || k === KEY) continue;
+        var n = 0;
+        try { n = coded(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+        if (n) out.push({ key: k, n: n, build: k.slice(('annotation-' + D.mode + '-').length) });
+      }
+    } catch (e) {}
+    out.sort(function (x, y) { return y.n - x.n || (x.build < y.build ? 1 : -1); });
+    return out;
+  }
+  function importOlder(k) {
+    var old;
+    try { old = JSON.parse(localStorage.getItem(k)); } catch (e) { return 0; }
+    if (!old || !old.ans) return 0;
+    var n = 0;
+    Object.keys(old.ans).forEach(function (ik) {
+      var from = old.ans[ik], to = S.ans[ik] || (S.ans[ik] = {}), took = false;
+      CARRY.forEach(function (f) {
+        if (from[f] !== undefined && to[f] === undefined) { to[f] = from[f]; took = true; }
+      });
+      if (took) n++;
+    });
+    if (!S.coder && old.coder) S.coder = old.coder;
+    save();
+    return n;
+  }
+
+  // ---------- helpers ----------
+  function el(tag, props, kids) {
+    var n = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (k === 'text') n.textContent = v;
+      else if (k === 'cls') n.className = v;
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function items(t) {
+    if (t.type === 'crowd') return t.items.map(function (x) { return { kind: x.kind || crowdKind(), d: x }; });
+    if (t.type === 't1') {
+      return t.articles.map(function (a) { return { kind: 'article', d: a }; })
+        .concat(t.splits.map(function (p) { return { kind: 'split', d: p }; }));
+    }
+    return t.items.map(function (q) { return { kind: 'qs', d: q }; });
+  }
+  function lang(t) { if (CROWD) return D.lang || 'en'; return /-DE$/.test(t.id) ? 'de' : 'en'; }
+  function key(t, it) { return t.id + '|' + it.d.id; }
+  function A(t, it) { var k = key(t, it); if (!S.ans[k]) S.ans[k] = {}; return S.ans[k]; }
+  function peek(t, it) { return S.ans[key(t, it)] || {}; }
+  function toks(s) { return s.text.split(/\s+/).filter(Boolean); }
+
+  // a split line is resolved when it carries a cut or was marked as one quasi-sentence
+  function lineState(a, si) {
+    var c = (a.cuts || {})[si] || [];
+    if (c.length) return 'split';
+    if ((a.nosplit || {})[si]) return 'one_qs';
+    return 'unresolved';
+  }
+  function done(t, it) {
+    var a = peek(t, it);
+    if (it.kind === 'article') return it.d.press ? !!a.q2 : (a.q1 === 'no' || (a.q1 === 'yes' && !!a.q2));
+    if (it.kind === 'split') {
+      for (var si = 0; si < it.d.sentences.length; si++) if (lineState(a, si) === 'unresolved') return false;
+      return true;
+    }
+    return a.q4 === 'no' || (a.q4 === 'yes' && !!a.q5 && !!(a.econ || a.chances || a.rights || a.other));
+  }
+  function progress(t) {
+    var its = items(t), n = 0;
+    its.forEach(function (it) { if (done(t, it)) n++; });
+    return [n, its.length];
+  }
+  function allDone() {
+    for (var i = 0; i < D.tasks.length; i++) { var p = progress(D.tasks[i]); if (p[0] < p[1]) return false; }
+    return true;
+  }
+
+  function banner() {
+    if (STORAGE_OK && !FRAMED && !SAVE_FAILED) return null;
+    var why = (!STORAGE_OK || SAVE_FAILED)
+      ? T('This browser is NOT saving your answers. ')
+      : T('This page is open inside another website, so the download may be blocked. ');
+    return el('div', { cls: 'alarm' }, [
+      el('strong', { text: T('Stop \u2014 do not code in this window. ') }),
+      el('span', { text: why +
+        T('Close it, download the file to your computer, and open it from there (double-click it). ') +
+        T('The page needs no internet. Opening it from inside Dropbox, Drive or an e-mail preview ') +
+        T('does not work.') })]);
+  }
+  function setHead(title, i, n) {
+    document.getElementById('htitle').textContent = title;
+    document.getElementById('hprog').textContent = i == null ? '' : T('Item ') + (i + 1) + T(' of ') + n;
+    document.getElementById('hbar').style.width = i == null ? '0' : (100 * (i + 1) / n) + '%';
+  }
+
+
+  // ================= crowd mode: training -> entry test -> production (+ hidden screeners) =================
+  var CROWD = D.mode === 'crowd';
+  function crowdKind() { return D.task === 'T1_scope' ? 'article' : D.task === 'T1_split' ? 'split' : 'qs'; }
+  function hash32(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i);
+    h = ((h & 0xffff) * 16777619 + ((((h >>> 16) * 16777619) & 0xffff) << 16)) >>> 0; } return h >>> 0; }
+  function chooseBatch() {
+    var n = (D.batches || []).length || 1, q = parseInt(Q.batch, 10);
+    if (q >= 1 && q <= n) return q;
+    if (PLAT.pid) return 1 + (hash32(PLAT.pid) % n);
+    return 1;
+  }
+  // one screener after every `every` production items, never two in a row, never as the last item
+  function interleave(prod, scr, every) {
+    var out = [], si = 0;
+    for (var i = 0; i < prod.length; i++) {
+      out.push(prod[i]);
+      if (si < scr.length && every > 0 && (i + 1) % every === 0 && i < prod.length - 1) { out.push(scr[si]); si++; }   // v13: each screener at most once
+    }
+    return out;
+  }
+  // v15: repeated practice items ('repeat' checks) go after fixed coding items (D.repeat_after, counted in coding items, never last)
+  function addRepeats(prod, list, rep, after) {
+    if (!rep || !rep.length) return list;
+    var out = [], n = 0;
+    list.forEach(function (x) {
+      out.push(x);
+      if (prod.indexOf(x) >= 0) { n++; var k = (after || []).indexOf(n); if (k >= 0 && rep[k] && n < prod.length) out.push(rep[k]); }
+    });
+    return out;
+  }
+  var BATCH = null;
+  if (CROWD) {
+    BATCH = chooseBatch();
+    D.tasks = [
+      { id: 'training', phase: 'training', type: 'crowd', title: T('Practice'), items: D.training || [], q2: D.q2 },
+      { id: 'entry', phase: 'entry', type: 'crowd', title: T('Qualification'), items: (D.entry && D.entry.items) || [], q2: D.q2 },
+      { id: 'production', phase: 'production', type: 'crowd', title: T('Coding'),
+        items: CFG.expert_pilot ? [].concat.apply([], D.batches || [[]])   // expert pilot: the whole item set in one run, no hidden screeners
+          : addRepeats((D.batches || [[]])[BATCH - 1] || [], interleave((D.batches || [[]])[BATCH - 1] || [], D.screeners || [], D.screener_every || 15), D.repeat_checks || [], D.repeat_after || []), q2: D.q2 }
+    ];
+    if (!S.t) S.t = {};
+    S.batch = BATCH; save();
+  }
+  function phaseTask(name) { for (var i = 0; i < D.tasks.length; i++) if (D.tasks[i].phase === name) return D.tasks[i]; return null; }
+  function stamp(name) { if (CROWD && !S.t[name]) { S.t[name] = new Date().toISOString(); save(); } }
+  function secs(a, b) { return (a && b) ? Math.round((new Date(b) - new Date(a)) / 1000) : null; }
+
+  // ---- per-item scoring against gold (shared by entry test and screeners) ----
+  function scoreItem(t, it) {
+    var a = peek(t, it), g = it.d.gold || {}, r = { item_id: it.d.id, kind: it.kind };
+    if (it.kind === 'article') {
+      r.q1_correct = (g.q1 === undefined) ? true : a.q1 === g.q1;
+      r.scope_correct = (g.q1 === 'no') ? r.q1_correct : (!!g.q2 && a.q2 === g.q2);
+      r.nonpolitical = g.q1 === 'no';
+      r.pass = r.scope_correct && r.q1_correct;
+    } else if (it.kind === 'split') {
+      var lines = g.lines || [], ok = 0, det = 0, nsplit = 0;
+      r.lines = [];
+      lines.forEach(function (gl, si) {
+        var st = lineState(a, si), cuts = (a.cuts && a.cuts[si]) || [];
+        var statusOk = st === gl.status;
+        var detected = false;
+        if (gl.status === 'split') {
+          nsplit++;
+          detected = st === 'split' && (gl.cuts == null || cuts.some(function (c) { return gl.cuts.indexOf(c) >= 0; }));
+          if (detected) det++;
+        }
+        if (statusOk) ok++;
+        r.lines.push({ si: si, status_correct: statusOk, detected: detected });
+      });
+      r.n_lines = lines.length; r.status_correct = ok; r.n_split_lines = nsplit; r.split_detected = det;
+      r.pass = ok === lines.length && det === nsplit;
+    } else {
+      r.q4_correct = !!g.q4 && a.q4 === g.q4;
+      r.type_hit = g.q4 === 'yes' && a.q4 === 'yes' &&
+        ((g.econ && a.econ) || (g.chances && a.chances) || (g.rights && a.rights)) ? true : false;
+      r.pass = r.q4_correct && (g.q4 === 'no' || r.type_hit);
+    }
+    return r;
+  }
+  function scoreEntry() {
+    var t = phaseTask('entry'), its = items(t), rule = (D.entry && D.entry.rule) || {};
+    var per = its.map(function (it) { return scoreItem(t, it); });
+    var res = { per_item: per, rule: rule };
+    if (D.task === 'T1_scope') {
+      res.scope_correct = per.filter(function (p) { return p.scope_correct; }).length;
+      res.passed = res.scope_correct >= (rule.min_scope_correct || its.length) &&
+        per.every(function (p) { return p.q1_correct; });
+    } else if (D.task === 'T1_split') {
+      res.status_correct = per.reduce(function (s_, p) { return s_ + p.status_correct; }, 0);
+      res.n_lines = per.reduce(function (s_, p) { return s_ + p.n_lines; }, 0);
+      res.split_detected = per.reduce(function (s_, p) { return s_ + p.split_detected; }, 0);
+      res.n_split_lines = per.reduce(function (s_, p) { return s_ + p.n_split_lines; }, 0);
+      res.passed = res.status_correct >= (rule.min_status_correct || res.n_lines) &&
+        res.split_detected >= (rule.min_split_detected || 1);
+    } else {
+      res.q4_correct = per.filter(function (p) { return p.q4_correct; }).length;
+      res.type_hit = per.filter(function (p) { return p.type_hit; }).length;
+      res.passed = res.q4_correct >= (rule.min_q4_correct || its.length) &&
+        res.type_hit >= (rule.min_type_hit || 1);
+    }
+    return res;
+  }
+  function scoreScreeners() {
+    var t = phaseTask('production'); if (!t) return [];
+    return items(t).filter(function (it) { return !!it.d.gold && !it.d.repeat; }).map(function (it) {
+      var r = scoreItem(t, it); return { item_id: r.item_id, passed: !!r.pass, answered: done(t, it) };
+    });
+  }
+  // v15: practice items shown again inside the coding block (the coder has seen the research team's answer): reported apart
+  function scoreRepeats() {
+    var t = phaseTask('production'); if (!t) return [];
+    return items(t).filter(function (it) { return !!it.d.gold && !!it.d.repeat; }).map(function (it) {
+      var r = scoreItem(t, it), a = peek(t, it);
+      return { item_id: r.item_id, passed: !!r.pass, answered: done(t, it), answer_s: a.ms_answer == null ? null : Math.round(a.ms_answer / 100) / 10 };
+    });
+  }
+  // ---- v15: time per item and tab leaves (for flagging only; nothing is shown to the coder) ----
+  // a.ms = time the item was on screen with the page visible and focused (all visits); a.ms_answer = that time when the item
+  // was first completely answered; a.leaves = how often the coder left the tab / window while the item was shown; a.visits.
+  var CUR = null;
+  function isAway() { try { return document.hidden || !document.hasFocus(); } catch (e) { return false; } }
+  function tickPause() { if (CUR && CUR.since != null) { CUR.a.ms = (CUR.a.ms || 0) + (Date.now() - CUR.since); CUR.since = null; } }
+  function tickNow() { return CUR ? (CUR.a.ms || 0) + (CUR.since != null ? Date.now() - CUR.since : 0) : 0; }
+  function tickStop() { if (CUR) { tickPause(); CUR = null; save(); } }
+  function tickStart(a, pos) { tickStop(); a.visits = (a.visits || 0) + 1; a.pos = pos; CUR = { a: a, since: isAway() ? null : Date.now(), away: isAway() }; }
+  function tickAway() {
+    if (!CUR) return;
+    var away = isAway();
+    if (away && !CUR.away) { tickPause(); CUR.a.leaves = (CUR.a.leaves || 0) + 1; save(); }
+    else if (!away && CUR.away) { CUR.since = Date.now(); }
+    CUR.away = away;
+  }
+  document.addEventListener('visibilitychange', tickAway);
+  window.addEventListener('blur', tickAway); window.addEventListener('focus', tickAway);
+  window.addEventListener('pagehide', function () { if (CUR) { tickPause(); save(); } });
+  function timingSummary() {
+    var t = phaseTask('production'); if (!t) return null;
+    var xs = [], leaves = 0, withLeaves = 0;
+    items(t).forEach(function (it) { var a = peek(t, it); if (a.ms_answer != null) xs.push(a.ms_answer / 1000); if (a.leaves) { leaves += a.leaves; withLeaves++; } });
+    if (!xs.length) return { n: 0, tab_leaves: leaves, items_with_leaves: withLeaves };
+    var s = xs.slice().sort(function (x, y) { return x - y; }), m = xs.reduce(function (p, q) { return p + q; }, 0) / xs.length;
+    var sd = Math.sqrt(xs.reduce(function (p, q) { return p + (q - m) * (q - m); }, 0) / xs.length), r1 = function (v) { return Math.round(v * 10) / 10; };
+    return { n: xs.length, median_answer_s: r1(s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2), min_answer_s: r1(s[0]), max_answer_s: r1(s[s.length - 1]),
+      mean_answer_s: r1(m), sd_answer_s: r1(sd), tab_leaves: leaves, items_with_leaves: withLeaves };
+  }
+
+  // ---- crowd screens ----
+  var PREVIEW = (params().preview === 'training') || !!D.preview_training;
+  function previewEnd() {
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    app.appendChild(el('div', { cls: 'card' }, [el('h2', { text: T('End of the preview') }),
+      el('p', { text: T('In the real study the qualification would start here. This preview shows only the instructions and the practice examples.') })]));
+    app.appendChild(el('div', { cls: 'nav' }, [el('button', { text: T('Back to the start'), onclick: crowdMenu }), el('button', { cls: 'primary', text: T('See the examples again'), onclick: function () { startPhase('training'); } })]));
+  }
+  function crowdMenu() {
+    tickStop();
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var where = PLAT.name === 'none' ? (CFG.expert_pilot ? T('Expert pilot: your answers are saved in this browser while you work (you can close the page and continue later on the same computer); at the end you download them as a CSV file and send it to Sergio.') : '')
+      : T('Opened from ') + (PLAT.name === 'prolific' ? 'Prolific' : 'CloudResearch') +
+        (PLAT.pid ? '.' : T(' (no participant id in the link).')) + (PLAT.dry ? T(' Dry run: nothing will be submitted.') : '');
+    var steps = [
+      D.guide_html ? T('Guidelines: the definitions and the task. Please read them first; you can reopen them at any time with the Guidelines button at the top.') : null,
+      (D.training || []).length ? T('Practice: ') + (D.training || []).length + ((D.training || []).length === 1 ? T(' example') : T(' examples')) + T(' you code yourself, each followed by the answer of the research team.') : null,
+      T('Qualification: ') + ((D.entry && D.entry.items) || []).length + T(' items you code yourself; ') + (CFG.expert_pilot ? T('afterwards you see the answers of the research team next to yours.') : T('you continue only if you pass.')),
+      T('Coding: ') + phaseTask('production').items.length + T(' items') + (CFG.expert_pilot ? T(' (all of them; you can close the page and continue later on the same computer).') : T('. At the end you receive your completion code.'))];
+    app.appendChild(el('div', { cls: 'card' }, [
+      el('h2', { text: D.title || T('Annotation task') }),
+      el('p', { text: D.intro || '' }),
+      PREVIEW ? el('p', { cls: 'how', text: T('PREVIEW for the research team: this file shows the instructions and the practice examples exactly as coders will see them. Nothing is recorded or sent.') }) : el('span'),
+      el('ol', null, steps.filter(function (x) { return x; }).map(function (x) { return el('li', { text: x }); })),
+      (PLAT.name === 'none' && !CFG.expert_pilot) ? el('span') : el('p', { cls: 'how', text: where })]));
+    // v14: the order is always first screen -> guidelines -> practice -> qualification -> coding. Saved progress is resumed
+    // only from the qualification on (once one of its items has an answer); before that the coder starts with the guidelines
+    // and the practice again, so nobody lands on the qualification without having seen them.
+    var label = T('Start'), target = 'training';
+    if (S.entry && S.entry.passed) { label = T('Continue coding'); target = 'production'; }
+    else if (S.entry && !S.entry.passed) { label = T('Show result'); target = 'screenout'; }
+    else if (entryBegun()) { label = T('Continue to qualification'); target = 'entry'; }
+    app.appendChild(el('div', { cls: 'nav' }, [el('span'), el('button', { cls: 'primary', text: label, onclick: function () {
+      if (target === 'screenout') return screenOut();
+      if (CFG.expert_pilot && !S.coder) { var nm = window.prompt(T('Your name (for the answer file):'), ''); if (!nm) return; S.coder = nm.trim(); save(); }
+      if (D.guide_html) return showGuide(target);
+      enter(target);
+    } })]));
+  }
+  function entryBegun() {
+    var t = phaseTask('entry'), its = items(t);
+    for (var i = 0; i < its.length; i++) if (Object.keys(peek(t, its[i])).length) return true;
+    return false;
+  }
+  // the practice always starts at its first example, unanswered
+  function enter(target) {
+    if (target === 'training') {
+      var t = phaseTask('training');
+      items(t).forEach(function (it) { delete S.ans[key(t, it)]; });
+      delete S.t.training; delete S.t.training_end; save();
+    }
+    startPhase(target);
+  }
+  // ---- guidelines: the first screen after the introduction; reopenable from the header at any time ----
+  function guideNode() { var n = el('div', { cls: 'card guide' }); n.innerHTML = D.guide_html || ''; return n; }
+  function showGuide(target) {
+    target = target || 'training';
+    var next = target === 'production' ? T('coding task') : (target === 'entry' || !(D.training || []).length) ? T('qualification') : T('practice');
+    setHead(D.title || T('Annotation task'), null); stamp('guide_open');
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    app.appendChild(guideNode());
+    app.appendChild(el('div', { cls: 'nav' }, [el('button', { text: T('Back'), onclick: menu }),
+      el('button', { cls: 'primary', text: T('I have read the guidelines \u2014 continue to the ') + next, onclick: function () {
+        S.t.guide_read = new Date().toISOString(); save(); enter(target); } })]));
+    window.scrollTo(0, 0);
+  }
+  function guideOverlay() {
+    var ov = el('div', { cls: 'overlay' });
+    var box = el('div', { cls: 'overlay-box' }, [
+      el('div', { cls: 'nav' }, [el('span', { cls: 'ttl', text: T('Guidelines') }), el('button', { cls: 'primary', text: T('Close'), onclick: function () { ov.remove(); } })]),
+      guideNode()]);
+    ov.appendChild(box); ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+  }
+
+  // v13: a plain full screen between the practice and the qualification (expert feedback 27 Nov 2026)
+  function qualIntro() {
+    var n = ((D.entry && D.entry.items) || []).length;
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    app.appendChild(el('div', { cls: 'card gate' }, [el('h2', { text: T('Practice finished') }),
+      el('p', { text: T('The qualification starts now: ') + n + T(' items.') }),
+      el('button', { cls: 'primary big', text: T('Start qualification'), onclick: function () { startPhase('entry'); } })]));
+    window.scrollTo(0, 0);
+  }
+  function startPhase(name) {
+    var t = phaseTask(name); stamp(name);
+    if (name === 'training' && !(D.training || []).length) { S.t.training_end = S.t.training_end || new Date().toISOString(); save(); return startPhase('entry'); }   // no practice items: straight to the qualification
+    if (name === 'training') return showTraining(t, 0);
+    start(t);
+  }
+  function goldSummary(it) {
+    var g = it.d.gold || {}, out = [];
+    if (it.kind === 'article') {
+      if (g.q1 !== undefined) out.push(T('Q1 political: ') + T(g.q1));
+      if (g.q2) out.push(T('Q2 national/international: ') + T(g.q2));
+    } else if (it.kind === 'qs') {
+      out.push(T('Q4 refers to (in)equality: ') + T(g.q4));
+      if (g.q4 === 'yes') out.push(T('Q5 kind: ') + ['econ', 'chances', 'rights', 'other'].filter(function (k) { return g[k]; })
+        .map(function (k) { return T({ econ: 'economic equality', chances: 'equal chances', rights: 'equal rights', other: 'other kind of (in)equality' }[k]); }).join(', '));
+      if (g.q4 === 'yes' && g.q5) out.push(T('Q6 position: ') + T(g.q5));
+    } else if (it.kind === 'split') {
+      (g.lines || []).forEach(function (gl, si) {
+        var c = (gl.cuts || []).length;
+        out.push('Line ' + (si + 1) + ': ' + (gl.status === 'split'
+          ? (c + 1) + ' quasi-sentences (the cut' + (c > 1 ? 's are' : ' is') + ' marked in the line above)'
+          : 'one quasi-sentence \u2014 no cut'));
+      });
+    }
+    return out;
+  }
+  function expertCard(t, it) {
+    var g = it.d.gold || {}, kids = [el('h3', { text: T('Answer of the research team') })];
+    if (it.kind === 'split') {
+      (it.d.sentences || []).forEach(function (snt, si) {
+        var gl = (g.lines || [])[si] || {}, tk = toks(snt), cuts = gl.cuts || [], seg = 0;
+        var line = el('div', { cls: 'sent', lang: lang(t) });
+        tk.forEach(function (w, j) {
+          if (j > 0 && cuts.indexOf(j) >= 0) { seg++; line.appendChild(el('span', { cls: 'gap cut' })); }
+          else if (j > 0) line.appendChild(el('span', { cls: 'gap' + (seg ? (seg % 2 ? ' seg1' : ' seg2') : '') }));
+          line.appendChild(el('span', { cls: 'w' + (seg ? (seg % 2 ? ' seg1' : ' seg2') : ''), text: w }));
+        });
+        line.appendChild(el('span', { cls: 'cnt', text: gl.status === 'split' ? ((cuts.length || 1) + 1) + ' quasi-sentences' : 'one quasi-sentence' }));
+        kids.push(line);
+      });
+    }
+    kids = kids.concat(goldSummary(it).map(function (x) { return el('p', { cls: 'ans', text: x }); }))
+      .concat(g.note ? [el('p', { cls: 'how', text: g.note })] : []);
+    return el('div', { cls: 'card gold' }, kids);
+  }
+  function showTraining(t, i) { return show(t, i); }
+  function entryFinish() {
+    S.entry = scoreEntry(); S.t.entry_end = new Date().toISOString(); save();
+    if (CFG.expert_pilot) return entryReview();
+    if (S.entry.passed) {
+      app.innerHTML = '';
+      app.appendChild(el('div', { cls: 'card' }, [el('h2', { text: T('Qualification passed') }),
+        el('p', { text: T('Thank you. The coding task starts now. From here on there are no more examples with answers.') })]));
+      app.appendChild(el('div', { cls: 'nav' }, [el('span'), el('button', { cls: 'primary', text: T('Start coding'), onclick: function () { startPhase('production'); } })]));
+      return;
+    }
+    screenOut();
+  }
+
+  // Expert pilot: after the qualification every item is shown again with the coder's answer and the
+  // answer of the research team; nobody is screened out, the coding task follows.
+  function yourAnswer(it, a) {
+    if (it.kind === 'article') return [it.d.press ? null : T('Q1 political: ') + (a.q1 ? T(a.q1) : '-'), (it.d.press || a.q1 === 'yes') ? T('Q2 national/international: ') + (a.q2 ? T(a.q2) : '-') : null].filter(Boolean);
+    var k = ['econ', 'chances', 'rights', 'other'].filter(function (x) { return a[x]; })
+      .map(function (x) { return T({ econ: 'economic equality', chances: 'equal chances', rights: 'equal rights', other: 'other kind of (in)equality' }[x]); });
+    return [T('Q4 refers to (in)equality: ') + (a.q4 ? T(a.q4) : '-')].concat(a.q4 === 'yes' ? [T('Q5 kind: ') + (k.join(', ') || '-'), T('Q6 position: ') + (a.q5 ? T(a.q5) : '-')] : []);
+  }
+  function entryReview() {
+    var t = phaseTask('entry'), its = items(t), res = S.entry || {}, per = res.per_item || [];
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    var n = per.filter(function (r) { return r.pass; }).length;
+    app.appendChild(el('div', { cls: 'card' }, [el('h2', { text: T('Qualification: your answers and the answers of the research team') }),
+      el('p', { text: n + T(' of ') + its.length + T(' items agree with the research team') + (res.passed ? T(' (a crowd coder would pass).') : T(' (a crowd coder would be screened out here; in this expert run the task continues).')) })]));
+    its.forEach(function (it, i) {
+      var a = peek(t, it), r = per[i] || {};
+      var txt = it.kind === 'article' ? el('div', { cls: 'text long', lang: lang(t) }, (it.d.paras || []).slice(0, 2).map(function (p) { return el('p', { text: p }); }).concat((it.d.paras || []).length > 2 ? [el('p', { cls: 'ctx', text: '[...]' })] : []))
+        : el('div', { cls: 'text', lang: lang(t) }, [it.d.src ? el('p', { cls: 'ctx', text: T('Source: ') + it.d.src }) : null, it.d.prev ? el('p', { cls: 'ctx', text: it.d.prev }) : null, el('p', null, [el('span', { cls: 'qs', text: it.d.qs })])]);
+      app.appendChild(el('div', { cls: 'card' + (r.pass ? '' : ' stop') }, [el('div', { cls: 'part', text: T('Item ') + (i + 1) + T(' of ') + its.length + ' \u00b7 ' + it.d.id + (r.pass ? T(' \u00b7 agrees') : T(' \u00b7 differs')) }), txt,
+        el('div', { cls: 'card' }, [el('h3', { text: T('Your answer') })].concat(yourAnswer(it, a).map(function (x) { return el('p', { cls: 'ans', text: x }); }))),
+        expertCard(t, it)]));
+    });
+    app.appendChild(el('div', { cls: 'nav' }, [el('span'), el('button', { cls: 'primary', text: T('Start coding'), onclick: function () { startPhase('production'); } })]));
+    window.scrollTo(0, 0);
+  }
+  function screenOut() {
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    var card = el('div', { cls: 'card' }, [el('h2', { text: T('Thank you for taking part') }),
+      el('p', { text: T('Based on the qualification items, this study is not a good match, so it ends here. ') +
+        T('You will be paid for the time spent on the qualification according to the study description.') })]);
+    app.appendChild(card);
+    var nav = el('div', { cls: 'nav' }, [el('span')]);
+    app.appendChild(nav);
+    function showCode() {
+      var code = CFG.screenout_code || '';
+      card.appendChild(el('p', { text: T('Your code is:') }));
+      card.appendChild(el('p', null, [el('span', { cls: 'code', text: code })]));
+      var url = '';
+      if (PLAT.name === 'prolific') url = CFG.prolific_screenout_url || ('https://app.prolific.com/submissions/complete?cc=' + encodeURIComponent(code));
+      else if (PLAT.name === 'cloudresearch') url = CFG.cloudresearch_screenout_url || '';
+      if (url) nav.appendChild(el('a', { cls: 'btn primary', href: url, text: T('Return to ') + (PLAT.name === 'prolific' ? 'Prolific' : 'CloudResearch') }));
+      else card.appendChild(el('p', { text: T('Copy this code into the platform.') }));
+    }
+    if (!CFG.submit_url || PLAT.dry) { showCode(); return; }
+    submit(function () { showCode(); }, 'screened_out');
+  }
+
+  // ---------- menu ----------
+  function menu() {
+    if (CROWD) return crowdMenu();
+    setHead(GOLD ? 'Gold coding' : 'Annotation demo', null);
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var msg = el('span', { cls: 'msg' });
+    var name = el('input', { type: 'text', id: 'coder', placeholder: 'Your initials', maxlength: '20' });
+    name.value = S.coder || '';
+    name.addEventListener('input', function () { S.coder = name.value.trim(); msg.textContent = ''; save(); });
+    app.appendChild(el('div', { cls: 'card' }, GOLD ? [
+      el('h2', { text: 'Gold coding: Task 1' }),
+      el('p', { text: 'Only the gold we are still missing: political and national scope of the articles, and the ' +
+        'quasi-sentence splits of the paragraphs. The screens are the ones crowd coders will see.' }),
+      el('p', { text: 'Answers are saved in this browser as you go. When you are done, click Download answers ' +
+        'and put the file in the shared Dropbox folder. If your browser refuses the download, use ' +
+        'Show answers as text and copy them out instead — nothing is lost either way.' }),
+      el('div', null, [el('label', { for: 'coder', text: 'Coder: ' }), name, msg])
+    ] : [
+      el('h2', { text: 'Demo: what crowd coders will see' }),
+      el('p', { text: 'One item per screen, with the question, what to do, the text and the answer buttons. ' +
+        'Coders see only their own language and never the outlet, party or date.' }),
+      el('p', { text: PLAT.name === 'none'
+        ? 'Opened outside a recruitment platform, so nothing you enter here is collected.'
+        : T('Opened from ') + (PLAT.name === 'prolific' ? 'Prolific' : 'CloudResearch') +
+          (PLAT.pid ? ' as participant ' + PLAT.pid : ' (no participant id in the link)') +
+          (PLAT.dry ? ' \u2014 dry run, nothing will be submitted.' : '.') })
+    ]));
+
+    var old = olderKeys();
+    if (old.length) {
+      var note = el('span', { cls: 'msg' });
+      app.appendChild(el('div', { cls: 'card' }, [
+        el('p', { text: 'Answers from an earlier version of this page were found in this browser. ' +
+          'You can carry over the article answers and any splits you already marked; lines you had not ' +
+          'split still need confirming.' }),
+        el('div', null, [
+          el('button', { text: 'Import ' + old[0].n + ' answered item(s) from build ' + old[0].build,
+            onclick: function () {
+            var n = importOlder(old[0].key);
+            note.textContent = n ? ('Imported ' + n + ' item(s).') : 'Nothing to import.';
+            if (n) menu();
+          } }), note])
+      ]));
+    }
+
+    var list = el('div', { cls: 'card' }, [el('h2', { text: T('Tasks') })]);
+    D.tasks.forEach(function (t) {
+      var p = progress(t);
+      list.appendChild(el('div', { cls: 'task' }, [
+        el('div', null, [el('div', { cls: 'tname', text: t.title }), el('div', { cls: 'id', text: t.note })]),
+        el('div', { cls: 'tright' }, [
+          el('span', { cls: 'id', text: p[0] + ' / ' + p[1] + ' done' }),
+          el('button', { cls: 'primary', text: p[0] === 0 ? 'Start' : (p[0] === p[1] ? 'Review' : 'Continue'),
+            onclick: function () {
+              if (GOLD && !S.coder) { msg.textContent = 'Enter your initials first.'; name.focus(); return; }
+              start(t);
+            } })
+        ])
+      ]));
+    });
+    app.appendChild(list);
+    if (GOLD) app.appendChild(el('div', { cls: 'nav' }, [
+      el('button', { text: T('Show answers as text'), onclick: function () { showAnswers(false); } }),
+      el('button', { text: 'Download answers (CSV)', onclick: download })]));
+  }
+
+  function start(t) {
+    var its = items(t);
+    for (var i = 0; i < its.length; i++) if (!done(t, its[i])) return show(t, i);
+    show(t, 0);
+  }
+
+  // ---------- building blocks ----------
+  function qcard(q, how, body) {
+    return el('div', { cls: 'card' }, [el('h3', { text: q }), how ? el('div', { cls: 'how', text: how }) : null, body]);
+  }
+  function radio(a, field, values, labels, onchange) {
+    return el('div', { cls: 'opts' }, values.map(function (v, k) {
+      return el('button', { cls: 'opt' + (a[field] === v ? ' on' : ''), type: 'button', text: labels ? labels[k] : v,
+        onclick: function () { a[field] = v; onchange(); } });
+    }));
+  }
+
+  // ---------- one item per screen ----------
+  function show(t, i) {
+    var its = items(t), it = its[i], a = A(t, it), PRACTICE = t.phase === 'training';
+    setHead(t.title, i, its.length);
+    tickStart(a, i + 1);
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var qbox = el('div'), gbox = el('div');
+    var next = el('button', { cls: 'primary', text: i === its.length - 1 ? (PRACTICE ? (PREVIEW ? T('End of the preview') : T('Finish')) : T('Finish')) : T('Next'),
+      onclick: function () {
+        if (!done(t, it)) return;
+        if (i === its.length - 1) finish(t); else show(t, i + 1);
+      } });
+    function refresh() {
+      save();
+      qbox.innerHTML = '';
+      (it.kind === 'article' ? articleQs : it.kind === 'qs' ? qsQs : function () { return []; })(t, it, a, refresh)
+        .forEach(function (n) { if (n) qbox.appendChild(n); });
+      next.disabled = !done(t, it);
+      if (done(t, it) && a.ms_answer == null && CUR && CUR.a === a) a.ms_answer = tickNow();
+      if (PRACTICE) { gbox.innerHTML = ''; if (done(t, it)) { if (!a.revealed) { a.revealed = new Date().toISOString(); save(); } gbox.appendChild(expertCard(t, it)); } }
+    }
+
+    if (it.kind === 'article') {
+      var body = [];
+      if (it.d.title) body.push(el('p', { cls: 'ttl', text: it.d.title }));
+      it.d.paras.forEach(function (p) { body.push(el('p', { text: p })); });
+      if (it.d.src) app.appendChild(el('div', { cls: 'card src' }, [el('div', { cls: 'part', text: T('Source: ') + it.d.src }),
+        el('div', { cls: 'srcnote', text: T('Read the article, then answer.') })]));
+      app.appendChild(el('div', { cls: 'card' }, [
+        it.d.src ? null : el('div', { cls: 'part', text: T('Part A \u00b7 Read the article, then answer') }),
+        el('div', { cls: 'text long', lang: lang(t) }, body)]));
+    } else if (it.kind === 'split') {
+      app.appendChild(qcard(D.instr.q3.q, D.instr.q3.how, null));
+      app.appendChild(el('div', { cls: 'card' }, [
+        el('div', { cls: 'part', text: 'Part B \u00b7 One paragraph, one sentence per line' }),
+        el('div', { cls: 'hint', text: 'Every line needs an answer: either mark the splits inside it, or press ' +
+          '\u201cone quasi-sentence\u201d to say it holds just one.' })]
+        .concat(it.d.sentences.map(function (s, si) { return sentence(a, s, si, lang(t), refresh); }))));
+    } else {
+      var ctx = [];
+      if (it.d.src) app.appendChild(el('div', { cls: 'card src' }, [el('div', { cls: 'part', text: T('Source: ') + it.d.src }),
+        el('div', { cls: 'srcnote', text: T('You will read one highlighted statement (a sentence) at a time, with its neighbours as context. Only the highlighted statement is to code.') })]));
+      if (it.d.prev) ctx.push(el('p', { cls: 'ctx', text: it.d.prev }));
+      ctx.push(el('p', null, [el('span', { cls: 'qs', text: it.d.qs })]));
+      if (it.d.next) ctx.push(el('p', { cls: 'ctx', text: it.d.next }));
+      if (!it.d.prev && !it.d.next) {
+        ctx.push(el('p', { cls: 'ctxnone', text: T('No surrounding sentences are available for this one. ') +
+          T('Code it on its own.') }));
+      }
+      app.appendChild(el('div', { cls: 'card' }, [el('div', { cls: 'text', lang: lang(t) }, ctx)]));
+    }
+    app.appendChild(qbox); app.appendChild(gbox);
+
+    var note = el('textarea', { cls: 'note', placeholder: CFG.expert_pilot ? T('Optional note for Sergio about this item (unclear case, wording problem, anything odd)') : T('Expert note (optional; not part of the crowd version)') });
+    note.value = a.note || '';
+    note.addEventListener('input', function () { a.note = note.value; save(); });
+    if (GOLD || (CFG.expert_pilot && !PRACTICE)) app.appendChild(el('div', { cls: 'card' }, [note]));
+    app.appendChild(el('div', { cls: 'nav' }, [
+      el('button', { text: i === 0 ? ((PRACTICE || CROWD) ? T('Back') : T('Tasks')) : T('Back'), onclick: function () { if (i === 0) menu(); else show(t, i - 1); } }),
+      el('span', { cls: 'id', 'data-item': it.d.id, text: PRACTICE ? T('Example ') + (i + 1) : (CROWD ? '' : T('Item ID ') + it.d.id) }),   // v13: crowd coders do not see item ids (gold ids would reveal the hidden checks)
+      next]));
+    refresh();
+    window.scrollTo(0, 0);
+  }
+
+  function articleQs(t, it, a, refresh) {
+    var out = [];
+    if (it.d.press) {
+      out.push(el('div', { cls: 'card stop', text: T('Press release: political by definition, so Q1 is skipped.') }));
+    } else {
+      out.push(qcard(D.instr.q1.q, D.instr.q1.how, radio(a, 'q1', ['yes', 'no'], [T('yes'), T('no')], function () {
+        if (a.q1 === 'no') delete a.q2;
+        refresh();
+      })));
+    }
+    if (it.d.press || a.q1 === 'yes') {
+      out.push(qcard(t.q2.q, t.q2.how, radio(a, 'q2', ['national', 'international'], [T('national'), T('international')], refresh)));
+    } else if (a.q1 === 'no') {
+      out.push(el('div', { cls: 'card stop', text: T('Not political: no further question for this article. Click Next.') }));
+    }
+    return out;
+  }
+
+  function qsQs(t, it, a, refresh) {
+    var out = [qcard(D.instr.q4.q, D.instr.q4.how, radio(a, 'q4', ['yes', 'no'], [T('yes'), T('no')], function () {
+      if (a.q4 === 'no') { delete a.q5; delete a.econ; delete a.chances; delete a.rights; delete a.other; }
+      refresh();
+    }))];
+    if (a.q4 === 'yes') {
+      out.push(qcard(D.instr.q5.q, D.instr.q5.how || '', el('div', { cls: 'opts' }, D.instr.q5.opts.map(function (o) {
+        return el('button', { cls: 'opt' + (a[o.key] ? ' on' : ''), type: 'button',
+          onclick: function () { var was = !!a[o.key]; delete a.econ; delete a.chances; delete a.rights; delete a.other; if (!was) a[o.key] = true; refresh(); } },
+          [el('span', { text: (a[o.key] ? '\u25c9 ' : '\u25cb ') + o.name }), o.desc ? el('small', { text: o.desc }) : null]);
+      }))));
+      out.push(qcard(D.instr.q6.q, D.instr.q6.how,
+        radio(a, 'q5', ['supports', 'against', 'mentions'], [T('supports'), T('against'), T('mentions')], refresh)));
+    } else if (a.q4 === 'no') {
+      out.push(el('div', { cls: 'card stop', text: T('No reference to (in)equality: Q5 and Q6 are skipped. Click Next.') }));
+    }
+    return out;
+  }
+
+  // ---------- the splitting widget ----------
+  function sentence(a, s, si, lg, onchange) {
+    var tk = toks(s);
+    if (!a.cuts) a.cuts = {};
+    if (!a.nosplit) a.nosplit = {};
+    var box = el('div', { cls: 'sent', lang: lg });
+    var last = 0, lastJ = -1;
+
+    function toggle(j) {
+      var now = Date.now();
+      if (j === lastJ && now - last < 400) return;   // only a repeat on the SAME gap is a double-click
+      last = now; lastJ = j;
+      var c = (a.cuts[si] || []).slice(), k = c.indexOf(j);
+      if (k >= 0) c.splice(k, 1); else c.push(j);
+      c.sort(function (x, y) { return x - y; });
+      a.cuts[si] = c;
+      if (c.length) delete a.nosplit[si];            // a split answers the line
+      draw(); onchange();
+    }
+    function one() {
+      if (a.nosplit[si]) delete a.nosplit[si];
+      else { a.nosplit[si] = true; a.cuts[si] = []; }
+      draw(); onchange();
+    }
+    function draw() {
+      var cuts = a.cuts[si] || [], seg = 0, st = lineState(a, si);
+      box.innerHTML = '';
+      box.className = 'sent' + (st === 'unresolved' ? ' todo' : '');
+      function shade() { return seg === 0 ? '' : (seg % 2 ? ' seg1' : ' seg2'); }
+      tk.forEach(function (w, j) {
+        if (j > 0) {
+          var on = cuts.indexOf(j) >= 0;
+          if (on) seg++;
+          box.appendChild(el('span', { cls: 'gap' + (on ? ' cut' : shade()), title: on ? 'Remove this split' : 'Split here',
+            onclick: function () { toggle(j); } }));
+        }
+        box.appendChild(el('span', { cls: 'w' + shade(), text: w }));
+      });
+      // offered only while the line carries no split, so marking it can never discard one
+      if (!cuts.length) {
+        box.appendChild(el('button', { cls: 'nos' + (st === 'one_qs' ? ' on' : ''), type: 'button',
+          text: (st === 'one_qs' ? '\u2611' : '\u2610') + ' one quasi-sentence', onclick: one }));
+      } else {
+        box.appendChild(el('span', { cls: 'cnt', text: (cuts.length + 1) + ' quasi-sentences' }));
+      }
+    }
+    draw();
+    return box;
+  }
+
+  // ---------- finish ----------
+  function pilotFeedback(t) {
+    setHead(t.title, null);
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var box = el('textarea', { cls: 'note', placeholder: T('Optional: anything unclear in the instructions or the examples? Anything that did not work on your screen?') });
+    box.style.minHeight = '120px';
+    app.appendChild(el('div', { cls: 'card' }, [el('h2', { text: T('One last question (pilot)') }),
+      el('p', { text: T('This is a pilot run. Your comments help us fix the instructions before the main study. You can leave the box empty.') }), box]));
+    app.appendChild(el('div', { cls: 'nav' }, [el('span'), el('button', { cls: 'primary', text: T('Send and get my code'), onclick: function () {
+      S.feedback = box.value || ''; S.feedback_done = true; save(); finish(t); } })]));
+  }
+  function finish(t) {
+    tickStop();
+    if (CROWD && t.phase === 'training') { S.t.training_end = new Date().toISOString(); save(); return PREVIEW ? previewEnd() : qualIntro(); }
+    if (CROWD && t.phase === 'entry') return entryFinish();
+    if (CROWD && t.phase === 'production' && !S.t.production_end) { S.t.production_end = new Date().toISOString(); save(); }
+    if (CROWD && D.pilot && t.phase === 'production' && !S.feedback_done) return pilotFeedback(t);
+    setHead(t.title, null);
+    app.innerHTML = '';
+    if (GOLD) {
+      app.appendChild(el('div', { cls: 'card' }, [
+        el('h2', { text: T('Task finished') }),
+        el('p', { text: 'Thanks. Click Download answers and put the file in the shared Dropbox folder.' })]));
+      app.appendChild(el('div', { cls: 'nav' }, [
+        el('button', { text: CROWD ? T('Back to the start') : T('Back to tasks'), onclick: menu }),
+        el('button', { text: T('Show answers as text'), onclick: function () { showAnswers(false); } }),
+        el('button', { cls: 'primary', text: 'Download answers (CSV)', onclick: download })]));
+      return;
+    }
+    var card = el('div', { cls: 'card' }, [el('h2', { text: T('Task finished') })]);
+    app.appendChild(card);
+    var nav = el('div', { cls: 'nav' }, [CROWD ? el('span') : el('button', { text: T('Back to tasks'), onclick: menu })]);
+    app.appendChild(nav);
+
+    function completion() {
+      var code = CFG.completion_code || '';
+      card.appendChild(el('p', { text: T('Your completion code is:') }));
+      card.appendChild(el('p', null, [el('span', { cls: 'code', text: code })]));
+      var url = '';
+      if (PLAT.name === 'prolific') {
+        url = CFG.prolific_return_url || ('https://app.prolific.com/submissions/complete?cc=' + encodeURIComponent(code));
+      } else if (PLAT.name === 'cloudresearch') {
+        url = CFG.cloudresearch_return_url || '';
+      }
+      if (url) {
+        card.appendChild(el('p', { text: T('Click the button to register your submission. ') +
+          T('If the page does not return, copy the code above into the platform.') }));
+        nav.appendChild(el('a', { cls: 'btn primary', href: url, text: T('Return to ') +
+          (PLAT.name === 'prolific' ? 'Prolific' : 'CloudResearch') }));
+      } else {
+        card.appendChild(el('p', { text: T('Copy this code into the platform to register your submission.') }));
+      }
+      nav.appendChild(el('button', { text: T('Download a copy (CSV)'), onclick: download }));
+      nav.appendChild(el('button', { text: T('Show answers as text'), onclick: function () { showAnswers(false); } }));
+    }
+
+    // complete_after: 'task' = a code once this task is done (one task per participant,
+    // or a pilot); 'all' = every task in the file must be finished first.
+    if (!CROWD && CFG.complete_after !== 'task' && !allDone()) {
+      card.appendChild(el('p', { text: T('This task is finished, but other tasks are still open. ') +
+        T('Go back to the task list and finish them before you close the page.') }));
+      return;
+    }
+    if (!CFG.submit_url || PLAT.dry) {
+      card.appendChild(el('p', { text: PLAT.dry ? T('Dry run: answers were not submitted.') :
+        (CFG.expert_pilot ? T('Expert pilot: please click \u201cDownload a copy (CSV)\u201d below and send the file ') + (CFG.csv_name ? '(' + CFG.csv_name + '...) ' : '') + T('to Sergio.') : T('No submission endpoint is configured, so answers stay in this browser.')) }));
+      completion();
+      return;
+    }
+    var status = el('p', { text: T('Sending your answers\u2026') });
+    card.appendChild(status);
+    submit(function (ok, detail) {
+      if (ok) { status.textContent = T('Answers received.'); }
+      else {
+        status.className = 'warn';
+        status.textContent = T('Your answers could not be sent (') + detail + '). ' +
+          T('Please download a copy with the button below and send it to the researcher, then use the code.');
+      }
+      completion();
+    });
+  }
+
+  // ---------- export / submission ----------
+  var COLS = ['coder', 'platform', 'participant_id', 'study_id', 'platform_session_id', 'build',
+    'task', 'item_id', 'item_type', 'q1_political', 'q2_national',
+    'q3_status', 'q3_n_quasi', 'q3_split',
+    'q4_relevant', 'q5_economic', 'q5_equal_chances', 'q5_equal_rights', 'q5_other', 'q6_position', 'expert_note',
+    'phase', 'is_gold_item',
+    'item_pos', 'time_on_item_s', 'time_to_answer_s', 'tab_leaves', 'visits', 'check_type'];   // v15; check_type: hidden = unseen check, repeat = practice item shown again
+
+  function table() {
+    var rows = [];
+    D.tasks.forEach(function (t) {
+      items(t).forEach(function (it) {
+        var a = peek(t, it);
+        var pre = [S.coder, PLAT.name, PLAT.pid, PLAT.study, PLAT.session, D.built, t.id];
+        var sec = function (v) { return v == null ? '' : Math.round(v / 100) / 10; };
+        var tail = [t.phase || '', (t.phase === 'training' || t.phase === 'entry' || (it.d && it.d.gold)) ? 1 : '',  // hidden screeners inside production are gold items too
+          a.pos || '', sec(a.ms), sec(a.ms_answer), a.visits ? (a.leaves || 0) : '', a.visits || '',
+          (t.phase === 'production' && it.d && it.d.gold) ? (it.d.repeat ? 'repeat' : 'hidden') : ''];
+        if (it.kind === 'split') {
+          it.d.sentences.forEach(function (s, si) {
+            var tk = toks(s), cuts = (a.cuts && a.cuts[si]) || [], st = lineState(a, si);
+            var marked = tk.map(function (w, j) { return (cuts.indexOf(j) >= 0 ? '| ' : '') + w; }).join(' ');
+            var n = st === 'unresolved' ? '' : (st === 'one_qs' ? 1 : cuts.length + 1);
+            rows.push(pre.concat([it.d.id + '-' + s.idx, 'split_sentence', '', '',
+              st, n, st === 'unresolved' ? '' : marked,
+              '', '', '', '', '', '', si === 0 ? (a.note || '') : ''].concat(tail)));
+          });
+        } else if (it.kind === 'article') {
+          rows.push(pre.concat([it.d.id, it.d.press ? 'press_release' : 'article',
+            it.d.press ? '' : (a.q1 || ''), (it.d.press || a.q1 === 'yes') ? (a.q2 || '') : '',
+            '', '', '', '', '', '', '', '', '', a.note || ''].concat(tail)));
+        } else {
+          var y = a.q4 === 'yes';
+          rows.push(pre.concat([it.d.id, 'qs', '', '', '', '', '',
+            a.q4 || '', y ? (a.econ ? 1 : 0) : '', y ? (a.chances ? 1 : 0) : '', y ? (a.rights ? 1 : 0) : '', y ? (a.other ? 1 : 0) : '',
+            y ? (a.q5 || '') : '', a.note || ''].concat(tail)));
+        }
+      });
+    });
+    return rows;
+  }
+
+  function csvText() {
+    return '\ufeff' + [COLS].concat(table()).map(function (r) {
+      return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\r\n');
+  }
+
+  function filename() {
+    var who = (S.coder || PLAT.pid || 'coder').replace(/[^\w-]+/g, '_');
+    if (CFG.csv_name) return CFG.csv_name + '_' + who + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+    return 'answers_' + who + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+  }
+
+  // Tries the real file download and reports whether the browser accepted it. A
+  // sandboxed frame blocks this outright, so the caller always has a fallback.
+  function tryDownload() {
+    var csv = csvText(), name = filename();
+    try {
+      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      var link = el('a', { href: url, download: name });
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      return true;
+    } catch (e) { /* fall through to the data: URI */ }
+    try {
+      var link2 = el('a', { href: 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv), download: name });
+      document.body.appendChild(link2); link2.click(); link2.remove();
+      return true;
+    } catch (e2) { return false; }
+  }
+
+  function download() {
+    // Where a download cannot be trusted, go straight to the copy-out screen rather
+    // than appearing to succeed.
+    if (FRAMED || !STORAGE_OK) { showAnswers(true); return; }
+    if (!tryDownload()) { showAnswers(true); return; }
+    showDownloaded();
+  }
+
+  function showDownloaded() {
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    app.appendChild(el('div', { cls: 'card' }, [
+      el('h2', { text: T('Answers downloaded') }),
+      el('p', { text: T('Your browser was asked to save ') + filename() + T(' \u2014 look in your Downloads folder') +
+        (CFG.expert_pilot ? T(', then send the file to Sergio.') : (GOLD ? T(', then put the file in the shared Dropbox folder.') : T('. Keep it as your copy.'))) }),
+      el('p', { cls: 'how', text: T('No file appeared? Nothing is lost. Click \u201cShow answers as text\u201d ') +
+        T('below and copy them out instead.') })]));
+    app.appendChild(el('div', { cls: 'nav' }, [
+      el('button', { text: CROWD ? T('Back to the start') : T('Back to tasks'), onclick: menu }),
+      el('button', { text: T('Show answers as text'), onclick: function () { showAnswers(false); } }),
+      el('button', { cls: 'primary', text: T('Download again'), onclick: download })]));
+  }
+
+  // Fallback for every browser that refuses a blob download (file:// pages, sandboxed
+  // previews, download-blocking settings): show the CSV and let it be copied out.
+  function showAnswers(becauseBlocked) {
+    var csv = csvText();
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var ta = el('textarea', { cls: 'dump', readonly: 'readonly', spellcheck: 'false' });
+    ta.value = csv;
+    var msg = el('span', { cls: 'msg' });
+    app.appendChild(el('div', { cls: 'card' }, [
+      el('h2', { text: becauseBlocked ? T('This window cannot save a file') : T('Answers as text') }),
+      el('p', { text: becauseBlocked
+        ? T('Your answers are complete and shown below \u2014 nothing is lost. This window cannot ') +
+          T('write a file, so copy everything in the box and save it as answers.csv.')
+        : T('Copy everything in the box below and save it as a file called answers.csv.') }),
+      ta,
+      el('div', null, [
+        el('button', { cls: 'primary', text: T('Copy to clipboard'), onclick: function () {
+          var ok = false;
+          try { ta.select(); ok = !!(document.execCommand && document.execCommand('copy')); }
+          catch (e) { ok = false; }
+          if (!ok && typeof navigator !== 'undefined' && navigator.clipboard) {
+            try { navigator.clipboard.writeText(csv); ok = true; } catch (e) { ok = false; }
+          }
+          msg.textContent = ok ? T('Copied. Save it as answers.csv')
+            : T('Copy did not work \u2014 click in the box, press Ctrl+A then Ctrl+C.');
+        } }),
+        msg])
+    ]));
+    app.appendChild(el('div', { cls: 'nav' }, [
+      el('button', { text: CROWD ? T('Back to the start') : T('Back to tasks'), onclick: menu }),
+      el('button', { text: T('Try the download again'), onclick: download })]));
+  }
+
+  function submit(cb, phase) {
+    var payload = {
+      build: D.built, mode: D.mode, platform: PLAT.name,
+      participant_id: PLAT.pid, study_id: PLAT.study, platform_session_id: PLAT.session,
+      query: PLAT.query, coder: S.coder || '',
+      phase: phase || (CROWD ? 'completed' : 'completed'),
+      task: D.task || D.mode, language: D.language || '', batch: BATCH,
+      pilot: !!D.pilot, feedback: S.feedback || '',
+      entry: CROWD ? (S.entry || null) : null,
+      screeners: CROWD ? scoreScreeners() : null,
+      repeat_checks: CROWD ? scoreRepeats() : null,   // v15: practice items shown again, apart from the unseen checks
+      item_timing: CROWD ? timingSummary() : null,
+      timings: CROWD ? { training_s: secs(S.t.training, S.t.training_end), entry_s: secs(S.t.entry, S.t.entry_end),
+                         production_s: secs(S.t.production, S.t.production_end) } : null,
+      started_at: S.started, finished_at: new Date().toISOString(),
+      columns: COLS, rows: table(), answers: S.ans
+    };
+    var done = false;
+    function once(ok, detail) { if (!done) { done = true; cb(ok, detail); } }
+    try {
+      var x = new XMLHttpRequest();
+      x.open('POST', CFG.submit_url, true);
+      // text/plain is a CORS 'simple request' (no preflight), which is what a Google Apps Script
+      // web app and most form endpoints accept; the body is still the JSON document.
+      x.setRequestHeader('Content-Type', CFG.submit_content_type || 'text/plain;charset=utf-8');
+      x.timeout = 20000;
+      x.onload = function () { once(x.status >= 200 && x.status < 300, 'status ' + x.status); };
+      x.onerror = function () { once(false, 'network error'); };
+      x.ontimeout = function () { once(false, 'timeout'); };
+      x.send(JSON.stringify(payload));
+    } catch (e) {
+      once(false, 'blocked');
+    }
+  }
+
+  var hguide = document.getElementById('hguide');   // static button in the header template (build_crowd_page.py)
+  if (CROWD && D.guide_html && hguide) { hguide.style.display = ''; hguide.addEventListener('click', guideOverlay); }
+  menu();
+})();</script>
+</body>
+</html>
