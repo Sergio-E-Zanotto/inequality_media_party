@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Political statements about (in)equality</title>
+<style>
+
+:root { --bg:#f5f6f8; --card:#fff; --ink:#1d2330; --muted:#667085; --line:#d0d5dd; --accent:#2f5bd3;
+
+        --accent-soft:#e8eefc; --hl:#fff0a0; --ctx:#8a94a6; --cut:#d92d20; --how:#f2f4f7; }
+
+* { box-sizing:border-box; }
+
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+
+header { background:#1f2a44; color:#fff; padding:10px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+
+header .t { font-weight:600; }
+
+header .p { margin-left:auto; font-size:13px; opacity:.85; }
+
+.bar { height:4px; background:#e4e7ec; } .bar > div { height:4px; background:var(--accent); width:0; transition:width .2s; }
+
+main { max-width:900px; margin:0 auto; padding:16px; }
+
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:14px; }
+
+h2 { font-size:17px; margin:0 0 8px; } h3 { font-size:16px; margin:0 0 6px; }
+
+.part { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:8px; }
+
+.text { font-size:16px; line-height:1.65; }
+
+.text.long { max-height:60vh; overflow:auto; padding-right:6px; }
+
+.text p { margin:0 0 .8em; } .text p:last-child { margin-bottom:0; }
+
+.ttl { font-weight:700; }
+
+.ctx { color:var(--ctx); }
+
+.qs { background:var(--hl); font-weight:600; padding:1px 3px; border-radius:3px; }
+
+.how { font-size:13px; color:#475467; background:var(--how); border-radius:8px; padding:8px 10px; margin:0 0 10px; white-space:pre-line; }
+
+.opts { display:flex; flex-wrap:wrap; gap:8px; }
+
+.opt { border:1px solid var(--line); border-radius:8px; padding:8px 14px; background:#fff; font:inherit; cursor:pointer; text-align:left; }
+
+.opt:hover { border-color:var(--accent); }
+
+.opt.on { border-color:var(--accent); background:var(--accent-soft); font-weight:600; }
+
+.opt small { display:block; font-weight:400; color:var(--muted); font-size:12px; max-width:250px; }
+
+.stop { font-size:13px; color:var(--muted); font-style:italic; }
+
+.nav { display:flex; gap:8px; justify-content:space-between; align-items:center; margin-bottom:14px; }
+
+button { font:inherit; border-radius:8px; border:1px solid var(--line); background:#fff; padding:8px 16px; cursor:pointer; }
+
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+button:disabled { opacity:.4; cursor:not-allowed; }
+
+.id { font-size:12px; color:var(--muted); }
+
+.sent { padding:8px 0; border-top:1px solid #eaecf0; line-height:2; }
+
+.sent:first-of-type { border-top:0; }
+
+.sent { user-select:none; -webkit-user-select:none; }
+
+.w { padding:2px 0; }
+
+.seg1 { background:#e8f0fe; } .seg2 { background:#fdf0e6; }
+
+.gap { display:inline-block; width:10px; height:1.6em; vertical-align:middle; cursor:pointer; position:relative; }
+
+.gap::after { content:''; position:absolute; left:4px; top:2px; bottom:2px; width:0; border-left:2px dotted transparent; }
+
+.sent:hover .gap::after { border-left-color:#c8ced8; }
+
+.sent .gap:hover::after { border-left:2px solid var(--cut); }
+
+.sent .gap.cut { background:none; width:14px; }
+
+.sent .gap.cut::after { border-left:3px solid var(--cut); left:5px; }
+
+.cnt { font-size:12px; color:var(--cut); margin-left:6px; }
+
+.note { width:100%; min-height:40px; font:inherit; font-size:13px; border:1px dashed var(--line); border-radius:8px; padding:6px 8px; background:transparent; }
+
+.task { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #eaecf0; flex-wrap:wrap; }
+
+.tname { font-weight:600; } .tright { display:flex; gap:10px; align-items:center; }
+
+input[type=text] { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:8px; width:200px; }
+
+.msg { color:var(--cut); font-size:13px; margin-left:8px; }
+
+
+
+/* ---- 2026-10-14 patch: splitting gate, wider targets, platform screens ---- */
+
+.sent { touch-action:manipulation; }
+
+.gap { width:14px; }
+
+.sent .gap.cut { width:18px; }
+
+.sent.todo { background:#fffbea; }
+
+.nos { font-size:12px; margin-left:10px; padding:2px 10px; border:1px solid var(--line);
+
+       border-radius:999px; background:#fff; font:inherit; font-size:12px; cursor:pointer;
+
+       vertical-align:middle; }
+
+.nos:hover { border-color:var(--accent); }
+
+.nos.on { border-color:var(--accent); background:var(--accent-soft); font-weight:600; }
+
+.hint { font-size:13px; color:#475467; margin:0 0 10px; }
+
+.ctxnone { font-size:13px; color:var(--ctx); font-style:italic; }
+
+.code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:20px; letter-spacing:2px;
+
+        background:var(--how); border:1px solid var(--line); border-radius:6px; padding:4px 12px; }
+
+a.btn { display:inline-block; font:inherit; text-decoration:none; border-radius:8px;
+
+        border:1px solid var(--line); background:#fff; padding:8px 16px; cursor:pointer; color:var(--ink); }
+
+a.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+.warn { color:var(--cut); }
+
+
+
+.dump { width:100%; min-height:260px; font-family:ui-monospace,Menlo,Consolas,monospace;
+
+        font-size:12px; border:1px solid var(--line); border-radius:8px; padding:8px;
+
+        white-space:pre; overflow:auto; }
+
+
+
+.alarm { background:#fde7e5; border:2px solid var(--cut); border-radius:10px; padding:12px 14px;
+
+         margin-bottom:14px; font-size:14px; line-height:1.45; color:#7a140c; }
+
+.alarm strong { color:var(--cut); }
+
+
+
+
+.gold { border-color:#2f5bd3; background:#f4f7ff; } .gold .ans { font-weight:600; margin:4px 0; }
+ol { padding-left:20px; } li { margin:4px 0; }
+.card.guide { padding:28px 36px; } .guide h1 { font-size:1.35em; margin:0 0 8px; } .guide h2 { font-size:1.1em; margin-top:26px; color:#333; border-bottom:2px solid #ddd; padding-bottom:4px; }
+.guide .gl { margin:8px 0; } .guide .ex { margin:8px 0 8px 18px; padding:6px 10px; border-radius:6px; }
+.guide .ex.ok { border-left:5px solid #2e7d32; background:#f3f9f3; margin:10px 0; padding:8px 12px; } .guide .ex.ok p.gl { margin:4px 0; } .guide .ex.ok ul.gl { margin:4px 0 4px 22px; }
+.guide .lead { color:#555; } .guide ul.gl { margin:4px 0 10px 24px; padding:0; } .guide ul.gl li { margin:3px 0; } .guide p.sp { margin:0; height:8px; }
+.guide details.tips { margin:10px 0 4px; } .guide details.tips summary { cursor:pointer; } .guide details.tips ul { margin:6px 0 0 18px; }
+.card.gate { text-align:center; padding:48px 24px; min-height:50vh; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px; } .card.gate button.big { font-size:17px; padding:12px 28px; }
+.card.src { padding:8px 12px; background:#fff5f5; border:2px solid #c62828; } .card.src .part { color:#b71c1c; margin-bottom:4px; } .card.src .srcnote { font-size:14px; color:#7f1d1d; }
+.overlay { position:fixed; inset:0; background:rgba(16,24,40,.55); z-index:50; overflow:auto; padding:24px 12px; }
+.overlay-box { max-width:900px; margin:0 auto; } .overlay-box .nav { position:sticky; top:0; background:var(--bg); padding:8px 0; z-index:1; }
+header .hbtn { background:#fff; color:#1f2a44; border:0; border-radius:6px; padding:4px 10px; font:inherit; font-size:13px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header><span class="t" id="htitle"></span><button class="hbtn" id="hguide" type="button" style="display:none">Guidelines</button><span class="p" id="hprog"></span></header>
+<div class="bar"><div id="hbar"></div></div>
+<main id="app"></main>
+<script id="data" type="application/json">{"built": "20261209181121", "mode": "crowd", "task": "T2_sentences", "language": "UK", "lang": "en", "title": "Political statements about (in)equality (expert gold coding)", "intro": "You will read one highlighted statement (a sentence) at a time, with its neighbours as context, and say whether it refers to equality, which kind of equality, and what position it takes. Expert gold coding: please code every item again under the new guidelines. No answers of the research team are shown.", "instr": {"q1": {"q": "Q1. Is this article about politics?", "how": ""}, "q4": {"q": "Q4. Does the highlighted statement refer to (in)equality, social justice, and/or equal treatment of all people?", "how": ""}, "q5": {"q": "Q5. Which kind of equality? Choose ONE category.", "how": "", "opts": [{"key": "econ", "name": "Economic equality", "desc": ""}, {"key": "chances", "name": "Equal chances / Social mobility", "desc": ""}, {"key": "rights", "name": "Equal rights / Anti-discrimination", "desc": ""}, {"key": "nonspecific", "name": "Non-specific mention", "desc": ""}, {"key": "other", "name": "Other kind of (in)equality", "desc": ""}]}, "q6": {"q": "Q6. What position does the statement take on equality?", "how": ""}}, "q2": {"q": "Q2. Is it mainly about UK national politics or about international politics?", "how": ""}, "ui": {}, "training": [], "entry": {"items": [], "rule": {}}, "batches": [[{"id": "T2G_UK_30", "qs": "A government source said: \"This is about fairness in the tax system.", "prev": "They would also pay employee NICs while the company would pay employer NICs.", "next": "", "src": "newspaper"}, {"id": "UK_T2_0088", "qs": "And Osborne tells the Mail on Sunday that he is ruling out a mansion tax, new council tax bands and other forms of wealth tax.", "src": "newspaper", "prev": "Council tax is to be frozen for a third year in a row – a move worth £80 a year for the average Band D council tax payer – and rail fare rises will be limited to four per cent, worth £45 to the average season ticket holder.", "next": "The quotes are in the full write-up of the interview."}, {"id": "UK_T2_0405", "qs": "Instead, the focus was on tax credits.", "src": "newspaper", "prev": "After the ESA and Pip fiascos, the Treasury no longer had any confidence in Duncan Smith's ability to deliver disability benefit cuts.", "next": "But when that, too, went off track, Osborne saw a chance to convert universal credit from a threat to an opportunity."}, {"id": "UK_T2_0340", "qs": "This event has also helped me to believe that, despite many challenges, unity is possible and a lot of people try to live it in a very practical and concrete way.", "src": "newspaper", "prev": "This experience enabled me to understand that we should try not to label and stigmatise people because they come from another faith, cultural, social and ethnic background.", "next": "We all have doubts whether very multicultural societies can actually work however, despite many negative stories in mainstream media, so many people try to show solidarity and compassion towards people or communities who suffer injustice."}, {"id": "UK_T2_0105", "qs": "Some might see misogyny in this reaction to her, but I'm fairly sure I just hate her for being from Milngavie.", "src": "newspaper", "prev": "It quickly became clear that she had the gravitas of a re-education camp supply teacher, and was launching a kind of charm retreat that seemed to involve loans for renting flats and permanent austerity.", "next": "Labour's idea to run an election campaign on policy in the middle of all this is a little bit like reciting your poetry at an orgy."}, {"id": "T2G_UK_25", "qs": "Yes us – the party of the fair chance, the party of the equal shot, the party that doesn't care where you come from, but only where you're going.", "prev": "\"And I want our party to get this right.", "next": "Labour MP has been forced to close her constituency office after escalating racist threats towards her and her staff since she spoke out in support of the Black Lives Matter movement.", "src": "newspaper"}, {"id": "UK_T2_0199", "qs": "So whilst everyone is worse off (by an average of -2.5%) the poor are only ever so slightly less worse off than the richest fifth.", "src": "newspaper", "prev": "Just over 2% of that is down to changes in tax credits and benefits.", "next": "What about Osborne's second criteria - fairness to benefit entitlements?"}, {"id": "UK_T2_0077", "qs": "The images and exhibition hoped to highlight the breadth and depth of the women's suffrage movement, said the mayor of London, Sadiq Khan.", "src": "newspaper", "prev": "It also features Annie Kenney, a northern working-class mill worker who was a celebrity suffragette in her time, disabled campaigner Charlotte Despard who faced police violence in WSPU demonstrations, Henrietta Franklin of the Jewish League for Women's Suffrage, Laurence Housman of the Men's League for Women's Suffrage and Sophia Duleep Singh, a princess of the Indian Raj and the goddaughter of Queen Victoria.", "next": "One of the 52 tiles which feature the images and will go along the base of Wearing's statue of Fawcett is blank, but honours working-class suffrage speaker Jessie Craigen."}, {"id": "UK_T2_0283", "qs": "We cannot and will not fail LGBT young people.", "src": "newspaper", "prev": "Esther McVey is not fit to be a candidate for PM and not fit to be an MP,\" she said.", "next": "Not only do we have a moral duty to ensure that all young people receive LGBT-inclusive education, there is a legal requirement too under the Equalities Act.\" McVey first aired her views last week, drawing criticism from fellow Conservatives Justine Greening and Amber Rudd, who said the party could not pick and choose when it came to supporting equality."}, {"id": "T2G_UK_10", "qs": "The Labour leader said he did not want to pick a fight with the newspaper group and did not believe the article has antisemitic implications, but he wanted to stand up for other families who have suffered similar treatment.", "prev": "Miliband on Friday attempted to partially draw a line under the affair by saying he has \"had his say\" by writing to Lord Rothermere, the owner of the Mail newspapers, to call for an inquiry into the culture and practices of the titles.", "next": "\"I don't think this is just an isolated incident that has just happened to my family and, frankly, I'm interested in the many other families who are not in public life who have had similar experiences,\" he told BBC Radio 5 Live.", "src": "newspaper"}, {"id": "T2G_UK_07", "qs": "They liked the Labour dossier, drawn up by Alistair Darling's office on Monday, \"exposing\" the so-called £34bn black hole in Tory spending plans, and they liked even more David Cameron's admission that he \"messed up\" in response by initially suggesting he was going to drop his party's commitment to recognise marriage in the tax system.", "prev": "Most of them want a clearer idea about how to take on the Tories in the run-up to the election.", "next": "One Balls supporter strongly praised Darling's work, saying \"It was probably the first proper day of scrutiny the Tories have come under, and they crumbled.\"", "src": "newspaper"}, {"id": "UK_T2_0205", "qs": "When pushed by Marr, she argued that NHS workers had seen a pay increase of 3% if you combined basic pay with progression pay and insisted that her government was putting an additional £10bn into the health service.", "src": "newspaper", "prev": "The prime minister insisted that she wanted a \"country that works for everyone, not just the privileged few\".", "next": "There are many complex reasons why people go to food banks.\" The response led to an angry reaction from nursing chiefs."}, {"id": "UK_T2_0371", "qs": "All this is new money, say officials, additional to existing programmes.", "src": "newspaper", "prev": "So it suited the government as a whole – Conservatives almost as much as the Liberal Democrats – for the spotlight to be shone in advance on spending pledges that could directly assist 130,000 two-year-olds in early-years learning, and as many as 1.2 million school-age pupils who stand to gain from the pupil premium pledge.", "next": "It will become clearer next week where, and at the expense of what other budgets, the money has come from; huge university spending cuts, disclosed yesterday, underlined this reality."}, {"id": "T2G_UK_24", "qs": "\"We plan to unleash a new wave of social mobility!\" Brown said in a bizarre mixed metaphor.", "prev": "We must \"avoid jobless growth and have job-rich growth\".", "next": "", "src": "newspaper"}, {"id": "UK_T2_0386", "qs": "In Ramsgate, a plucky Nigel Farage has taken on a heckler, who accused the Ukip leader of being \"sexist, racist, homophobic and a banker\".", "src": "newspaper", "prev": "I think people will expect us to handle that process responsibly and we will, exactly as we did in 2010,\" he added.", "next": "Our video team has posted this clip."}, {"id": "UK_T2_0350", "qs": "Johnson's rival Livingstone used an address to the Labour party conference last week to attack the mayor.", "src": "newspaper", "prev": "Pearce, who stood in the middle of a group of hooded youths and waved her stick at them, later said she was seriously considering joining the party because she had not been approached by either Labour or the Liberal Democrats in the aftermath of the riots.", "next": "Harking back to Johnson's privileged background as a member of the Bullingdon Club at Oxford, Livingstone told Labour activists that London was going in the \"wrong direction\" under his stewardship."}, {"id": "UK_T2_0128", "qs": "Last week, claims by Lib Dem leaders that the budget measures were \"progressive\" were undermined by a report from Britain's leading independent tax experts that claimed the emergency budget in June had hit the poor harder than the rich and had been \"clearly regressive\".", "src": "newspaper", "prev": "The minister appeared to be sensitive to accusations that the Lib Dems had signed up to policies that hit the wealthy less hard than the poor.", "next": "The Institute for Fiscal Studies (IFS) said that those on the lowest incomes – particularly those with children – were the biggest losers."}, {"id": "UK_T2_0377", "qs": "The leave vote, for all those in left-behind Britain, was a decisive rejection of all of this failed economic model ...", "src": "newspaper", "prev": "But we have an economy and a set of institutions that let them down badly ...", "next": "There is an alternative to the drift and decay of the Tories."}, {"id": "UK_T2_0045", "qs": "The government has put more accessible internships in desirable professions at the centre of a drive to give poorer children better opportunities.", "src": "newspaper", "prev": "David Cameron has undermined one of Nick Clegg's flagship policies for improving social mobility, saying it is \"fine\" to offer his friends' children internships and even admitting that he has given a work placement to a neighbour.", "next": "Earlier this month Clegg, the deputy prime minister, admitted securing a \"definite leg-up internship\" through his father's influence in a Finnish bank."}, {"id": "UK_T2_0269", "qs": "The move is separate to Labour's pledge at the start of its autumn conference in Brighton to provide \"wraparound\" care through schools to help ease the childcare burden for families.", "src": "newspaper", "prev": "It will be available to single parents and to households where both parents are in work.", "next": "No money was set aside by Labour for its wraparound offer."}, {"id": "T2G_UK_05", "qs": "Trickett pointed to a speech given by May in 2005, where she said those with intolerant views would not be welcome in the Conservative party.", "prev": "However, you failed to do so, sadly demonstrating the weakness that has characterised the Conservative party's election campaign to date.\"", "next": "\"I am now demanding that you follow up on your promise and deliver your message that such views have no place in politics and no place in today's society,\" he said.", "src": "newspaper"}, {"id": "UK_T2_0401", "qs": "MPs are voting on the Labour motion about whether Lord Freud should be sacked as welfare minister for his comments about disabled people not being worth the minimum wage.", "src": "newspaper", "prev": "Labour backbenchers are shouting \"shocking!\".", "next": "Isabel Hardman in the Spectator has summarised the whole debate as both sides saying: …"}, {"id": "UK_T2_0041", "qs": "Sweden, Switzerland and France all have equal numbers of men and women in their cabinets.", "src": "newspaper", "prev": "Despite near universal acceptance that we need more – not less – involvement of women in building our economy, the prime minister has chosen to further marginalise women's influence on politics,\" said Goddard.", "next": "Why can't we?"}, {"id": "UK_T2_0262", "qs": "The Treasury originally planned to show just 3% went towards unemployment benefits while much larger amounts went to children and families, elderly people and those unable to work.", "src": "newspaper", "prev": "However, the breakdown does not make clear that most of the welfare budget goes to pensioners, and sick and disabled people.", "next": "A Treasury spokesman said this 2012 version had just been a prototype and after research it was decided to simplify the summaries."}, {"id": "UK_T2_0177", "qs": "They must be the party of social justice.", "src": "newspaper", "prev": "They must be in favour of these things.", "next": "This does not mean I'm a leftwinger, Halfon says."}, {"id": "UK_T2_0140", "qs": "The plan coincides with the start of Body Confidence Week and follows the publication of survey which shows that half of adults believe what they can achieve in life is affected by their looks.", "src": "party press release (Liberal Democrats)", "prev": "Taking Action on Body Image offers a workshop plan, teachers' notes and advice to help young people tackle low confidence and boost their self-esteem.", "next": "Body Confidence Week celebrates positive body image and challenges negative attitudes towards body image."}, {"id": "T2G_UK_52", "qs": "That report independently, so not my office, not me, said, we really should now press ahead with providing more free school meals.", "prev": "Then, an independent group of people looked into this issue of the quality of, and the provision of school meals in our schools, provided it to Michael Gove in the Department for Education.", "next": "So, it was a policy which was tested, it was a policy which was researched, and it was a policy crucially that was shown to, a, any family listening to this programme who has got a child at infant school where they're presently paying for those lunch costs will be £400 better off.", "src": "party press release (Liberal Democrats)"}, {"id": "UK_T2_0384", "qs": "And the Labour Party is marching towards oblivion determinedly ignoring the concerns of the working men and women on whose support it was built.", "src": "party press release (UKIP)", "prev": "The political landscape of Europe is shifting before our eyes.", "next": "Now, we have a heaven-sent opportunity to achieve the radical and permanent political change that Britain is crying out for."}, {"id": "UK_T2_0327", "qs": "Let me be clear, the SNP doesn't oppose the principle of Universal Credit but all governments have a duty to make sure the policies they introduce actually work.", "src": "party press release (SNP)", "prev": "… halt Universal Credit now https://t.co/LeNgKtosC8 pic.twitter.com/dRLMd4Umaq — The SNP (@theSNP) October 18, 2017", "next": "Like so many of the policies of this shambolic and uncaring Tory government, Universal Credit is half-baked."}, {"id": "UK_T2_0326", "qs": "So, like so many of the recent welfare reforms, this is a measure that is principally hitting the most vulnerable people in our society, making their difficult situations even worse.", "src": "party press release (SNP)", "prev": "The first thing that is clear is that the majority of Scots affected are sick and disabled people who were already living on low incomes.", "next": "So the Bedroom Tax in reality is having just the impact that many feared it would."}, {"id": "T2G_UK_37", "qs": "\"But my biggest concern with this announcement is that the Welsh Government could be using education as a wedge to drive through local government reform.", "prev": "I also noted that the previous review lost focus on the issue of Welsh language provision and have called on the Minister to ensure that this does not happen this time round.", "next": "Education cannot be used as an experiment on how reform can be delivered, and in this respect I think that is approach is not the best one.", "src": "party press release (Plaid Cymru)"}, {"id": "T2G_UK_56", "qs": "So we will use every parliamentary opportunity to ensure the Government is held to account at every stage of the negotiations.", "prev": "It would be a national failure of historic proportions if the Prime Minister comes back from Brussels without having secured protection for jobs and living standards.", "next": "Mr Speaker, We all have an interest in ensuring the Prime Minister gets the best deal for this country.", "src": "party press release (Labour Party)"}, {"id": "T2G_UK_34", "qs": "\"It just goes to show that while the UK Government punishes vulnerable and disabled people with cruel benefit cuts, Westminster works for the likes of Ian Taylor - no wonder he wants to keep the system exactly as it is, by giving half-a-million pounds to the No campaign.", "prev": "Commenting on the latest news Angus Robertson MP, the SNP's Westminster Leader, said:", "next": "\"The Westminster system works for the few, for people like Ian Taylor - we want an independent Scotland because it will work for the many.", "src": "party press release (SNP)"}, {"id": "T2G_UK_68", "qs": "The Green Party is committed to massive investment in new social housing and more secure tenancies and smart controls to stabilise rapidly rising rents (3).\"Years of bad policies from the Labour and the Coalition governments have benefitted wealthy landlords rather than ordinary Londoners\", said Green Party Leader Natalie Bennett.", "prev": "The London Green Party's Crumbs for Londoners report (2) calls for a sustainable housing policy, which prioritises providing affordable homes for Londoners over generating investment opportunities for investor-owners.", "next": "\"With house prices now averaging a £441,000 – that's a whopping 16 times the average local individual income – far too few households have a chance to put down permanent roots in the capital.", "src": "party press release (Green Party of England and Wales)"}, {"id": "T2G_UK_69", "qs": "\"The Tories need to take action in the Spring Statement to avert the crisis which is gripping social care so that people get the care they so desperately need.\"", "prev": "\"The reality of the Tories' 40 per cent cuts to budgets is: overworked and underpaid care staff with fewer care packages and worse quality for both older people and working age people with care needs.", "next": "", "src": "party press release (Labour Party)"}, {"id": "UK_T2_0403", "qs": "Liz, thank you so much for that and all you contribute to the party.", "src": "party press release (Labour Party)", "prev": "I want to say thank you to Liz Kendall, for her passion, her independence, determination and her great personal friendship to me throughout the campaign.", "next": "I want to say thank you to Yvette Cooper for the remarkable way in which she's helped to change public attitudes towards the refugee crisis."}, {"id": "T2G_UK_36", "qs": "His finding that there is a greater disproportionality in the number of black people in our prisons than in the USA is a source of shame for our society.", "prev": "\"David Lammy's review shone a spotlight on the widespread discrimination in our criminal justice system.", "next": "\"While the Government accepts that much more needs to be done, it is disappointing that they are seeking to resolve the lack of diversity in our judiciary with watered down measures.", "src": "party press release (Labour Party)"}, {"id": "UK_T2_0202", "qs": "I have often said that talent and brilliance is equally distributed, but opportunity is not.", "src": "party press release (Conservative Party)", "prev": "That is why I am committing to the biggest drive of female member, activist and candidate recruitment, and why it is my ambition that half of Conservative candidates on our list for future parliamentary elections are women.", "next": "I will make sure that women are supported to take up the opportunities that politics present.\""}, {"id": "UK_T2_0007", "qs": "Conference, the stakes here are too high.", "src": "party press release (Conservative Party)", "prev": "And most importantly I couldnot let it fall into Labour's hands by default.", "next": "Letme tell you about the West Midlands, a place with enterprise in its DNA…Fromthe founding of Industrial Revolution, to the birthplace of modern banking… Butfor decades this region underperformed economically - and as a result thesocial consequences have been painful."}, {"id": "T2G_UK_43", "qs": "But this Government must do much more to stop women offending in the first place.", "prev": "The public want confidence that the criminal justice system is effectively punishing and reforming all those found guilty of committing crimes.", "next": "And for those committing first time, low level offences, diverting away from prison can sometimes be the best option, using far better intensive alternatives to custody that successfully punish and reform.", "src": "party press release (Labour Party)"}, {"id": "UK_T2_0361", "qs": "I am delighted MEPs have come together to reiterate the importance of taking concerted EU action on tackling climate change – and requiring all member states to meet strict on energy efficiency and renewable energy generation as well as overall emissions reduction.", "src": "party press release (Green Party of England and Wales)", "prev": "London's Green MEP Jean Lambert said the decision represented massive progress on the proposals published in January.", "next": "Such targets are absolutely essential if we are to move towards limiting global warming to 2°C, as required to stave off climate change's most devastating impacts."}, {"id": "T2G_UK_48", "qs": "Up to 15,000 affordable homes and bringing 5,000 empty homes back into use, using new capital funding of £300m and the infrastructure guarantee.", "prev": "The Infrastructure (Financial Assistance) Bill will include guaranteeing the debt of Housing Associations and private sector developers.", "next": "An additional 5,000 homes built for rent at market rates in line with proposals outlined in Sir Adrian Montagues report to Government on boosting the private rented sector.", "src": "party press release (Conservative Party)"}, {"id": "T2G_UK_38", "qs": "\"The progress Labour made is being undermined by this Government, as last year around half of local authorities reported a rise in the attainment gap between disadvantaged children and their peers.\"", "prev": "Labour's priority will be to build on and spread this success across the country.", "next": "\"By watering down teaching standards - changing the rules to allow unqualified teachers into our classrooms on a permanent basis - David Cameron and Michael Gove are taking us backwards.", "src": "party press release (Labour Party)"}, {"id": "UK_T2_0091", "qs": "A Labour government that will save our NHS.Labour will put money in your pocket because you deserve it.", "src": "party press release (Labour Party)", "prev": "You can vote for a Labour government that will be on your side.", "next": "The richest and big business will pay for it."}, {"id": "T2G_UK_47", "qs": "Reacting to the news that more than 70 finance firms have signed up to the target of having 30 percent of women in senior posts, the Shadow Minister for Women and Equalities Sarah Champion MP said: \"Finance has always been seen as male-dominated and it's well past time for that to change.", "prev": "… 30 percent target by 2021 is simply not good enough - Sarah Champion", "next": "\"It's vitally important that women are told from a very young age that they can progress in whatever career they choose.", "src": "party press release (Labour Party)"}, {"id": "UK_T2_0043", "qs": "We've put money back in the pockets of the low and middle income families we know are most likely to spend it with our income tax cut.", "src": "party press release (Liberal Democrats)", "prev": "… But we have also taken steps to drive demand:", "next": "We've taken every opportunity to increase investment in capital – infrastructure, roads, rail, schools We've established the Regional Growth Fund, the Growing Places Fund and multi-billion pound Treasury guarantees for investment to unlock private sector growth."}, {"id": "T2G_UK_46", "qs": "According to the Office for National Statistics last year that was 244,000 people, each and every one of them needing a roof over their head.", "prev": "Gerard Batten MEP, the UKIP leader said, \"The PM managed to manage to make this speech without mentioning the root cause of this problem, that is the year on year total of people moving to this country.", "next": "In these circumstances, housing prices are rising, and of course, key workers on low average wages are finding it harder and harder to find affordable housing.", "src": "party press release (UKIP)"}, {"id": "UK_T2_0305", "qs": "Those at the receiving end are those that even the Government accepts are sick and disabled.", "src": "party press release (Green Party of England and Wales)", "prev": "Cutting a benefit designed to support sick and disabled people into employment, is no way to help them into work.", "next": "But these cuts will drastically reduce the quality of life for many disabled people and is tantamount to kicking people when they are down."}, {"id": "T2G_UK_58", "qs": "We're making a firm commitment to tackling cancer by improving preventative care, investing in detection and supporting quicker and better diagnosis, treatment and aftercare.", "prev": "Ambition and Action – our £100 million blueprint for cancer care in Scotland over the coming years.", "next": "The plan contains more than 50 actions, including: £50 million for radiotherapy equipment, and recruitment and training of specialists …", "src": "party press release (SNP)"}, {"id": "UK_T2_0097", "qs": "In order to speak for a wider group, I'd like to hear from people who were demonstrating that day.", "src": "party press release (Green Party of England and Wales)", "prev": "I was at the student demonstrations against tuition fee increases in Whitehall on the 24th November and have spoken publicly about my experiences of the policing of the protests.", "next": "If you were there, please send me information about the following:· Which location(s) were you protesting at?· Can you provide examples of the policing you witnessed, both good and bad?· Have you been on protests before or was this your first one?"}]], "screeners": [], "repeat_checks": [], "repeat_after": [], "screener_every": 15, "pilot": false, "preview_training": false, "guide_html": "<div class='guide'><h1>Guidelines: political statements about equality</h1><p class='gl'>You will read one highlighted statement (a sentence) at a time, with its neighbours as context. Only the highlighted statement is to code. You answer Q4 first (Does it refer to equality?). If the answer is YES, Q5 and Q6 are asked. Above each statement you see where it comes from: a newspaper or a party press release. After these guidelines you will see a practice round with the answers of the research team, followed by a short qualification and the coding task.</p><p class='sp'>&nbsp;</p><h2>Q4. Does the highlighted statement refer to (in)equality, social justice, and/or equal treatment of all people?</h2><p class='gl'>Code the highlighted statement (only the one sentence highlighted in yellow).</p><div class='ex ok'><p class='gl'>YES = the statement mentions any type of (in)equality, social justice or equal treatment, whatever its position</p></div><div class='ex ok'><p class='gl'>NO = no reference to (in)equality issues.</p></div><h2>Q5. Which kind of equality? Choose ONE category.</h2><div class='ex ok'><p class='gl'>ECONOMIC EQUALITY: statements about financial and economic equality. Examples:</p><ul class='gl'><li>ordinary citizens are doing poorly;</li><li>we must redistribute more from the top to the bottom;</li><li>the rich should bear a larger burden;</li><li>society is drifting apart;</li><li>narrow the gap between rich and poor;</li><li>mobility, energy, housing and health care must be affordable for all.</li></ul></div><div class='ex ok'><p class='gl'>EQUAL CHANCES / SOCIAL MOBILITY: statements about equal educational, economic and social <u>opportunities</u>. Examples:</p><ul class='gl'><li>good education for all;</li><li>higher education accessible to low- and middle-income students;</li><li>a child&#x27;s social background should not determine its future;</li><li>everyone deserves a fair chance regardless of their parents&#x27; income.</li></ul></div><div class='ex ok'><p class='gl'>EQUAL RIGHTS / ANTI-DISCRIMINATION: statements about <u>discrimination</u> based on disability, race, colour, religion, sex or gender, and about LGBTQ rights; includes equal pay for women (gender pay gap). Examples:</p><ul class='gl'><li>we are the party of diversity and inclusion;</li><li>we want a diverse society;</li><li>a quota for women on supervisory boards.</li></ul></div><div class='ex ok'><p class='gl'>NON-SPECIFIC MENTION: general references to equality, (social) justice or solidarity, without a specific area (e.g. we are the party of equality; we stand for more solidarity; towards a more just society).</p></div><div class='ex ok'><p class='gl'>OTHER KIND OF (IN)EQUALITY: the statement refers to (in)equality, but none of the three categories above fits (e.g. global justice, regional inequality, climate justice, intergenerational justice).</p></div><p class='gl'><b>Tip:</b> if more than one category applies, choose the ONE that is most clearly emphasised.</p><h2>Q6. What position does the statement take on equality?</h2><div class='ex ok'><p class='gl'>SUPPORTS = in favour of more equality or against inequality, such as:</p><ul class='gl'><li>demands, measures that reduce inequality,</li><li>criticism of inequality;</li><li>saying that inequality exists, grows or is a problem also counts.</li></ul></div><div class='ex ok'><p class='gl'>AGAINST = argues against more equality or against the measures for it, or presents inequality as acceptable, deserved or necessary.</p></div><div class='ex ok'><p class='gl'>MENTIONS = refers to the topic without taking a position: neutral facts, events, agendas.</p></div><p class='gl'><b>IMPORTANTLY:</b> Reported speech is a MENTION: when a newspaper or a party reports the position of another party, newspaper or actor, the statement is coded MENTIONS (&#x27;Labour calls for a wealth tax&#x27; = mentions). Irrespective of the position the Labour party took here.</p></div>"}</script>
+<script id="config" type="application/json">{
+  "platform": "prolific",
+  "completion_code": "",
+  "screenout_code": "",
+  "submit_url": "",
+  "expert_pilot": true,
+  "gold_recode": true,
+  "csv_name": "gold_code_final_guidelines_UK",
+  "prolific_return_url": "",
+  "prolific_screenout_url": "",
+  "cloudresearch_return_url": "",
+  "cloudresearch_screenout_url": "",
+  "complete_after": "task",
+  "id_params": {
+    "prolific": [
+      "PROLIFIC_PID",
+      "STUDY_ID",
+      "SESSION_ID"
+    ],
+    "cloudresearch": [
+      "participantId",
+      "projectId",
+      "assignmentId",
+      "workerId"
+    ]
+  }
+}</script>
+<script>
+// app.js v18 — expert gold coding pages end with a CSV download that the expert sends to Sergio (nothing is sent to the collector; submit_url is empty on these pages); v17 — expert gold coding pages show only the guidelines and the items (no first screen, no 'do not code in this window' notice, no download screens): the name comes from ?coder= in the link or one name field, and the answers are sent to the collector at the end (payload sheet:'gold' -> tabs raw_gold / sessions_gold / rows_gold), with the CSV download only as a fallback if sending fails; v16 — five Q5 categories taken from the page data (new: Non-specific mention, CSV column q5_nonspecific); expert gold coding mode (CFG.gold_recode: guidelines, then one coding block, no practice, no qualification, no completion code); v15 — per-item timing and tab-leave counts (flagging only; CSV columns item_pos ... check_type), repeated practice items as a second kind of check (check_type 'repeat', scored apart from the unseen hidden checks); v14 — the first screen always leads to the guidelines, and the practice always comes before the qualification until a qualification item has been answered (saved progress no longer skips them); ?reset=1 clears the saved state when the page is opened without a platform id; v13 — interface strings go through T() so a page can be fully German (D.ui dictionary from the builder); v12 — per-page localStorage key (pilot 23 Oct: a coder who had failed DE articles opened DE paragraphs and inherited the failed session); v11 — practice phase is hands-on (answer first, then the research team's answer), skipped when a task has no practice items; v10 — guidelines screen (embedded TRAINING_*.html) shown first after the introduction; Guidelines button in the header reopens it.
+(function () {
+
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var CFG = JSON.parse(document.getElementById('config').textContent);
+  var UI = D.ui || {};   // v13: interface strings of the page language (German pages carry a dictionary; missing keys fall back to English)
+  function T(s) { return Object.prototype.hasOwnProperty.call(UI, s) ? UI[s] : s; }
+  var KEY = 'annotation-' + D.mode + '-' + (D.task || '') + '-' + (D.lang || D.language || '') + '-' + D.built;   // v12: per page, so a coder doing several tasks never inherits another page's state
+  var GOLD = D.mode === 'gold';
+  // v16: the Q5 categories come from the page (D.instr.q5.opts); older pages without them fall back to the four of v15
+  var Q5OPTS = (D.instr && D.instr.q5 && D.instr.q5.opts) || [];
+  var KINDS = Q5OPTS.length ? Q5OPTS.map(function (o) { return o.key; }) : ['econ', 'chances', 'rights', 'other'];
+  var KNAME = {}; Q5OPTS.forEach(function (o) { KNAME[o.key] = o.name; });
+  function kname(k) { return KNAME[k] || k; }
+  var app = document.getElementById('app');
+
+  // ---------- platform context (Prolific / CloudResearch Connect) ----------
+  function params() {
+    var q = {}, s = String(location.search || '').replace(/^\?/, '');
+    if (!s) return q;
+    s.split('&').forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf('=');
+      var k = i < 0 ? kv : kv.slice(0, i);
+      var v = i < 0 ? '' : kv.slice(i + 1);
+      try { q[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); }
+      catch (e) { q[k] = v; }
+    });
+    return q;
+  }
+  function detect(q) {
+    var names = Object.keys(q), lower = {};
+    names.forEach(function (n) { lower[n.toLowerCase()] = n; });
+    function pick(list) {
+      for (var i = 0; i < list.length; i++) {
+        var hit = lower[list[i].toLowerCase()];
+        if (hit && q[hit]) return hit;
+      }
+      return null;
+    }
+    var plat = { name: 'none', pid: '', study: '', session: '', query: location.search || '' };
+    var pp = pick(CFG.id_params.prolific);
+    var cc = pick(CFG.id_params.cloudresearch);
+    if (pp) plat.name = 'prolific';
+    else if (cc) plat.name = 'cloudresearch';
+    else if (q.platform === 'prolific' || q.platform === 'cloudresearch') plat.name = q.platform;
+    var order = plat.name === 'cloudresearch'
+      ? CFG.id_params.cloudresearch.concat(CFG.id_params.prolific)
+      : CFG.id_params.prolific.concat(CFG.id_params.cloudresearch);
+    var idk = pick(order);
+    if (idk) plat.pid = q[idk];
+    var sk = pick(['STUDY_ID', 'projectId', 'project_id']);
+    if (sk) plat.study = q[sk];
+    var ssk = pick(['SESSION_ID', 'assignmentId', 'assignment_id']);
+    if (ssk) plat.session = q[ssk];
+    plat.dry = q.dry_run === '1' || q.preview === '1';
+    return plat;
+  }
+  var Q = params();
+  var PLAT = detect(Q);
+
+  // ---------- state ----------
+  // Health probe. A sandboxed preview (Dropbox, Drive, an e-mail client) can make
+  // localStorage throw and block downloads; silently swallowing that is how a whole
+  // session gets lost, so it is detected up front and shown on every screen.
+  var STORAGE_OK = (function () {
+    try {
+      var t = '__probe_' + Date.now();
+      localStorage.setItem(t, '1');
+      var ok = localStorage.getItem(t) === '1';
+      localStorage.removeItem(t);
+      return ok;
+    } catch (e) { return false; }
+  })();
+  var FRAMED = (function () { try { return window.top !== window.self; } catch (e) { return true; } })();
+  var SAVE_FAILED = false;
+
+  function load() { try { var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (e) { SAVE_FAILED = true; }
+  }
+  if (Q.reset === '1' && PLAT.name === 'none') { try { localStorage.removeItem(KEY); } catch (e) {} }   // v14: research team only, start this page from scratch
+  var S = load() || { coder: '', ans: {}, started: new Date().toISOString() };
+  if (!S.started) S.started = new Date().toISOString();
+  S.plat = PLAT;
+  save();
+
+  // ---------- older builds (answers from a previous version of this page) ----------
+  var CARRY = ['q1', 'q2', 'q4', 'q5', 'econ', 'chances', 'rights', 'nonspecific', 'other', 'note', 'cuts'];
+  function coded(st) {
+    var n = 0;
+    if (st && st.ans) Object.keys(st.ans).forEach(function (ik) {
+      var a = st.ans[ik];
+      for (var f = 0; f < CARRY.length; f++) if (a[CARRY[f]] !== undefined) { n++; return; }
+    });
+    return n;
+  }
+  // Older slots for this mode, richest first: a build that was merely opened must not
+  // shadow one that was actually coded in.
+  function olderKeys() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf('annotation-' + D.mode + '-') !== 0 || k === KEY) continue;
+        var n = 0;
+        try { n = coded(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+        if (n) out.push({ key: k, n: n, build: k.slice(('annotation-' + D.mode + '-').length) });
+      }
+    } catch (e) {}
+    out.sort(function (x, y) { return y.n - x.n || (x.build < y.build ? 1 : -1); });
+    return out;
+  }
+  function importOlder(k) {
+    var old;
+    try { old = JSON.parse(localStorage.getItem(k)); } catch (e) { return 0; }
+    if (!old || !old.ans) return 0;
+    var n = 0;
+    Object.keys(old.ans).forEach(function (ik) {
+      var from = old.ans[ik], to = S.ans[ik] || (S.ans[ik] = {}), took = false;
+      CARRY.forEach(function (f) {
+        if (from[f] !== undefined && to[f] === undefined) { to[f] = from[f]; took = true; }
+      });
+      if (took) n++;
+    });
+    if (!S.coder && old.coder) S.coder = old.coder;
+    save();
+    return n;
+  }
+
+  // ---------- helpers ----------
+  function el(tag, props, kids) {
+    var n = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (k === 'text') n.textContent = v;
+      else if (k === 'cls') n.className = v;
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function items(t) {
+    if (t.type === 'crowd') return t.items.map(function (x) { return { kind: x.kind || crowdKind(), d: x }; });
+    if (t.type === 't1') {
+      return t.articles.map(function (a) { return { kind: 'article', d: a }; })
+        .concat(t.splits.map(function (p) { return { kind: 'split', d: p }; }));
+    }
+    return t.items.map(function (q) { return { kind: 'qs', d: q }; });
+  }
+  function lang(t) { if (CROWD) return D.lang || 'en'; return /-DE$/.test(t.id) ? 'de' : 'en'; }
+  function key(t, it) { return t.id + '|' + it.d.id; }
+  function A(t, it) { var k = key(t, it); if (!S.ans[k]) S.ans[k] = {}; return S.ans[k]; }
+  function peek(t, it) { return S.ans[key(t, it)] || {}; }
+  function toks(s) { return s.text.split(/\s+/).filter(Boolean); }
+
+  // a split line is resolved when it carries a cut or was marked as one quasi-sentence
+  function lineState(a, si) {
+    var c = (a.cuts || {})[si] || [];
+    if (c.length) return 'split';
+    if ((a.nosplit || {})[si]) return 'one_qs';
+    return 'unresolved';
+  }
+  function done(t, it) {
+    var a = peek(t, it);
+    if (it.kind === 'article') return it.d.press ? !!a.q2 : (a.q1 === 'no' || (a.q1 === 'yes' && !!a.q2));
+    if (it.kind === 'split') {
+      for (var si = 0; si < it.d.sentences.length; si++) if (lineState(a, si) === 'unresolved') return false;
+      return true;
+    }
+    return a.q4 === 'no' || (a.q4 === 'yes' && !!a.q5 && KINDS.some(function (k) { return !!a[k]; }));
+  }
+  function progress(t) {
+    var its = items(t), n = 0;
+    its.forEach(function (it) { if (done(t, it)) n++; });
+    return [n, its.length];
+  }
+  function allDone() {
+    for (var i = 0; i < D.tasks.length; i++) { var p = progress(D.tasks[i]); if (p[0] < p[1]) return false; }
+    return true;
+  }
+
+  function banner() {
+    if (STORAGE_OK && !FRAMED && !SAVE_FAILED) return null;
+    if (CFG.gold_recode) {   // v17: answers go to the collector, so an embedded window is fine; only a browser that cannot keep progress is worth a line
+      return (STORAGE_OK && !SAVE_FAILED) ? null : el('div', { cls: 'alarm' }, [el('span', { text: T('This browser does not keep your progress: please finish in one go, without closing or reloading the page.') })]);
+    }
+    var why = (!STORAGE_OK || SAVE_FAILED)
+      ? T('This browser is NOT saving your answers. ')
+      : T('This page is open inside another website, so the download may be blocked. ');
+    return el('div', { cls: 'alarm' }, [
+      el('strong', { text: T('Stop \u2014 do not code in this window. ') }),
+      el('span', { text: why +
+        T('Close it, download the file to your computer, and open it from there (double-click it). ') +
+        T('The page needs no internet. Opening it from inside Dropbox, Drive or an e-mail preview ') +
+        T('does not work.') })]);
+  }
+  function setHead(title, i, n) {
+    document.getElementById('htitle').textContent = title;
+    document.getElementById('hprog').textContent = i == null ? '' : T('Item ') + (i + 1) + T(' of ') + n;
+    document.getElementById('hbar').style.width = i == null ? '0' : (100 * (i + 1) / n) + '%';
+  }
+
+
+  // ================= crowd mode: training -> entry test -> production (+ hidden screeners) =================
+  var CROWD = D.mode === 'crowd';
+  function crowdKind() { return D.task === 'T1_scope' ? 'article' : D.task === 'T1_split' ? 'split' : 'qs'; }
+  function hash32(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i);
+    h = ((h & 0xffff) * 16777619 + ((((h >>> 16) * 16777619) & 0xffff) << 16)) >>> 0; } return h >>> 0; }
+  function chooseBatch() {
+    var n = (D.batches || []).length || 1, q = parseInt(Q.batch, 10);
+    if (q >= 1 && q <= n) return q;
+    if (PLAT.pid) return 1 + (hash32(PLAT.pid) % n);
+    return 1;
+  }
+  // one screener after every `every` production items, never two in a row, never as the last item
+  function interleave(prod, scr, every) {
+    var out = [], si = 0;
+    for (var i = 0; i < prod.length; i++) {
+      out.push(prod[i]);
+      if (si < scr.length && every > 0 && (i + 1) % every === 0 && i < prod.length - 1) { out.push(scr[si]); si++; }   // v13: each screener at most once
+    }
+    return out;
+  }
+  // v15: repeated practice items ('repeat' checks) go after fixed coding items (D.repeat_after, counted in coding items, never last)
+  function addRepeats(prod, list, rep, after) {
+    if (!rep || !rep.length) return list;
+    var out = [], n = 0;
+    list.forEach(function (x) {
+      out.push(x);
+      if (prod.indexOf(x) >= 0) { n++; var k = (after || []).indexOf(n); if (k >= 0 && rep[k] && n < prod.length) out.push(rep[k]); }
+    });
+    return out;
+  }
+  var BATCH = null;
+  if (CROWD) {
+    BATCH = chooseBatch();
+    D.tasks = [
+      { id: 'training', phase: 'training', type: 'crowd', title: T('Practice'), items: D.training || [], q2: D.q2 },
+      { id: 'entry', phase: 'entry', type: 'crowd', title: T('Qualification'), items: (D.entry && D.entry.items) || [], q2: D.q2 },
+      { id: 'production', phase: 'production', type: 'crowd', title: T('Coding'),
+        items: CFG.expert_pilot ? [].concat.apply([], D.batches || [[]])   // expert pilot: the whole item set in one run, no hidden screeners
+          : addRepeats((D.batches || [[]])[BATCH - 1] || [], interleave((D.batches || [[]])[BATCH - 1] || [], D.screeners || [], D.screener_every || 15), D.repeat_checks || [], D.repeat_after || []), q2: D.q2 }
+    ];
+    if (!S.t) S.t = {};
+    S.batch = BATCH; save();
+  }
+  function phaseTask(name) { for (var i = 0; i < D.tasks.length; i++) if (D.tasks[i].phase === name) return D.tasks[i]; return null; }
+  function stamp(name) { if (CROWD && !S.t[name]) { S.t[name] = new Date().toISOString(); save(); } }
+  function secs(a, b) { return (a && b) ? Math.round((new Date(b) - new Date(a)) / 1000) : null; }
+
+  // ---- per-item scoring against gold (shared by entry test and screeners) ----
+  function scoreItem(t, it) {
+    var a = peek(t, it), g = it.d.gold || {}, r = { item_id: it.d.id, kind: it.kind };
+    if (it.kind === 'article') {
+      r.q1_correct = (g.q1 === undefined) ? true : a.q1 === g.q1;
+      r.scope_correct = (g.q1 === 'no') ? r.q1_correct : (!!g.q2 && a.q2 === g.q2);
+      r.nonpolitical = g.q1 === 'no';
+      r.pass = r.scope_correct && r.q1_correct;
+    } else if (it.kind === 'split') {
+      var lines = g.lines || [], ok = 0, det = 0, nsplit = 0;
+      r.lines = [];
+      lines.forEach(function (gl, si) {
+        var st = lineState(a, si), cuts = (a.cuts && a.cuts[si]) || [];
+        var statusOk = st === gl.status;
+        var detected = false;
+        if (gl.status === 'split') {
+          nsplit++;
+          detected = st === 'split' && (gl.cuts == null || cuts.some(function (c) { return gl.cuts.indexOf(c) >= 0; }));
+          if (detected) det++;
+        }
+        if (statusOk) ok++;
+        r.lines.push({ si: si, status_correct: statusOk, detected: detected });
+      });
+      r.n_lines = lines.length; r.status_correct = ok; r.n_split_lines = nsplit; r.split_detected = det;
+      r.pass = ok === lines.length && det === nsplit;
+    } else {
+      r.q4_correct = !!g.q4 && a.q4 === g.q4;
+      r.type_hit = g.q4 === 'yes' && a.q4 === 'yes' &&
+        KINDS.some(function (k) { return g[k] && a[k]; }) ? true : false;
+      r.pass = r.q4_correct && (g.q4 === 'no' || r.type_hit);
+    }
+    return r;
+  }
+  function scoreEntry() {
+    var t = phaseTask('entry'), its = items(t), rule = (D.entry && D.entry.rule) || {};
+    var per = its.map(function (it) { return scoreItem(t, it); });
+    var res = { per_item: per, rule: rule };
+    if (D.task === 'T1_scope') {
+      res.scope_correct = per.filter(function (p) { return p.scope_correct; }).length;
+      res.passed = res.scope_correct >= (rule.min_scope_correct || its.length) &&
+        per.every(function (p) { return p.q1_correct; });
+    } else if (D.task === 'T1_split') {
+      res.status_correct = per.reduce(function (s_, p) { return s_ + p.status_correct; }, 0);
+      res.n_lines = per.reduce(function (s_, p) { return s_ + p.n_lines; }, 0);
+      res.split_detected = per.reduce(function (s_, p) { return s_ + p.split_detected; }, 0);
+      res.n_split_lines = per.reduce(function (s_, p) { return s_ + p.n_split_lines; }, 0);
+      res.passed = res.status_correct >= (rule.min_status_correct || res.n_lines) &&
+        res.split_detected >= (rule.min_split_detected || 1);
+    } else {
+      res.q4_correct = per.filter(function (p) { return p.q4_correct; }).length;
+      res.type_hit = per.filter(function (p) { return p.type_hit; }).length;
+      res.passed = res.q4_correct >= (rule.min_q4_correct || its.length) &&
+        res.type_hit >= (rule.min_type_hit || 1);
+    }
+    return res;
+  }
+  function scoreScreeners() {
+    var t = phaseTask('production'); if (!t) return [];
+    return items(t).filter(function (it) { return !!it.d.gold && !it.d.repeat; }).map(function (it) {
+      var r = scoreItem(t, it); return { item_id: r.item_id, passed: !!r.pass, answered: done(t, it) };
+    });
+  }
+  // v15: practice items shown again inside the coding block (the coder has seen the research team's answer): reported apart
+  function scoreRepeats() {
+    var t = phaseTask('production'); if (!t) return [];
+    return items(t).filter(function (it) { return !!it.d.gold && !!it.d.repeat; }).map(function (it) {
+      var r = scoreItem(t, it), a = peek(t, it);
+      return { item_id: r.item_id, passed: !!r.pass, answered: done(t, it), answer_s: a.ms_answer == null ? null : Math.round(a.ms_answer / 100) / 10 };
+    });
+  }
+  // ---- v15: time per item and tab leaves (for flagging only; nothing is shown to the coder) ----
+  // a.ms = time the item was on screen with the page visible and focused (all visits); a.ms_answer = that time when the item
+  // was first completely answered; a.leaves = how often the coder left the tab / window while the item was shown; a.visits.
+  var CUR = null;
+  function isAway() { try { return document.hidden || !document.hasFocus(); } catch (e) { return false; } }
+  function tickPause() { if (CUR && CUR.since != null) { CUR.a.ms = (CUR.a.ms || 0) + (Date.now() - CUR.since); CUR.since = null; } }
+  function tickNow() { return CUR ? (CUR.a.ms || 0) + (CUR.since != null ? Date.now() - CUR.since : 0) : 0; }
+  function tickStop() { if (CUR) { tickPause(); CUR = null; save(); } }
+  function tickStart(a, pos) { tickStop(); a.visits = (a.visits || 0) + 1; a.pos = pos; CUR = { a: a, since: isAway() ? null : Date.now(), away: isAway() }; }
+  function tickAway() {
+    if (!CUR) return;
+    var away = isAway();
+    if (away && !CUR.away) { tickPause(); CUR.a.leaves = (CUR.a.leaves || 0) + 1; save(); }
+    else if (!away && CUR.away) { CUR.since = Date.now(); }
+    CUR.away = away;
+  }
+  document.addEventListener('visibilitychange', tickAway);
+  window.addEventListener('blur', tickAway); window.addEventListener('focus', tickAway);
+  window.addEventListener('pagehide', function () { if (CUR) { tickPause(); save(); } });
+  function timingSummary() {
+    var t = phaseTask('production'); if (!t) return null;
+    var xs = [], leaves = 0, withLeaves = 0;
+    items(t).forEach(function (it) { var a = peek(t, it); if (a.ms_answer != null) xs.push(a.ms_answer / 1000); if (a.leaves) { leaves += a.leaves; withLeaves++; } });
+    if (!xs.length) return { n: 0, tab_leaves: leaves, items_with_leaves: withLeaves };
+    var s = xs.slice().sort(function (x, y) { return x - y; }), m = xs.reduce(function (p, q) { return p + q; }, 0) / xs.length;
+    var sd = Math.sqrt(xs.reduce(function (p, q) { return p + (q - m) * (q - m); }, 0) / xs.length), r1 = function (v) { return Math.round(v * 10) / 10; };
+    return { n: xs.length, median_answer_s: r1(s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2), min_answer_s: r1(s[0]), max_answer_s: r1(s[s.length - 1]),
+      mean_answer_s: r1(m), sd_answer_s: r1(sd), tab_leaves: leaves, items_with_leaves: withLeaves };
+  }
+
+  // ---- crowd screens ----
+  var PREVIEW = (params().preview === 'training') || !!D.preview_training;
+  function previewEnd() {
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    app.appendChild(el('div', { cls: 'card' }, [el('h2', { text: T('End of the preview') }),
+      el('p', { text: T('In the real study the qualification would start here. This preview shows only the instructions and the practice examples.') })]));
+    app.appendChild(el('div', { cls: 'nav' }, [el('button', { text: T('Back to the start'), onclick: crowdMenu }), el('button', { cls: 'primary', text: T('See the examples again'), onclick: function () { startPhase('training'); } })]));
+  }
+  // v17: expert gold coding has no first screen: name (from ?coder= or one field), then the guidelines, then the items
+  function goldStart() {
+    tickStop();
+    if (!S.coder && Q.coder) { S.coder = String(Q.coder).trim().slice(0, 40); save(); }
+    var t = phaseTask('production');
+    if (S.coder) {
+      if (S.sent || (items(t).length && items(t).every(function (it) { return done(t, it); }))) return finish(t);   // everything coded: the closing screen (sends once)
+      if (items(t).some(function (it) { return done(t, it); })) return startPhase('production');
+      return showGuide('production');
+    }
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var name = el('input', { type: 'text', id: 'coder', placeholder: T('Your name'), maxlength: '40' });
+    function go() { var v = name.value.trim(); if (!v) { name.focus(); return; } S.coder = v; save(); goldStart(); }
+    name.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    app.appendChild(el('div', { cls: 'card' }, [el('h2', { text: D.title || T('Annotation task') }), name]));
+    app.appendChild(el('div', { cls: 'nav' }, [el('span'), el('button', { cls: 'primary', text: T('Start'), onclick: go })]));
+    name.focus();
+  }
+  function crowdMenu() {
+    if (CFG.gold_recode) return goldStart();
+    tickStop();
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var where = PLAT.name === 'none' ? (CFG.expert_pilot ? T('Expert pilot: your answers are saved in this browser while you work (you can close the page and continue later on the same computer); at the end you download them as a CSV file and send it to Sergio.') : '')
+      : T('Opened from ') + (PLAT.name === 'prolific' ? 'Prolific' : 'CloudResearch') +
+        (PLAT.pid ? '.' : T(' (no participant id in the link).')) + (PLAT.dry ? T(' Dry run: nothing will be submitted.') : '');
+    var steps = [
+      D.guide_html ? T('Guidelines: the definitions and the task. Please read them first; you can reopen them at any time with the Guidelines button at the top.') : null,
+      (D.training || []).length ? T('Practice: ') + (D.training || []).length + ((D.training || []).length === 1 ? T(' example') : T(' examples')) + T(' you code yourself, each followed by the answer of the research team.') : null,
+      !((D.entry && D.entry.items) || []).length ? null : T('Qualification: ') + ((D.entry && D.entry.items) || []).length + T(' items you code yourself; ') + (CFG.expert_pilot ? T('afterwards you see the answers of the research team next to yours.') : T('you continue only if you pass.')),
+      T('Coding: ') + phaseTask('production').items.length + T(' items') + (CFG.expert_pilot ? T(' (all of them; you can close the page and continue later on the same computer).') : T('. At the end you receive your completion code.'))];
+    app.appendChild(el('div', { cls: 'card' }, [
+      el('h2', { text: D.title || T('Annotation task') }),
+      el('p', { text: D.intro || '' }),
+      PREVIEW ? el('p', { cls: 'how', text: T('PREVIEW for the research team: this file shows the instructions and the practice examples exactly as coders will see them. Nothing is recorded or sent.') }) : el('span'),
+      el('ol', null, steps.filter(function (x) { return x; }).map(function (x) { return el('li', { text: x }); })),
+      (PLAT.name === 'none' && !CFG.expert_pilot) ? el('span') : el('p', { cls: 'how', text: where })]));
+    // v14: the order is always first screen -> guidelines -> practice -> qualification -> coding. Saved progress is resumed
+    // only from the qualification on (once one of its items has an answer); before that the coder starts with the guidelines
+    // and the practice again, so nobody lands on the qualification without having seen them.
+    var label = T('Start'), target = 'training';
+    if (S.entry && S.entry.passed) { label = T('Continue coding'); target = 'production'; }
+    else if (S.entry && !S.entry.passed) { label = T('Show result'); target = 'screenout'; }
+    else if (entryBegun()) { label = T('Continue to qualification'); target = 'entry'; }
+    else if (CFG.gold_recode && items(phaseTask('production')).some(function (it) { return done(phaseTask('production'), it); })) { label = T('Continue coding'); target = 'production'; }
+    app.appendChild(el('div', { cls: 'nav' }, [el('span'), el('button', { cls: 'primary', text: label, onclick: function () {
+      if (target === 'screenout') return screenOut();
+      if (CFG.expert_pilot && !S.coder) { var nm = window.prompt(T('Your name (for the answer file):'), ''); if (!nm) return; S.coder = nm.trim(); save(); }
+      if (D.guide_html) return showGuide(target);
+      enter(target);
+    } })]));
+  }
+  function entryBegun() {
+    var t = phaseTask('entry'), its = items(t);
+    for (var i = 0; i < its.length; i++) if (Object.keys(peek(t, its[i])).length) return true;
+    return false;
+  }
+  // the practice always starts at its first example, unanswered
+  function enter(target) {
+    if (target === 'training') {
+      var t = phaseTask('training');
+      items(t).forEach(function (it) { delete S.ans[key(t, it)]; });
+      delete S.t.training; delete S.t.training_end; save();
+    }
+    startPhase(target);
+  }
+  // ---- guidelines: the first screen after the introduction; reopenable from the header at any time ----
+  function guideNode() { var n = el('div', { cls: 'card guide' }); n.innerHTML = D.guide_html || ''; return n; }
+  function showGuide(target) {
+    target = target || 'training';
+    var next = (target === 'production' || CFG.gold_recode) ? T('coding task') : (target === 'entry' || !(D.training || []).length) ? T('qualification') : T('practice');
+    setHead(D.title || T('Annotation task'), null); stamp('guide_open');
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    app.appendChild(guideNode());
+    app.appendChild(el('div', { cls: 'nav' }, [CFG.gold_recode ? el('span') : el('button', { text: T('Back'), onclick: menu }),
+      el('button', { cls: 'primary', text: T('I have read the guidelines \u2014 continue to the ') + next, onclick: function () {
+        S.t.guide_read = new Date().toISOString(); save(); enter(target); } })]));
+    window.scrollTo(0, 0);
+  }
+  function guideOverlay() {
+    var ov = el('div', { cls: 'overlay' });
+    var box = el('div', { cls: 'overlay-box' }, [
+      el('div', { cls: 'nav' }, [el('span', { cls: 'ttl', text: T('Guidelines') }), el('button', { cls: 'primary', text: T('Close'), onclick: function () { ov.remove(); } })]),
+      guideNode()]);
+    ov.appendChild(box); ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+  }
+
+  // v13: a plain full screen between the practice and the qualification (expert feedback 27 Nov 2026)
+  function qualIntro() {
+    var n = ((D.entry && D.entry.items) || []).length;
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    app.appendChild(el('div', { cls: 'card gate' }, [el('h2', { text: T('Practice finished') }),
+      el('p', { text: T('The qualification starts now: ') + n + T(' items.') }),
+      el('button', { cls: 'primary big', text: T('Start qualification'), onclick: function () { startPhase('entry'); } })]));
+    window.scrollTo(0, 0);
+  }
+  function startPhase(name) {
+    var t = phaseTask(name); stamp(name);
+    if (name === 'training' && !(D.training || []).length) { S.t.training_end = S.t.training_end || new Date().toISOString(); save(); return startPhase('entry'); }   // no practice items: straight to the qualification
+    if (name === 'entry' && !((D.entry && D.entry.items) || []).length) return startPhase('production');   // v16: no qualification on this page (expert gold coding)
+    if (name === 'training') return showTraining(t, 0);
+    start(t);
+  }
+  function goldSummary(it) {
+    var g = it.d.gold || {}, out = [];
+    if (it.kind === 'article') {
+      if (g.q1 !== undefined) out.push(T('Q1 political: ') + T(g.q1));
+      if (g.q2) out.push(T('Q2 national/international: ') + T(g.q2));
+    } else if (it.kind === 'qs') {
+      out.push(T('Q4 refers to (in)equality: ') + T(g.q4));
+      if (g.q4 === 'yes') out.push(T('Q5 kind: ') + KINDS.filter(function (k) { return g[k]; }).map(kname).join(', '));
+      if (g.q4 === 'yes' && g.q5) out.push(T('Q6 position: ') + T(g.q5));
+    } else if (it.kind === 'split') {
+      (g.lines || []).forEach(function (gl, si) {
+        var c = (gl.cuts || []).length;
+        out.push('Line ' + (si + 1) + ': ' + (gl.status === 'split'
+          ? (c + 1) + ' quasi-sentences (the cut' + (c > 1 ? 's are' : ' is') + ' marked in the line above)'
+          : 'one quasi-sentence \u2014 no cut'));
+      });
+    }
+    return out;
+  }
+  function expertCard(t, it) {
+    var g = it.d.gold || {}, kids = [el('h3', { text: T('Answer of the research team') })];
+    if (it.kind === 'split') {
+      (it.d.sentences || []).forEach(function (snt, si) {
+        var gl = (g.lines || [])[si] || {}, tk = toks(snt), cuts = gl.cuts || [], seg = 0;
+        var line = el('div', { cls: 'sent', lang: lang(t) });
+        tk.forEach(function (w, j) {
+          if (j > 0 && cuts.indexOf(j) >= 0) { seg++; line.appendChild(el('span', { cls: 'gap cut' })); }
+          else if (j > 0) line.appendChild(el('span', { cls: 'gap' + (seg ? (seg % 2 ? ' seg1' : ' seg2') : '') }));
+          line.appendChild(el('span', { cls: 'w' + (seg ? (seg % 2 ? ' seg1' : ' seg2') : ''), text: w }));
+        });
+        line.appendChild(el('span', { cls: 'cnt', text: gl.status === 'split' ? ((cuts.length || 1) + 1) + ' quasi-sentences' : 'one quasi-sentence' }));
+        kids.push(line);
+      });
+    }
+    kids = kids.concat(goldSummary(it).map(function (x) { return el('p', { cls: 'ans', text: x }); }))
+      .concat(g.note ? [el('p', { cls: 'how', text: g.note })] : []);
+    return el('div', { cls: 'card gold' }, kids);
+  }
+  function showTraining(t, i) { return show(t, i); }
+  function entryFinish() {
+    S.entry = scoreEntry(); S.t.entry_end = new Date().toISOString(); save();
+    if (CFG.expert_pilot) return entryReview();
+    if (S.entry.passed) {
+      app.innerHTML = '';
+      app.appendChild(el('div', { cls: 'card' }, [el('h2', { text: T('Qualification passed') }),
+        el('p', { text: T('Thank you. The coding task starts now. From here on there are no more examples with answers.') })]));
+      app.appendChild(el('div', { cls: 'nav' }, [el('span'), el('button', { cls: 'primary', text: T('Start coding'), onclick: function () { startPhase('production'); } })]));
+      return;
+    }
+    screenOut();
+  }
+
+  // Expert pilot: after the qualification every item is shown again with the coder's answer and the
+  // answer of the research team; nobody is screened out, the coding task follows.
+  function yourAnswer(it, a) {
+    if (it.kind === 'article') return [it.d.press ? null : T('Q1 political: ') + (a.q1 ? T(a.q1) : '-'), (it.d.press || a.q1 === 'yes') ? T('Q2 national/international: ') + (a.q2 ? T(a.q2) : '-') : null].filter(Boolean);
+    var k = KINDS.filter(function (x) { return a[x]; }).map(kname);
+    return [T('Q4 refers to (in)equality: ') + (a.q4 ? T(a.q4) : '-')].concat(a.q4 === 'yes' ? [T('Q5 kind: ') + (k.join(', ') || '-'), T('Q6 position: ') + (a.q5 ? T(a.q5) : '-')] : []);
+  }
+  function entryReview() {
+    var t = phaseTask('entry'), its = items(t), res = S.entry || {}, per = res.per_item || [];
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    var n = per.filter(function (r) { return r.pass; }).length;
+    app.appendChild(el('div', { cls: 'card' }, [el('h2', { text: T('Qualification: your answers and the answers of the research team') }),
+      el('p', { text: n + T(' of ') + its.length + T(' items agree with the research team') + (res.passed ? T(' (a crowd coder would pass).') : T(' (a crowd coder would be screened out here; in this expert run the task continues).')) })]));
+    its.forEach(function (it, i) {
+      var a = peek(t, it), r = per[i] || {};
+      var txt = it.kind === 'article' ? el('div', { cls: 'text long', lang: lang(t) }, (it.d.paras || []).slice(0, 2).map(function (p) { return el('p', { text: p }); }).concat((it.d.paras || []).length > 2 ? [el('p', { cls: 'ctx', text: '[...]' })] : []))
+        : el('div', { cls: 'text', lang: lang(t) }, [it.d.src ? el('p', { cls: 'ctx', text: T('Source: ') + it.d.src }) : null, it.d.prev ? el('p', { cls: 'ctx', text: it.d.prev }) : null, el('p', null, [el('span', { cls: 'qs', text: it.d.qs })])]);
+      app.appendChild(el('div', { cls: 'card' + (r.pass ? '' : ' stop') }, [el('div', { cls: 'part', text: T('Item ') + (i + 1) + T(' of ') + its.length + ' \u00b7 ' + it.d.id + (r.pass ? T(' \u00b7 agrees') : T(' \u00b7 differs')) }), txt,
+        el('div', { cls: 'card' }, [el('h3', { text: T('Your answer') })].concat(yourAnswer(it, a).map(function (x) { return el('p', { cls: 'ans', text: x }); }))),
+        expertCard(t, it)]));
+    });
+    app.appendChild(el('div', { cls: 'nav' }, [el('span'), el('button', { cls: 'primary', text: T('Start coding'), onclick: function () { startPhase('production'); } })]));
+    window.scrollTo(0, 0);
+  }
+  function screenOut() {
+    setHead(D.title || T('Annotation task'), null);
+    app.innerHTML = '';
+    var card = el('div', { cls: 'card' }, [el('h2', { text: T('Thank you for taking part') }),
+      el('p', { text: T('Based on the qualification items, this study is not a good match, so it ends here. ') +
+        T('You will be paid for the time spent on the qualification according to the study description.') })]);
+    app.appendChild(card);
+    var nav = el('div', { cls: 'nav' }, [el('span')]);
+    app.appendChild(nav);
+    function showCode() {
+      var code = CFG.screenout_code || '';
+      card.appendChild(el('p', { text: T('Your code is:') }));
+      card.appendChild(el('p', null, [el('span', { cls: 'code', text: code })]));
+      var url = '';
+      if (PLAT.name === 'prolific') url = CFG.prolific_screenout_url || ('https://app.prolific.com/submissions/complete?cc=' + encodeURIComponent(code));
+      else if (PLAT.name === 'cloudresearch') url = CFG.cloudresearch_screenout_url || '';
+      if (url) nav.appendChild(el('a', { cls: 'btn primary', href: url, text: T('Return to ') + (PLAT.name === 'prolific' ? 'Prolific' : 'CloudResearch') }));
+      else card.appendChild(el('p', { text: T('Copy this code into the platform.') }));
+    }
+    if (!CFG.submit_url || PLAT.dry) { showCode(); return; }
+    submit(function () { showCode(); }, 'screened_out');
+  }
+
+  // ---------- menu ----------
+  function menu() {
+    if (CROWD) return crowdMenu();
+    setHead(GOLD ? 'Gold coding' : 'Annotation demo', null);
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var msg = el('span', { cls: 'msg' });
+    var name = el('input', { type: 'text', id: 'coder', placeholder: 'Your initials', maxlength: '20' });
+    name.value = S.coder || '';
+    name.addEventListener('input', function () { S.coder = name.value.trim(); msg.textContent = ''; save(); });
+    app.appendChild(el('div', { cls: 'card' }, GOLD ? [
+      el('h2', { text: 'Gold coding: Task 1' }),
+      el('p', { text: 'Only the gold we are still missing: political and national scope of the articles, and the ' +
+        'quasi-sentence splits of the paragraphs. The screens are the ones crowd coders will see.' }),
+      el('p', { text: 'Answers are saved in this browser as you go. When you are done, click Download answers ' +
+        'and put the file in the shared Dropbox folder. If your browser refuses the download, use ' +
+        'Show answers as text and copy them out instead — nothing is lost either way.' }),
+      el('div', null, [el('label', { for: 'coder', text: 'Coder: ' }), name, msg])
+    ] : [
+      el('h2', { text: 'Demo: what crowd coders will see' }),
+      el('p', { text: 'One item per screen, with the question, what to do, the text and the answer buttons. ' +
+        'Coders see only their own language and never the outlet, party or date.' }),
+      el('p', { text: PLAT.name === 'none'
+        ? 'Opened outside a recruitment platform, so nothing you enter here is collected.'
+        : T('Opened from ') + (PLAT.name === 'prolific' ? 'Prolific' : 'CloudResearch') +
+          (PLAT.pid ? ' as participant ' + PLAT.pid : ' (no participant id in the link)') +
+          (PLAT.dry ? ' \u2014 dry run, nothing will be submitted.' : '.') })
+    ]));
+
+    var old = olderKeys();
+    if (old.length) {
+      var note = el('span', { cls: 'msg' });
+      app.appendChild(el('div', { cls: 'card' }, [
+        el('p', { text: 'Answers from an earlier version of this page were found in this browser. ' +
+          'You can carry over the article answers and any splits you already marked; lines you had not ' +
+          'split still need confirming.' }),
+        el('div', null, [
+          el('button', { text: 'Import ' + old[0].n + ' answered item(s) from build ' + old[0].build,
+            onclick: function () {
+            var n = importOlder(old[0].key);
+            note.textContent = n ? ('Imported ' + n + ' item(s).') : 'Nothing to import.';
+            if (n) menu();
+          } }), note])
+      ]));
+    }
+
+    var list = el('div', { cls: 'card' }, [el('h2', { text: T('Tasks') })]);
+    D.tasks.forEach(function (t) {
+      var p = progress(t);
+      list.appendChild(el('div', { cls: 'task' }, [
+        el('div', null, [el('div', { cls: 'tname', text: t.title }), el('div', { cls: 'id', text: t.note })]),
+        el('div', { cls: 'tright' }, [
+          el('span', { cls: 'id', text: p[0] + ' / ' + p[1] + ' done' }),
+          el('button', { cls: 'primary', text: p[0] === 0 ? 'Start' : (p[0] === p[1] ? 'Review' : 'Continue'),
+            onclick: function () {
+              if (GOLD && !S.coder) { msg.textContent = 'Enter your initials first.'; name.focus(); return; }
+              start(t);
+            } })
+        ])
+      ]));
+    });
+    app.appendChild(list);
+    if (GOLD) app.appendChild(el('div', { cls: 'nav' }, [
+      el('button', { text: T('Show answers as text'), onclick: function () { showAnswers(false); } }),
+      el('button', { text: 'Download answers (CSV)', onclick: download })]));
+  }
+
+  function start(t) {
+    var its = items(t);
+    for (var i = 0; i < its.length; i++) if (!done(t, its[i])) return show(t, i);
+    show(t, 0);
+  }
+
+  // ---------- building blocks ----------
+  function qcard(q, how, body) {
+    return el('div', { cls: 'card' }, [el('h3', { text: q }), how ? el('div', { cls: 'how', text: how }) : null, body]);
+  }
+  function radio(a, field, values, labels, onchange) {
+    return el('div', { cls: 'opts' }, values.map(function (v, k) {
+      return el('button', { cls: 'opt' + (a[field] === v ? ' on' : ''), type: 'button', text: labels ? labels[k] : v,
+        onclick: function () { a[field] = v; onchange(); } });
+    }));
+  }
+
+  // ---------- one item per screen ----------
+  function show(t, i) {
+    var its = items(t), it = its[i], a = A(t, it), PRACTICE = t.phase === 'training';
+    setHead(t.title, i, its.length);
+    tickStart(a, i + 1);
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var qbox = el('div'), gbox = el('div');
+    var next = el('button', { cls: 'primary', text: i === its.length - 1 ? (PRACTICE ? (PREVIEW ? T('End of the preview') : T('Finish')) : T('Finish')) : T('Next'),
+      onclick: function () {
+        if (!done(t, it)) return;
+        if (i === its.length - 1) finish(t); else show(t, i + 1);
+      } });
+    function refresh() {
+      save();
+      qbox.innerHTML = '';
+      (it.kind === 'article' ? articleQs : it.kind === 'qs' ? qsQs : function () { return []; })(t, it, a, refresh)
+        .forEach(function (n) { if (n) qbox.appendChild(n); });
+      next.disabled = !done(t, it);
+      if (done(t, it) && a.ms_answer == null && CUR && CUR.a === a) a.ms_answer = tickNow();
+      if (PRACTICE) { gbox.innerHTML = ''; if (done(t, it)) { if (!a.revealed) { a.revealed = new Date().toISOString(); save(); } gbox.appendChild(expertCard(t, it)); } }
+    }
+
+    if (it.kind === 'article') {
+      var body = [];
+      if (it.d.title) body.push(el('p', { cls: 'ttl', text: it.d.title }));
+      it.d.paras.forEach(function (p) { body.push(el('p', { text: p })); });
+      if (it.d.src) app.appendChild(el('div', { cls: 'card src' }, [el('div', { cls: 'part', text: T('Source: ') + it.d.src }),
+        el('div', { cls: 'srcnote', text: T('Read the article, then answer.') })]));
+      app.appendChild(el('div', { cls: 'card' }, [
+        it.d.src ? null : el('div', { cls: 'part', text: T('Part A \u00b7 Read the article, then answer') }),
+        el('div', { cls: 'text long', lang: lang(t) }, body)]));
+    } else if (it.kind === 'split') {
+      app.appendChild(qcard(D.instr.q3.q, D.instr.q3.how, null));
+      app.appendChild(el('div', { cls: 'card' }, [
+        el('div', { cls: 'part', text: 'Part B \u00b7 One paragraph, one sentence per line' }),
+        el('div', { cls: 'hint', text: 'Every line needs an answer: either mark the splits inside it, or press ' +
+          '\u201cone quasi-sentence\u201d to say it holds just one.' })]
+        .concat(it.d.sentences.map(function (s, si) { return sentence(a, s, si, lang(t), refresh); }))));
+    } else {
+      var ctx = [];
+      if (it.d.src) app.appendChild(el('div', { cls: 'card src' }, [el('div', { cls: 'part', text: T('Source: ') + it.d.src }),
+        el('div', { cls: 'srcnote', text: T('You will read one highlighted statement (a sentence) at a time, with its neighbours as context. Only the highlighted statement is to code.') })]));
+      if (it.d.prev) ctx.push(el('p', { cls: 'ctx', text: it.d.prev }));
+      ctx.push(el('p', null, [el('span', { cls: 'qs', text: it.d.qs })]));
+      if (it.d.next) ctx.push(el('p', { cls: 'ctx', text: it.d.next }));
+      if (!it.d.prev && !it.d.next) {
+        ctx.push(el('p', { cls: 'ctxnone', text: T('No surrounding sentences are available for this one. ') +
+          T('Code it on its own.') }));
+      }
+      app.appendChild(el('div', { cls: 'card' }, [el('div', { cls: 'text', lang: lang(t) }, ctx)]));
+    }
+    app.appendChild(qbox); app.appendChild(gbox);
+
+    var note = el('textarea', { cls: 'note', placeholder: CFG.expert_pilot ? T('Optional note for Sergio about this item (unclear case, wording problem, anything odd)') : T('Expert note (optional; not part of the crowd version)') });
+    note.value = a.note || '';
+    note.addEventListener('input', function () { a.note = note.value; save(); });
+    if (GOLD || (CFG.expert_pilot && !PRACTICE)) app.appendChild(el('div', { cls: 'card' }, [note]));
+    app.appendChild(el('div', { cls: 'nav' }, [
+      el('button', { text: i === 0 ? ((PRACTICE || CROWD) ? T('Back') : T('Tasks')) : T('Back'), onclick: function () { if (i === 0) menu(); else show(t, i - 1); } }),
+      el('span', { cls: 'id', 'data-item': it.d.id, text: PRACTICE ? T('Example ') + (i + 1) : (CROWD ? '' : T('Item ID ') + it.d.id) }),   // v13: crowd coders do not see item ids (gold ids would reveal the hidden checks)
+      next]));
+    refresh();
+    window.scrollTo(0, 0);
+  }
+
+  function articleQs(t, it, a, refresh) {
+    var out = [];
+    if (it.d.press) {
+      out.push(el('div', { cls: 'card stop', text: T('Press release: political by definition, so Q1 is skipped.') }));
+    } else {
+      out.push(qcard(D.instr.q1.q, D.instr.q1.how, radio(a, 'q1', ['yes', 'no'], [T('yes'), T('no')], function () {
+        if (a.q1 === 'no') delete a.q2;
+        refresh();
+      })));
+    }
+    if (it.d.press || a.q1 === 'yes') {
+      out.push(qcard(t.q2.q, t.q2.how, radio(a, 'q2', ['national', 'international'], [T('national'), T('international')], refresh)));
+    } else if (a.q1 === 'no') {
+      out.push(el('div', { cls: 'card stop', text: T('Not political: no further question for this article. Click Next.') }));
+    }
+    return out;
+  }
+
+  function qsQs(t, it, a, refresh) {
+    var out = [qcard(D.instr.q4.q, D.instr.q4.how, radio(a, 'q4', ['yes', 'no'], [T('yes'), T('no')], function () {
+      if (a.q4 === 'no') { delete a.q5; KINDS.forEach(function (k) { delete a[k]; }); }
+      refresh();
+    }))];
+    if (a.q4 === 'yes') {
+      out.push(qcard(D.instr.q5.q, D.instr.q5.how || '', el('div', { cls: 'opts' }, D.instr.q5.opts.map(function (o) {
+        return el('button', { cls: 'opt' + (a[o.key] ? ' on' : ''), type: 'button',
+          onclick: function () { var was = !!a[o.key]; KINDS.forEach(function (k) { delete a[k]; }); if (!was) a[o.key] = true; refresh(); } },
+          [el('span', { text: (a[o.key] ? '\u25c9 ' : '\u25cb ') + o.name }), o.desc ? el('small', { text: o.desc }) : null]);
+      }))));
+      out.push(qcard(D.instr.q6.q, D.instr.q6.how,
+        radio(a, 'q5', ['supports', 'against', 'mentions'], [T('supports'), T('against'), T('mentions')], refresh)));
+    } else if (a.q4 === 'no') {
+      out.push(el('div', { cls: 'card stop', text: T('No reference to (in)equality: Q5 and Q6 are skipped. Click Next.') }));
+    }
+    return out;
+  }
+
+  // ---------- the splitting widget ----------
+  function sentence(a, s, si, lg, onchange) {
+    var tk = toks(s);
+    if (!a.cuts) a.cuts = {};
+    if (!a.nosplit) a.nosplit = {};
+    var box = el('div', { cls: 'sent', lang: lg });
+    var last = 0, lastJ = -1;
+
+    function toggle(j) {
+      var now = Date.now();
+      if (j === lastJ && now - last < 400) return;   // only a repeat on the SAME gap is a double-click
+      last = now; lastJ = j;
+      var c = (a.cuts[si] || []).slice(), k = c.indexOf(j);
+      if (k >= 0) c.splice(k, 1); else c.push(j);
+      c.sort(function (x, y) { return x - y; });
+      a.cuts[si] = c;
+      if (c.length) delete a.nosplit[si];            // a split answers the line
+      draw(); onchange();
+    }
+    function one() {
+      if (a.nosplit[si]) delete a.nosplit[si];
+      else { a.nosplit[si] = true; a.cuts[si] = []; }
+      draw(); onchange();
+    }
+    function draw() {
+      var cuts = a.cuts[si] || [], seg = 0, st = lineState(a, si);
+      box.innerHTML = '';
+      box.className = 'sent' + (st === 'unresolved' ? ' todo' : '');
+      function shade() { return seg === 0 ? '' : (seg % 2 ? ' seg1' : ' seg2'); }
+      tk.forEach(function (w, j) {
+        if (j > 0) {
+          var on = cuts.indexOf(j) >= 0;
+          if (on) seg++;
+          box.appendChild(el('span', { cls: 'gap' + (on ? ' cut' : shade()), title: on ? 'Remove this split' : 'Split here',
+            onclick: function () { toggle(j); } }));
+        }
+        box.appendChild(el('span', { cls: 'w' + shade(), text: w }));
+      });
+      // offered only while the line carries no split, so marking it can never discard one
+      if (!cuts.length) {
+        box.appendChild(el('button', { cls: 'nos' + (st === 'one_qs' ? ' on' : ''), type: 'button',
+          text: (st === 'one_qs' ? '\u2611' : '\u2610') + ' one quasi-sentence', onclick: one }));
+      } else {
+        box.appendChild(el('span', { cls: 'cnt', text: (cuts.length + 1) + ' quasi-sentences' }));
+      }
+    }
+    draw();
+    return box;
+  }
+
+  // ---------- finish ----------
+  function pilotFeedback(t) {
+    setHead(t.title, null);
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var box = el('textarea', { cls: 'note', placeholder: T('Optional: anything unclear in the instructions or the examples? Anything that did not work on your screen?') });
+    box.style.minHeight = '120px';
+    app.appendChild(el('div', { cls: 'card' }, [el('h2', { text: T('One last question (pilot)') }),
+      el('p', { text: T('This is a pilot run. Your comments help us fix the instructions before the main study. You can leave the box empty.') }), box]));
+    app.appendChild(el('div', { cls: 'nav' }, [el('span'), el('button', { cls: 'primary', text: T('Send and get my code'), onclick: function () {
+      S.feedback = box.value || ''; S.feedback_done = true; save(); finish(t); } })]));
+  }
+  function finish(t) {
+    tickStop();
+    if (CROWD && t.phase === 'training') { S.t.training_end = new Date().toISOString(); save(); return PREVIEW ? previewEnd() : qualIntro(); }
+    if (CROWD && t.phase === 'entry') return entryFinish();
+    if (CROWD && t.phase === 'production' && !S.t.production_end) { S.t.production_end = new Date().toISOString(); save(); }
+    if (CROWD && D.pilot && t.phase === 'production' && !S.feedback_done) return pilotFeedback(t);
+    setHead(t.title, null);
+    app.innerHTML = '';
+    if (GOLD) {
+      app.appendChild(el('div', { cls: 'card' }, [
+        el('h2', { text: T('Task finished') }),
+        el('p', { text: 'Thanks. Click Download answers and put the file in the shared Dropbox folder.' })]));
+      app.appendChild(el('div', { cls: 'nav' }, [
+        el('button', { text: CROWD ? T('Back to the start') : T('Back to tasks'), onclick: menu }),
+        el('button', { text: T('Show answers as text'), onclick: function () { showAnswers(false); } }),
+        el('button', { cls: 'primary', text: 'Download answers (CSV)', onclick: download })]));
+      return;
+    }
+    var card = el('div', { cls: 'card' }, [el('h2', { text: T('Task finished') })]);
+    app.appendChild(card);
+    var nav = el('div', { cls: 'nav' }, [CROWD ? el('span') : el('button', { text: T('Back to tasks'), onclick: menu })]);
+    app.appendChild(nav);
+
+    function completion() {
+      if (CFG.gold_recode) {   // v18: experts get no completion code, only the CSV download
+        nav.appendChild(el('button', { cls: 'primary', text: T('Download answers (CSV)'), onclick: download }));
+        return;
+      }
+      var code = CFG.completion_code || '';
+      card.appendChild(el('p', { text: T('Your completion code is:') }));
+      card.appendChild(el('p', null, [el('span', { cls: 'code', text: code })]));
+      var url = '';
+      if (PLAT.name === 'prolific') {
+        url = CFG.prolific_return_url || ('https://app.prolific.com/submissions/complete?cc=' + encodeURIComponent(code));
+      } else if (PLAT.name === 'cloudresearch') {
+        url = CFG.cloudresearch_return_url || '';
+      }
+      if (url) {
+        card.appendChild(el('p', { text: T('Click the button to register your submission. ') +
+          T('If the page does not return, copy the code above into the platform.') }));
+        nav.appendChild(el('a', { cls: 'btn primary', href: url, text: T('Return to ') +
+          (PLAT.name === 'prolific' ? 'Prolific' : 'CloudResearch') }));
+      } else {
+        card.appendChild(el('p', { text: T('Copy this code into the platform to register your submission.') }));
+      }
+      nav.appendChild(el('button', { text: T('Download a copy (CSV)'), onclick: download }));
+      nav.appendChild(el('button', { text: T('Show answers as text'), onclick: function () { showAnswers(false); } }));
+    }
+
+    // complete_after: 'task' = a code once this task is done (one task per participant,
+    // or a pilot); 'all' = every task in the file must be finished first.
+    if (!CROWD && CFG.complete_after !== 'task' && !allDone()) {
+      card.appendChild(el('p', { text: T('This task is finished, but other tasks are still open. ') +
+        T('Go back to the task list and finish them before you close the page.') }));
+      return;
+    }
+    if (!CFG.submit_url || PLAT.dry) {
+      card.appendChild(el('p', { text: PLAT.dry ? T('Dry run: answers were not submitted.') :
+        (CFG.gold_recode ? T('Thank you. Please download your answers and send the file to Sergio.') : CFG.expert_pilot ? T('Expert pilot: please click \u201cDownload a copy (CSV)\u201d below and send the file ') + (CFG.csv_name ? '(' + CFG.csv_name + '...) ' : '') + T('to Sergio.') : T('No submission endpoint is configured, so answers stay in this browser.')) }));
+      completion();
+      return;
+    }
+    var status = el('p', { text: T('Sending your answers\u2026') });
+    card.appendChild(status);
+    if (CFG.gold_recode) {   // v17: sent once; opening the finished page again does not send a second copy
+      if (S.sent) { status.textContent = T('Answers received.') + ' ' + T('Thank you.'); return; }
+      submit(function (ok, detail) {
+        if (ok) { S.sent = new Date().toISOString(); save(); status.textContent = T('Answers received.') + ' ' + T('Thank you.'); return; }
+        status.className = 'warn';
+        status.textContent = T('Your answers could not be sent (') + detail + '). ' + T('Please try again; if it still fails, download the file and send it to Sergio.');
+        nav.appendChild(el('button', { text: T('Download a copy (CSV)'), onclick: download }));
+        nav.appendChild(el('button', { cls: 'primary', text: T('Send again'), onclick: function () { finish(t); } }));
+      });
+      return;
+    }
+    submit(function (ok, detail) {
+      if (ok) { status.textContent = T('Answers received.'); }
+      else {
+        status.className = 'warn';
+        status.textContent = T('Your answers could not be sent (') + detail + '). ' +
+          T('Please download a copy with the button below and send it to the researcher, then use the code.');
+      }
+      completion();
+    });
+  }
+
+  // ---------- export / submission ----------
+  var COLS = ['coder', 'platform', 'participant_id', 'study_id', 'platform_session_id', 'build',
+    'task', 'item_id', 'item_type', 'q1_political', 'q2_national',
+    'q3_status', 'q3_n_quasi', 'q3_split',
+    'q4_relevant', 'q5_economic', 'q5_equal_chances', 'q5_equal_rights', 'q5_other', 'q5_nonspecific', 'q6_position', 'expert_note',
+    'phase', 'is_gold_item',
+    'item_pos', 'time_on_item_s', 'time_to_answer_s', 'tab_leaves', 'visits', 'check_type'];   // v15; check_type: hidden = unseen check, repeat = practice item shown again
+
+  function table() {
+    var rows = [];
+    D.tasks.forEach(function (t) {
+      items(t).forEach(function (it) {
+        var a = peek(t, it);
+        var pre = [S.coder, PLAT.name, PLAT.pid, PLAT.study, PLAT.session, D.built, t.id];
+        var sec = function (v) { return v == null ? '' : Math.round(v / 100) / 10; };
+        var tail = [t.phase || '', (t.phase === 'training' || t.phase === 'entry' || (it.d && it.d.gold)) ? 1 : '',  // hidden screeners inside production are gold items too
+          a.pos || '', sec(a.ms), sec(a.ms_answer), a.visits ? (a.leaves || 0) : '', a.visits || '',
+          (t.phase === 'production' && it.d && it.d.gold) ? (it.d.repeat ? 'repeat' : 'hidden') : ''];
+        if (it.kind === 'split') {
+          it.d.sentences.forEach(function (s, si) {
+            var tk = toks(s), cuts = (a.cuts && a.cuts[si]) || [], st = lineState(a, si);
+            var marked = tk.map(function (w, j) { return (cuts.indexOf(j) >= 0 ? '| ' : '') + w; }).join(' ');
+            var n = st === 'unresolved' ? '' : (st === 'one_qs' ? 1 : cuts.length + 1);
+            rows.push(pre.concat([it.d.id + '-' + s.idx, 'split_sentence', '', '',
+              st, n, st === 'unresolved' ? '' : marked,
+              '', '', '', '', '', '', '', si === 0 ? (a.note || '') : ''].concat(tail)));
+          });
+        } else if (it.kind === 'article') {
+          rows.push(pre.concat([it.d.id, it.d.press ? 'press_release' : 'article',
+            it.d.press ? '' : (a.q1 || ''), (it.d.press || a.q1 === 'yes') ? (a.q2 || '') : '',
+            '', '', '', '', '', '', '', '', '', '', a.note || ''].concat(tail)));
+        } else {
+          var y = a.q4 === 'yes';
+          rows.push(pre.concat([it.d.id, 'qs', '', '', '', '', '',
+            a.q4 || '', y ? (a.econ ? 1 : 0) : '', y ? (a.chances ? 1 : 0) : '', y ? (a.rights ? 1 : 0) : '', y ? (a.other ? 1 : 0) : '', y ? (a.nonspecific ? 1 : 0) : '',
+            y ? (a.q5 || '') : '', a.note || ''].concat(tail)));
+        }
+      });
+    });
+    return rows;
+  }
+
+  function csvText() {
+    return '\ufeff' + [COLS].concat(table()).map(function (r) {
+      return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\r\n');
+  }
+
+  function filename() {
+    var who = (S.coder || PLAT.pid || 'coder').replace(/[^\w-]+/g, '_');
+    if (CFG.gold_recode && CFG.csv_name) return CFG.csv_name + '_' + who + '.csv';   // 9 Dec 2026 (Sergio): gold_code_final_guidelines_<DE|UK>_<name>.csv, no date
+    if (CFG.csv_name) return CFG.csv_name + '_' + who + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+    return 'answers_' + who + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+  }
+
+  // Tries the real file download and reports whether the browser accepted it. A
+  // sandboxed frame blocks this outright, so the caller always has a fallback.
+  function tryDownload() {
+    var csv = csvText(), name = filename();
+    try {
+      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      var link = el('a', { href: url, download: name });
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      return true;
+    } catch (e) { /* fall through to the data: URI */ }
+    try {
+      var link2 = el('a', { href: 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv), download: name });
+      document.body.appendChild(link2); link2.click(); link2.remove();
+      return true;
+    } catch (e2) { return false; }
+  }
+
+  function download() {
+    // Where a download cannot be trusted, go straight to the copy-out screen rather
+    // than appearing to succeed.
+    if (FRAMED || !STORAGE_OK) { showAnswers(true); return; }
+    if (!tryDownload()) { showAnswers(true); return; }
+    showDownloaded();
+  }
+
+  function showDownloaded() {
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    app.appendChild(el('div', { cls: 'card' }, [
+      el('h2', { text: T('Answers downloaded') }),
+      el('p', { text: T('Your browser was asked to save ') + filename() + T(' \u2014 look in your Downloads folder') +
+        (CFG.expert_pilot ? T(', then send the file to Sergio.') : (GOLD ? T(', then put the file in the shared Dropbox folder.') : T('. Keep it as your copy.'))) }),
+      el('p', { cls: 'how', text: T('No file appeared? Nothing is lost. Click \u201cShow answers as text\u201d ') +
+        T('below and copy them out instead.') })]));
+    app.appendChild(el('div', { cls: 'nav' }, [
+      el('button', { text: CROWD ? T('Back to the start') : T('Back to tasks'), onclick: menu }),
+      el('button', { text: T('Show answers as text'), onclick: function () { showAnswers(false); } }),
+      el('button', { cls: 'primary', text: T('Download again'), onclick: download })]));
+  }
+
+  // Fallback for every browser that refuses a blob download (file:// pages, sandboxed
+  // previews, download-blocking settings): show the CSV and let it be copied out.
+  function showAnswers(becauseBlocked) {
+    var csv = csvText();
+    app.innerHTML = '';
+    var warn = banner(); if (warn) app.appendChild(warn);
+    var ta = el('textarea', { cls: 'dump', readonly: 'readonly', spellcheck: 'false' });
+    ta.value = csv;
+    var msg = el('span', { cls: 'msg' });
+    app.appendChild(el('div', { cls: 'card' }, [
+      el('h2', { text: becauseBlocked ? T('This window cannot save a file') : T('Answers as text') }),
+      el('p', { text: becauseBlocked
+        ? T('Your answers are complete and shown below \u2014 nothing is lost. This window cannot ') +
+          T('write a file, so copy everything in the box and save it as answers.csv.')
+        : T('Copy everything in the box below and save it as a file called answers.csv.') }),
+      ta,
+      el('div', null, [
+        el('button', { cls: 'primary', text: T('Copy to clipboard'), onclick: function () {
+          var ok = false;
+          try { ta.select(); ok = !!(document.execCommand && document.execCommand('copy')); }
+          catch (e) { ok = false; }
+          if (!ok && typeof navigator !== 'undefined' && navigator.clipboard) {
+            try { navigator.clipboard.writeText(csv); ok = true; } catch (e) { ok = false; }
+          }
+          msg.textContent = ok ? T('Copied. Save it as answers.csv')
+            : T('Copy did not work \u2014 click in the box, press Ctrl+A then Ctrl+C.');
+        } }),
+        msg])
+    ]));
+    app.appendChild(el('div', { cls: 'nav' }, [
+      el('button', { text: CROWD ? T('Back to the start') : T('Back to tasks'), onclick: menu }),
+      el('button', { text: T('Try the download again'), onclick: download })]));
+  }
+
+  function submit(cb, phase) {
+    var payload = {
+      build: D.built, mode: D.mode, platform: PLAT.name,
+      participant_id: PLAT.pid || (CFG.gold_recode ? (S.coder || '') : ''), study_id: PLAT.study, platform_session_id: PLAT.session,
+      sheet: CFG.gold_recode ? 'gold' : '',   // v17: the collector keeps expert gold coding in its own tabs
+      query: PLAT.query, coder: S.coder || '',
+      phase: phase || (CROWD ? 'completed' : 'completed'),
+      task: D.task || D.mode, language: D.language || '', batch: BATCH,
+      pilot: !!D.pilot, feedback: S.feedback || '',
+      entry: CROWD ? (S.entry || null) : null,
+      screeners: CROWD ? scoreScreeners() : null,
+      repeat_checks: CROWD ? scoreRepeats() : null,   // v15: practice items shown again, apart from the unseen checks
+      item_timing: CROWD ? timingSummary() : null,
+      timings: CROWD ? { training_s: secs(S.t.training, S.t.training_end), entry_s: secs(S.t.entry, S.t.entry_end),
+                         production_s: secs(S.t.production, S.t.production_end) } : null,
+      started_at: S.started, finished_at: new Date().toISOString(),
+      columns: COLS, rows: table(), answers: S.ans
+    };
+    var done = false;
+    function once(ok, detail) { if (!done) { done = true; cb(ok, detail); } }
+    try {
+      var x = new XMLHttpRequest();
+      x.open('POST', CFG.submit_url, true);
+      // text/plain is a CORS 'simple request' (no preflight), which is what a Google Apps Script
+      // web app and most form endpoints accept; the body is still the JSON document.
+      x.setRequestHeader('Content-Type', CFG.submit_content_type || 'text/plain;charset=utf-8');
+      x.timeout = 20000;
+      x.onload = function () { once(x.status >= 200 && x.status < 300, 'status ' + x.status); };
+      x.onerror = function () { once(false, 'network error'); };
+      x.ontimeout = function () { once(false, 'timeout'); };
+      x.send(JSON.stringify(payload));
+    } catch (e) {
+      once(false, 'blocked');
+    }
+  }
+
+  var hguide = document.getElementById('hguide');   // static button in the header template (build_crowd_page.py)
+  if (CROWD && D.guide_html && hguide) { hguide.style.display = ''; hguide.addEventListener('click', guideOverlay); }
+  menu();
+})();</script>
+</body>
+</html>
