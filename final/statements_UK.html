@@ -1099,15 +1099,32 @@ header .hbtn { background:#fff; color:#1f2a44; border:0; border-radius:6px; padd
       });
       return;
     }
-    submit(function (ok, detail) {
-      if (ok) { status.textContent = T('Answers received.'); }
-      else {
+    // v20: the completion code appears once the answers have arrived. If the automatic retries fail, the coder
+    // gets a "Send again" button; after three failed rounds the code is shown anyway so that nobody is locked out.
+    var again = null, fails = 0, shown = false;
+    function send() {
+      status.className = '';
+      status.textContent = T('Sending your answers\u2026');
+      if (again) again.disabled = true;
+      submit(function (ok, detail) {
+        if (ok) {
+          status.className = '';
+          status.textContent = T('Answers received.');
+          if (again && again.parentNode) again.parentNode.removeChild(again);
+          if (!shown) { shown = true; completion(); }
+          return;
+        }
+        fails++;
         status.className = 'warn';
         status.textContent = T('Your answers could not be sent (') + detail + '). ' +
-          T('Please download a copy with the button below and send it to the researcher, then use the code.');
-      }
-      completion();
-    });
+          T('Please check your internet connection and click \u201cSend again\u201d.') +
+          (fails >= 3 ? ' ' + T('You can now use the code below.') : '');
+        if (!again) { again = el('button', { cls: 'primary', text: T('Send again'), onclick: send }); nav.appendChild(again); }
+        again.disabled = false;
+        if (fails >= 3 && !shown) { shown = true; completion(); }
+      });
+    }
+    send();
   }
 
   // ---------- export / submission ----------
@@ -1262,22 +1279,34 @@ header .hbtn { background:#fff; color:#1f2a44; border:0; border-radius:6px; padd
       started_at: S.started, finished_at: new Date().toISOString(),
       columns: COLS, rows: table(), answers: S.ans
     };
-    var done = false;
-    function once(ok, detail) { if (!done) { done = true; cb(ok, detail); } }
-    try {
-      var x = new XMLHttpRequest();
-      x.open('POST', CFG.submit_url, true);
-      // text/plain is a CORS 'simple request' (no preflight), which is what a Google Apps Script
-      // web app and most form endpoints accept; the body is still the JSON document.
-      x.setRequestHeader('Content-Type', CFG.submit_content_type || 'text/plain;charset=utf-8');
-      x.timeout = 20000;
-      x.onload = function () { once(x.status >= 200 && x.status < 300, 'status ' + x.status); };
-      x.onerror = function () { once(false, 'network error'); };
-      x.ontimeout = function () { once(false, 'timeout'); };
-      x.send(JSON.stringify(payload));
-    } catch (e) {
-      once(false, 'blocked');
+    // v20: a failed sending is repeated automatically (after 2, 5 and 10 seconds) before the page reports it.
+    // The same document is sent each time (same finished_at), so a double arrival is an exact copy.
+    var body = JSON.stringify(payload);
+    var WAITS = [2000, 5000, 10000], tries = 0;
+    function attempt() {
+      var done = false;
+      function once(ok, detail) {
+        if (done) return;
+        done = true;
+        if (!ok && tries < WAITS.length) { setTimeout(attempt, WAITS[tries++]); return; }
+        cb(ok, detail);
+      }
+      try {
+        var x = new XMLHttpRequest();
+        x.open('POST', CFG.submit_url, true);
+        // text/plain is a CORS 'simple request' (no preflight), which is what a Google Apps Script
+        // web app and most form endpoints accept; the body is still the JSON document.
+        x.setRequestHeader('Content-Type', CFG.submit_content_type || 'text/plain;charset=utf-8');
+        x.timeout = 20000;
+        x.onload = function () { once(x.status >= 200 && x.status < 300, 'status ' + x.status); };
+        x.onerror = function () { once(false, 'network error'); };
+        x.ontimeout = function () { once(false, 'timeout'); };
+        x.send(body);
+      } catch (e) {
+        once(false, 'blocked');
+      }
     }
+    attempt();
   }
 
   var hguide = document.getElementById('hguide');   // static button in the header template (build_crowd_page.py)
