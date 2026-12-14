@@ -1036,7 +1036,7 @@ header .hbtn { background:#fff; color:#1f2a44; border:0; border-radius:6px; padd
         card.appendChild(el('p', { text: T('Copy this code into the platform to register your submission.') }));
       }
       nav.appendChild(el('button', { text: T('Download a copy (CSV)'), onclick: download }));
-      nav.appendChild(el('button', { text: T('Show answers as text'), onclick: function () { showAnswers(false); } }));
+      nav.appendChild(el('button', { text: T('Show answers as text'), onclick: function () { showAnswers(false, function () { finish(t); }); } }));
     }
 
     // complete_after: 'task' = a code once this task is done (one task per participant,
@@ -1056,7 +1056,9 @@ header .hbtn { background:#fff; color:#1f2a44; border:0; border-radius:6px; padd
     card.appendChild(status);
     // v20: the completion code appears once the answers have arrived. If the automatic retries fail, the coder
     // gets a "Send again" button; after three failed rounds the code is shown anyway so that nobody is locked out.
-    var again = null, fails = 0, shown = false;
+    // v20b: the number of failed rounds is kept (S.send_fails), so the code stays visible when the coder comes back
+    // from "Show answers as text"; from the third failed round on the coder is asked to send the answers as a Prolific message.
+    var again = null, fails = S.send_fails || 0, shown = false;
     function send() {
       status.className = '';
       status.textContent = T('Sending your answers\u2026');
@@ -1065,20 +1067,24 @@ header .hbtn { background:#fff; color:#1f2a44; border:0; border-radius:6px; padd
         if (ok) {
           status.className = '';
           status.textContent = T('Answers received.');
+          S.sent = new Date().toISOString(); save();
           if (again && again.parentNode) again.parentNode.removeChild(again);
           if (!shown) { shown = true; completion(); }
           return;
         }
-        fails++;
+        fails++; S.send_fails = fails; save();
         status.className = 'warn';
         status.textContent = T('Your answers could not be sent (') + detail + '). ' +
-          T('Please check your internet connection and click \u201cSend again\u201d.') +
-          (fails >= 3 ? ' ' + T('You can now use the code below.') : '');
+          (fails >= 3 ? T('Please click \u201cShow answers as text\u201d, copy everything, and send it to the researcher as a message on Prolific. Then use the code below.')
+                      : T('Please check your internet connection and click \u201cSend again\u201d.'));
         if (!again) { again = el('button', { cls: 'primary', text: T('Send again'), onclick: send }); nav.appendChild(again); }
         again.disabled = false;
         if (fails >= 3 && !shown) { shown = true; completion(); }
       });
     }
+    // v20b: answers that have arrived are not sent a second time (coming back from "Show answers as text", reopening the link)
+    if (S.sent) { status.textContent = T('Answers received.'); completion(); return; }
+    if (fails >= 3) { shown = true; completion(); }
     send();
   }
 
@@ -1179,7 +1185,8 @@ header .hbtn { background:#fff; color:#1f2a44; border:0; border-radius:6px; padd
 
   // Fallback for every browser that refuses a blob download (file:// pages, sandboxed
   // previews, download-blocking settings): show the CSV and let it be copied out.
-  function showAnswers(becauseBlocked) {
+  function showAnswers(becauseBlocked, back) {
+    var toMsg = CROWD && (S.send_fails || 0) >= 3;   // v20b: sending failed, so the text goes to the researcher as a Prolific message
     var csv = csvText();
     app.innerHTML = '';
     var warn = banner(); if (warn) app.appendChild(warn);
@@ -1191,6 +1198,7 @@ header .hbtn { background:#fff; color:#1f2a44; border:0; border-radius:6px; padd
       el('p', { text: becauseBlocked
         ? T('Your answers are complete and shown below \u2014 nothing is lost. This window cannot ') +
           T('write a file, so copy everything in the box and save it as answers.csv.')
+        : toMsg ? T('Copy everything in the box below and send it to the researcher as a message on Prolific.')
         : T('Copy everything in the box below and save it as a file called answers.csv.') }),
       ta,
       el('div', null, [
@@ -1201,13 +1209,14 @@ header .hbtn { background:#fff; color:#1f2a44; border:0; border-radius:6px; padd
           if (!ok && typeof navigator !== 'undefined' && navigator.clipboard) {
             try { navigator.clipboard.writeText(csv); ok = true; } catch (e) { ok = false; }
           }
-          msg.textContent = ok ? T('Copied. Save it as answers.csv')
+          msg.textContent = ok ? (toMsg ? T('Copied.') : T('Copied. Save it as answers.csv'))
             : T('Copy did not work \u2014 click in the box, press Ctrl+A then Ctrl+C.');
         } }),
         msg])
     ]));
     app.appendChild(el('div', { cls: 'nav' }, [
-      el('button', { text: CROWD ? T('Back to the start') : T('Back to tasks'), onclick: menu }),
+      back ? el('button', { cls: 'primary', text: T('Back to the code'), onclick: back })
+           : el('button', { text: CROWD ? T('Back to the start') : T('Back to tasks'), onclick: menu }),
       el('button', { text: T('Try the download again'), onclick: download })]));
   }
 
